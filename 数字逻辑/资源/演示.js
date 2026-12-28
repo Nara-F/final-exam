@@ -69,9 +69,9 @@ function experiment(){
  const result=slide===4?1-(read(3)&read(5)):read(3)&read(5)
  html+=`<svg viewBox="0 0 340 110" style="width:100%;max-width:460px" role="img" aria-label="第12和10脚分别接到门的两个入口"><g fill="#153d46" font-size="14"><text x="3" y="27">3 号值　　${read(3)}</text><text x="3" y="94">5 号值　　${read(5)}</text></g><path d="M90 22 H125 V42 H158 M90 89 H125 V68 H158 M235 55 H276" fill="none" stroke="#147268" stroke-width="3"/><rect x="158" y="28" width="79" height="54" rx="7" fill="#135451"/><text x="197" y="61" fill="white" text-anchor="middle">${slide===4?'与非门':'与门'}</text><text x="280" y="62" fill="#135451" font-weight="bold">F = ${result}</text></svg>`
  }
- }else if(num===1)html='<div class="readout">'+s.v+' 件</div><div class="sum" aria-live="polite">当前 A、B 存着 '+bits(2)+'　下一拍将写入 '+((s.v+1)%3).toString(2).padStart(2,'0')+'</div>'+btn('通过一个零件','v',(s.v+1)%3)+btn('从头来','v',0)
- else if(num===2)html='<div class="sum">左边　'+(s.v>>1)+'　 右边　'+(s.v&1)+'</div>'+btn('外面给 0，同时换牌','v',(s.v&1)*2)+btn('外面给 1，同时换牌','v',(s.v&1)*2+1)
- else if(num===3)html=btn('按红色','v',0,!s.v)+btn('按蓝色','v',1,s.v)+'<div>'+lamp('甲',true)+lamp('乙',!s.v)+'</div>'
+ }else if(num===1)html='<div class="readout" aria-live="polite">'+s.v+' 件</div>'+btn('通过一个零件','v',(s.v+1)%3)+btn('从头来','v',0)
+ else if(num===2)html='<div class="sum">左边　'+(s.v>>1)+'　 右边　'+(s.v&1)+'</div>'+lamp('出口灯',s.v>>1)+btn('输入 0','v',(s.v&1)*2)+btn('输入 1','v',(s.v&1)*2+1)
+ else if(num===3)html=btn('红键 · 输入 0','v',0,!s.v)+btn('蓝键 · 输入 1','v',1,s.v)+'<div>'+lamp('甲',true)+lamp('乙',!s.v)+'</div>'
  else if(num===6)html=sw(2,['左','右'])+'<div class="four">'+[0,1,2,3].map(n=>'<span class="'+(s.v===n?'hot':'')+'">'+(n&1)+'</span>').join('')+'</div>'
  else if(num===7)html='<div class="readout">'+bits(4)+'</div>'+btn('加一','v',(s.v+1)%16)+btn('设为 0111','v',7)+btn('设为 1111','v',15)
  else if(num===13)html=sw(2,['左','右'])+lamp('灯',s.v===3)+msg13()

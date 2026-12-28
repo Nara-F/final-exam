@@ -52,7 +52,7 @@ function lesson(){
  const tips=['先用旧状态定各脚，再去算下一拍。','沿前输出看旧值，沿后输出看新值。','每次新划一个叉，都得回头看谁依赖它。','区分与阵列里的反变量和或阵列里的不接线。','地址按题设顺序接，编号仍按原函数顺序算。','只在能扩大合法圈时用无关项。','符号位占一位，不能额外多写一位。','先圈清楚撇号作用的范围。','验出几行相等还不能证明恒等。','先在图上写清哪只脚权重最大。','看清编码规则再按位计权。','先写原值，再按题目给的顺序更新。','反例本身也要满足题设。']
  return `<article class="lesson"><small>入门课　${slide+1} / ${last+1}　·　零基础路线第 ${route.indexOf(i)+1} 站</small>
  <div class="dots">${pages.concat([[]]).map((v,n)=>`<button class="${slide===n?'on':''}" onclick="turn(${n})">${n===last?'热身':n+1}</button>`).join('')}</div>
- ${slide<last?`<h3>${title}</h3>${slide===0?experiment():""}<p>${first}</p>${slide?experiment():""}${grid(rows)}<div class="demo">${example}</div>`:
+ ${slide<last?`<h3>${title}</h3><p>${first.split('¶').join('</p><p>')}</p>${experiment()}${grid(rows)}<div class="demo">${example.split('¶').join('<br><br>')}</div>`:
  `<h3>动笔前先想两题</h3>${quiz.map(q=>{const [prompt,ans]=q.split('？/');return '<details><summary>'+prompt+'？</summary>'+ans+'</details>'}).join('')}<b>什么时候用哪种方法？</b>${chunks(choose)}<small>留意　${tips[i]}</small>`}
  <div class="turn"><button onclick="turn(${slide-1})" ${slide?'':'disabled'}>上一页</button><button class=on onclick="turn(${slide+1})">${slide===last?'开始训练':slide===last-1?'做两道热身':'下一页 →'}</button></div>
  </article>`
