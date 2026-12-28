@@ -1,8 +1,25 @@
 const lessons=LESSONS,route=[10,6,3,7,4,9,1,13,12,11,14,2,8,5,15]
 const training=j=>j<2||j===4
 function course(i,a,b,c){
- const [intro,choose,...warm]=lessons[i]
- return '<aside><h2>概念速补</h2>'+intro+'<p><b>怎样选方法</b>　'+choose+'</p><details><summary>符号与数学工具</summary>概率没有单位。P 表示概率，X 是随机取值的量，x 是一次具体取值。n 是次数，x̄ 是总和除以 n。Σ 表示逐项相加，^ 表示乘方，√ 表示开平方。μ 是总体均值，σ 是总体标准差，σ² 是方差。样本标准差 s 是把离样本平均的偏差平方相加，除以 n−1 再开根。N(μ,σ²) 是围绕 μ 对称的正态分布。<p>积分求面积，先找原函数再用上端值减下端值。x^k 的原函数为 x^(k+1)/(k+1)，k≠−1。求导反过来，x^k 的导数为 kx^(k−1)，常数导数为 0，ln x 的导数是 1/x。</p></details><p><b>识别</b>　'+a+'<br><b>列式</b>　'+b+'<br><b>注意</b>　'+c+'</p><b>热身自测 · 先想再点</b>'+warm.map(w=>{let [q,r]=w.split('~');return '<details><summary>'+q+'</summary>'+r+'</details>'}).join('')+'</aside>'
+ const [title,task,reason,rows,question,answer,bridge,...warm]=lessons[i]
+ const quiz=warm.map((w,n)=>{const [q,r]=w.split('~');return '<details><summary>'+(n+1)+'　'+q+'</summary><p>'+r+'</p></details>'}).join('')
+ return `<div class="intro"><small>零基础路线 · 第 ${route.indexOf(i+1)} 站　/　自拟示例</small>
+ <h2>${title}</h2><p>${task}</p>${[1,7].includes(i+1)?examplePlot(i+1):''}
+ <p>${reason}</p><div class="scroll">${tab(rows)}</div>
+ <details class="try"><summary>先自己试一步　${question}</summary><p>${answer}</p></details>
+ <p class="transfer"><b>换到考题</b>　${bridge.split('／').join('</p><p class="transfer">')}</p>${[1,7].includes(i+1)?'':examplePlot(i+1)}
+ <details><summary>考场速查 · 识别、列式与易错点</summary><p>${a}</p><p>${b}</p><p>${c}</p></details>
+ <h2>热身自测</h2>${quiz}</div>`
+}
+function examplePlot(n){
+ const line='<path d="M30 12V122H299" fill="none" stroke="#23494a" stroke-width="2"/>'
+ if(n===1)return svg('<path d="M32 22H272V122H32Z" fill="#d8eee9"/><path d="M32 22H152V122H32Z" fill="#91cabd"/><path d="M32 72H152V122H32Z" fill="#efb864"/><path d="M95 22V122" stroke="#13594f" stroke-width="5"/>'+line+'<text x="17" y="24">1</text><text x="20" y="142">0</text><text x="147" y="142">1</text><text x="268" y="142">2</text><text x="301" y="127">x</text><text x="10" y="12">y</text>','竖线示意固定 x 后的扫描范围，橙色是左半边的下半块。')
+ if(n===7)return svg('<path d="M30 122L270 22V122Z" fill="#d8eee9"/><path d="M30 122L150 72V122Z" fill="#efb864"/>'+line+'<text x="16" y="144">0</text><text x="139" y="144">½</text><text x="266" y="144">1</text><text x="299" y="126">t</text><text x="134" y="39">f(t)=2t</text>','橙色面积给出前半秒的概率，横轴是秒。')
+ if(n===11)return svg([2,3,4,5,6].map((k,j)=>'<rect x="'+(30+j*52)+'" y="48" width="52" height="42" fill="'+(j>0&&j<4?'#efb864':'#d8eee9')+'" stroke="#24514a"/><text x="'+(51+j*52)+'" y="75">'+k+'</text>').join('')+'<text x="71" y="113">2.5</text><text x="227" y="113">5.5</text>','换成整数计数时，保留 3、4、5 三格，边界各向外移半格。')
+ const range={5:[201,290,'1.645','右尾拒绝域'],8:[61,259,'±1.96','中间 95%'],15:[201,290,'5.991','右尾拒绝域']}[n]
+ if(!range)return ''
+ const [l,r,v,label]=range
+ return svg(`<path d="M30 77H290" stroke="#adcac4" stroke-width="10"/><path d="M${l} 77H${r}" stroke="#ae5815" stroke-width="10"/><text x="${(l+r)/2}" text-anchor="middle" y="49">${label}</text>`+(n===8?'<text x="38" y="110">−1.96</text><text x="242" y="110">1.96</text>':'<text x="186" y="110">'+v+'</text>'),(n===15?'卡方统计量':'标准化距离 Z')+' 的区间示意，长度不代表概率。')
 }
 function tab(s){return '<table>'+s.split(';').map((row,i)=>'<tr>'+row.split(',').map((v,j)=>i*j?'<td>'+v+'</td>':'<th>'+v+'</th>').join('')+'</tr>').join('')+'</table>'}
 function svg(body,label){return '<figure><svg viewBox="0 0 320 155" role="img" aria-label="'+label+'">'+body+'</svg><figcaption>'+label+'</figcaption></figure>'}
@@ -13,7 +30,7 @@ if(tables[k])return tab(tables[k])+(k==='4-4'?tab('独立硬币,反面,正面;�
 if(!training(j))return ''
 if(i===0||k==='13-4'){
 let poly={'1-0':'M35 130V20H145Z','1-1':'M35 130V20H145Z','1-4':'M35 130H145V20Z','13-4':'M35 130H245V20H35Z'}[k]
-return svg('<path d="'+poly+'" fill="#b7ded7" stroke="#14685f"/>'+({'1-0':'<path d="M90 75V20H145Z" fill="#ebaa58"/>','1-1':'<path d="M35 130H145V20Z" fill="#ebaa58"/>','1-4':'<path d="M35 130H90L145 20Z" fill="#ebaa58"/>','13-4':'<path d="M105 20L175 130" stroke="#b45514" stroke-width="4"/>'}[k])+'<path d="M35 8V130H290" stroke="#254046" fill="none"/><text x="10" y="16">y</text><text x="295" y="135">x</text><text x="22" y="148">'+(i===0?'0':'−2')+'</text><text x="15" y="28">1</text><text x="'+(i===0?140:240)+'" y="148">1</text>'+(i===0?'<text x="172" y="60">y = x</text>':''),i===12?'横轴 U，纵轴 V，斜线示例 U+V=0。':j===0?'橙色为两坐标均过半，斜边 y=x。':j===1?'绿色为 X<Y，橙色为 X>Y。':'下三角为支撑域，橙色在 y=2x−1 上方。')
+return svg('<path d="'+poly+'" fill="#b7ded7" stroke="#14685f"/>'+({'1-0':'<path d="M90 75V20H145Z" fill="#ebaa58"/>','1-1':'<path d="M35 130H145V20Z" fill="#ebaa58"/>','1-4':'<path d="M35 130H90L145 20Z" fill="#ebaa58"/>','13-4':'<path d="M105 20L175 130" stroke="#b45514" stroke-width="4"/>'}[k])+'<path d="M35 8V130H290" stroke="#254046" fill="none"/><text x="10" y="16">y</text><text x="295" y="135">x</text><text x="22" y="148">'+(i===0?'0':'−2')+'</text><text x="15" y="28">1</text><text x="'+(i===0?140:240)+'" y="148">1</text>'+(i===0?'<text x="172" y="60">y = x</text>':''),i===12?'横轴 U，纵轴 V，斜线示例 U+V=0。':j===0?'橙色为两坐标均过半，斜边 y=x。':j===1?'绿色为 X＜Y，橙色为 X＞Y。':'下三角为支撑域，橙色在 y=2x−1 上方。')
 }
 const tails={'5-0':['−2.306','2.306'],'5-1':['−1.645',''],'5-4':['','2.353'],'15-0':['','15.507'],'15-1':['3.247','20.483'],'15-4':['6','']}
 if(tails[k]){let [l,r]=tails[k];return svg('<path d="M15 76H305" stroke="#38716b" stroke-width="8"/>'+[[l,82,15],[r,235,305]].map(([v,x,end])=>v?'<path d="M'+x+' 76H'+end+'" stroke="#bc4625" stroke-width="8"/><path d="M'+x+' 57v38" stroke="#432"/><text x="'+x+'" y="47" text-anchor="middle">'+v+'</text>':'').join('')+'<text x="160" y="120" text-anchor="middle">绿色保留　红色拒绝</text>',(k==='15-4'?'平方和 R':'检验统计量')+' 从左到右增大，示意图不按比例。')}
@@ -23,5 +40,5 @@ return ''
 function sync(g){g.querySelector('button').textContent=g.querySelector('details:not([open])')?'全部展开':'全部收起'}
 app.addEventListener('toggle',e=>{const g=e.target.closest('.guide');if(g)sync(g)},true)
 function walk(lines,i,j){
-return '<div class="guide"><div><strong>读题翻译</strong><button onclick="let g=this.closest(\'.guide\'),v=!!g.querySelector(\'details:not([open])\');g.querySelectorAll(\'details\').forEach(d=>d.open=v);sync(g)">全部展开</button></div><p>'+lines[0]+'</p>'+figure(i,j)+lines.slice(1).map(([name,reason,result],r)=>'<details><summary>'+(r+1)+'　'+name+'</summary><p>'+reason+'</p><b>'+result+'</b>'+(r<3?'<p><button onclick="this.closest(\'details\').nextElementSibling.open=true">继续下一步 ↓</button></p>':'')+'</details>').join('')+'</div>'
+return '<div class="guide"><div><strong>读题翻译</strong><button onclick="let g=this.closest(\'.guide\'),v=!!g.querySelector(\'details:not([open])\');g.querySelectorAll(\'details\').forEach(d=>d.open=v);sync(g)">全部展开</button></div><p>'+lines[0]+'</p>'+figure(i,j)+'<p><b>落笔前</b>　'+lines[1]+'</p>'+lines.slice(2).map(([name,reason,result],r)=>'<details><summary>'+(r+1)+'　'+name+'</summary><p>'+reason+'</p><b>'+result+'</b>'+(r<3?'<p><button onclick="this.closest(\'details\').nextElementSibling.open=true">继续下一步 ↓</button></p>':'')+'</details>').join('')+'</div>'
 }

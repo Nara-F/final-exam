@@ -5,7 +5,7 @@ try{
 const page=await browser.newPage({offline:true})
 page.on('pageerror',e=>{throw e})
 await page.goto(url.pathToFileURL(__dirname+'/速记.html').href)
-await page.pdf({path:__dirname+'/../全局总结.pdf',preferCSSPageSize:true,printBackground:true})
+if(!process.argv.includes('--html-only'))await page.pdf({path:__dirname+'/../全局总结.pdf',preferCSSPageSize:true,printBackground:true})
 await page.goto(url.pathToFileURL(__dirname+'/../题型汇编.html').href)
 page.setDefaultTimeout(2500)
 for(const width of [390,1280]){
@@ -48,10 +48,13 @@ await click('重新练习')
 assert.equal(await page.locator('details').count(),0)
 await page.evaluate(()=>{for(let i=0;i<15;i++)for(let m=0;m<2;m++){go(i,m);if(document.querySelectorAll('.guide').length!==(m?0:3))throw Error('guide')
 if(m){
-if(document.querySelector('aside,details,.guide'))throw Error('leak')
+if(document.querySelector('aside,details,.guide,.intro'))throw Error('leak')
 for(let j=2;j<4;j++)change(i+'-'+j,'done')
 if(document.querySelectorAll('.answer input').length!==6)throw Error('test')
 }else{
+if(document.querySelectorAll('.intro details').length!==4||document.querySelectorAll('.intro table').length!==1)throw Error('course '+i)
+if(!Array.from(document.querySelectorAll('.guide')).every(g=>g.innerText.includes('落笔前')))throw Error('start '+i)
+if(!i&&!document.querySelector('.intro').textContent.includes('0<y<x<1'))throw Error('math text')
 if(document.querySelectorAll('.guide details').length!==12||document.querySelectorAll('.answer input').length!==9)throw Error('train')
 }
 document.querySelectorAll('details').forEach(d=>d.open=true)

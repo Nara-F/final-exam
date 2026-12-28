@@ -15,8 +15,22 @@ for i,g in enumerate(data,1):
   g[j+1].append(lines)
 from 组装 import build,lessons,extra,more
 import copy
+courses=[]
+for rank,(line,warm) in enumerate(zip(Path('入门课.txt').read_text().splitlines(),lessons,strict=True),1):
+ code,*parts=line.split('|')
+ assert int(code)==rank and len(parts)==7 and len(warm)==2
+ assert all(q.count('~')==1 for q in warm)
+ grid=parts[3].split(';')
+ assert all(row.count(',')==grid[0].count(',') for row in grid)
+ courses.append([html.escape(t) for t in (*parts,*warm)])
+assert len(courses)==len(data)==15
 safe=json.loads(json.dumps(build(copy.deepcopy(data)),ensure_ascii=False).replace('&','&amp;').replace('<','&lt;').replace('>','&gt;'))
-Path('../题型汇编.html').write_text(Path('页面.html').read_text().replace('/*COURSE*/',Path('交互.js').read_text()).replace('DATA',json.dumps(safe,ensure_ascii=False)).replace('LESSONS',json.dumps(lessons,ensure_ascii=False)))
+starts=[line.split('|') for line in Path('起笔.txt').read_text().splitlines()]
+for g,questions in zip(safe,starts,strict=True):
+ for q,question in zip((g[1],g[2],g[5]),questions,strict=True):
+  assert question
+  q[6].insert(1,html.escape(question))
+Path('../题型汇编.html').write_text(Path('页面.html').read_text().replace('/*COURSE*/',Path('交互.js').read_text()).replace('DATA',json.dumps(safe,ensure_ascii=False)).replace('LESSONS',json.dumps(courses,ensure_ascii=False)))
 doc='''<!doctype html><meta charset=utf-8><style>@page{size:A4;margin:15mm 16mm}body{margin:0;color:#162e38;font:13pt/1.75 "Noto Sans CJK SC"}section{break-before:page}header{background:#113d42;color:white;padding:12px 18px;font-size:17pt}span{float:right;font-size:12pt;padding-top:5px}h2{font-size:15pt;color:#11685b;margin:23px 0 6px;border-bottom:1px solid #a1bcb6;padding-bottom:4px}b{color:#11685b;margin-right:10px}p{margin:5px 0}aside{background:#edf5f0;padding:6px 10px}footer{font-size:10pt;margin-top:16px;color:#566670}</style>'''
 index='''# 概率论与数理统计 · 资料索引
 
@@ -33,6 +47,8 @@ index='''# 概率论与数理统计 · 资料索引
 ## 题型与依据
 
 [零基础带做稿](资源/带做.txt) 按排名编号，a、b 对应每类前两道训练。第 01 类按 b、a 展示，先练矩形再练三角形。每题从读题到检查分五步，可逐步展开或一次看完。
+
+[入门课](资源/入门课.txt) 按题型编号排列，[训练起笔](资源/起笔.txt)按题库 a、b、衔接题排列。例子与热身均为自拟，不计入题量。默认会高数、二进制和基本计算机概念。先预测，再核对推导，最后看条件变化如何影响训练题。第 03 类先用单次记录引入期望与方差，第 09 类再推广到两个变量。
 
 每类先训练三题再测试两题。第 3 题为同类衔接训练，详见[衔接题](资源/衔接.txt)。[概念课](资源/概念课.txt)和[演算](资源/演算.txt)按排名对应。建议从 10 → 06 → 03 → 07 → 04 → 09 → 01 → 13 → 12 → 11 → 14 → 02 → 08 → 05 → 15 学习。重复出现的 17A17、17B16、强一16 只选一次。18A七与 17A19 属参数平移，同卷不同独立小问可分列。每类 3+2，合计 45+30。
 
