@@ -1,0 +1,1659 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>离散数学 · 期末题型汇编（零基础概念课 + 带做训练 + 独立测试）</title>
+  <link rel="stylesheet" href="./资源/katex/katex.min.css" />
+  <style>
+    :root {
+      --bg: #f4f6fb;
+      --surface: #ffffff;
+      --surface-soft: #f8fafc;
+      --ink: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+      --primary: #1d4ed8;
+      --primary-dark: #1e3a8a;
+      --primary-soft: #eff6ff;
+      --accent: #0f766e;
+      --accent-soft: #f0fdfa;
+      --warn: #b45309;
+      --warn-soft: #fffbeb;
+      --danger: #b91c1c;
+      --danger-soft: #fef2f2;
+      --success: #15803d;
+      --success-soft: #f0fdf4;
+      --purple: #6d28d9;
+      --purple-soft: #f5f3ff;
+      --shadow: 0 4px 18px rgba(15, 23, 42, 0.06);
+      --radius: 14px;
+    }
+    * { box-sizing: border-box; }
+    html, body { max-width: 100%; overflow-x: hidden; }
+    body {
+      margin: 0;
+      font-family: "Noto Sans CJK SC", "PingFang SC", "Microsoft YaHei", system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.68;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Topbar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 60;
+      background: rgba(15, 23, 42, 0.96);
+      color: #f8fafc;
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+    .topbar-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 11px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+    }
+    .brand-badge {
+      background: linear-gradient(135deg, #2563eb, #0d9488);
+      color: #fff;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 8px;
+      font-size: 13px;
+    }
+    .brand h1 {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 700;
+    }
+    .nav-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+    .nav-btn {
+      appearance: none;
+      border: 1px solid rgba(255,255,255,0.22);
+      background: rgba(255,255,255,0.08);
+      color: #f8fafc;
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+    .nav-btn:hover { background: rgba(255,255,255,0.18); }
+    .nav-btn.active { background: #2563eb; border-color: #3b82f6; }
+    .nav-pill-count {
+      display: inline-block;
+      margin-left: 4px;
+      padding: 0 6px;
+      border-radius: 999px;
+      font-size: 11px;
+      background: rgba(239,68,68,0.9);
+      color: #fff;
+    }
+
+    /* Layout */
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 20px 16px 56px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 20px;
+      margin-bottom: 18px;
+    }
+
+    /* Hero / Summary */
+    .hero {
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 60%, #0f766e 100%);
+      color: #fff;
+      border: none;
+      padding: 22px 24px;
+    }
+    .hero-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 14px;
+    }
+    .hero h2 { margin: 0 0 6px; font-size: 21px; }
+    .hero p { margin: 4px 0; color: rgba(241,245,249,0.92); font-size: 13.5px; }
+    .hero-stats {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .stat-box {
+      background: rgba(255,255,255,0.12);
+      border: 1px solid rgba(255,255,255,0.18);
+      border-radius: 10px;
+      padding: 10px 14px;
+      min-width: 112px;
+      text-align: center;
+    }
+    .stat-num { font-size: 20px; font-weight: 800; line-height: 1.2; }
+    .stat-label { font-size: 11.5px; color: rgba(226,232,240,0.9); }
+    .convention-strip {
+      margin-top: 14px;
+      padding: 10px 14px;
+      border-radius: 10px;
+      background: rgba(15,23,42,0.34);
+      border: 1px solid rgba(255,255,255,0.16);
+      font-size: 13px;
+      color: #e2e8f0;
+    }
+    .convention-strip div + div { margin-top: 4px; }
+
+    /* Zero-Basis Study Roadmap */
+    .roadmap-card {
+      border-left: 5px solid var(--accent);
+      background: linear-gradient(to right, #f0fdfa, #ffffff 30%);
+    }
+    .roadmap-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .roadmap-header h3 { margin: 0; font-size: 16.5px; color: #0f766e; }
+    .roadmap-sub { font-size: 13px; color: var(--muted); }
+    .stages-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 12px;
+    }
+    .stage-box {
+      background: #fff;
+      border: 1px solid #cbd5e1;
+      border-radius: 11px;
+      padding: 12px 13px;
+    }
+    .stage-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: #1e3a8a;
+      margin-bottom: 4px;
+    }
+    .stage-desc {
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 9px;
+      line-height: 1.45;
+    }
+    .stage-pills {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+    .z-pill {
+      appearance: none;
+      border: 1px solid #99f6e4;
+      background: #f0fdfa;
+      color: #0f766e;
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .z-pill:hover { background: #0f766e; color: #fff; border-color: #0f766e; }
+    .z-pill.done-pill { background: #dcfce7; border-color: #86efac; color: #166534; }
+    .z-arrow { color: #94a3b8; font-weight: 700; font-size: 13px; }
+
+    /* Ranked Directory */
+    .section-title {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin: 6px 0 12px;
+    }
+    .section-title h3 { margin: 0; font-size: 17px; }
+    .type-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 14px;
+    }
+    .type-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 16px 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+      transition: transform 0.14s, border-color 0.14s;
+    }
+    .type-card:hover { transform: translateY(-2px); border-color: #93c5fd; }
+    .type-card.big5 { border-top: 4px solid var(--primary); }
+    .type-card.obj4 { border-top: 4px solid var(--accent); }
+    .type-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .rank-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+    }
+    .obj4 .rank-badge { background: var(--accent-soft); color: var(--accent); }
+    .zero-badge {
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--purple-soft);
+      color: var(--purple);
+      border: 1px solid #ddd6fe;
+    }
+    .type-name {
+      margin: 6px 0 6px;
+      font-size: 15px;
+      font-weight: 700;
+      line-height: 1.45;
+      color: var(--ink);
+    }
+    .tag-row { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 6px; }
+    .tag {
+      font-size: 11.5px;
+      padding: 2px 7px;
+      border-radius: 6px;
+      background: #f1f5f9;
+      color: #334155;
+    }
+    .rank-reason {
+      font-size: 12.5px;
+      color: var(--muted);
+      line-height: 1.55;
+      margin: 0;
+    }
+    .prog-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 5px;
+    }
+    .prog-bar {
+      height: 7px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 10px;
+    }
+    .prog-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #2563eb, #0d9488);
+      border-radius: 999px;
+      transition: width 0.25s;
+    }
+    .card-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    /* Buttons */
+    .btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--ink);
+      padding: 8px 13px;
+      border-radius: 9px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.14s;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+    }
+    .btn:hover { background: #f1f5f9; border-color: #cbd5e1; }
+    .btn:disabled { opacity: 0.48; cursor: not-allowed; }
+    .btn-primary { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .btn-primary:hover { background: #1e40af; border-color: #1e40af; }
+    .btn-accent { background: var(--accent); color: #fff; border-color: var(--accent); }
+    .btn-accent:hover { background: #115e59; border-color: #115e59; }
+    .btn-soft { background: var(--primary-soft); color: var(--primary-dark); border-color: #bfdbfe; }
+    .btn-soft:hover { background: #dbeafe; }
+    .btn-warn { background: var(--warn-soft); color: var(--warn); border-color: #fde68a; }
+    .btn-danger-active { background: var(--danger); color: #fff; border-color: var(--danger); }
+    .btn-danger-active:hover { background: #991b1b; }
+    .btn-success-active { background: var(--success); color: #fff; border-color: var(--success); }
+    .btn-success-active:hover { background: #166534; }
+    .btn-sm { padding: 5px 10px; font-size: 12.5px; border-radius: 7px; }
+
+    /* Type Switcher & Mode Header */
+    .type-switcher {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+    .sw-chip {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: #fff;
+      color: #334155;
+      padding: 5px 10px;
+      border-radius: 8px;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .sw-chip.active { background: #0f172a; color: #fff; border-color: #0f172a; }
+    .type-banner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 14px;
+      margin-bottom: 16px;
+    }
+    .type-banner h2 { margin: 6px 0 6px; font-size: 19px; line-height: 1.4; }
+    .mode-tabs {
+      display: inline-flex;
+      background: #e2e8f0;
+      padding: 4px;
+      border-radius: 10px;
+      gap: 4px;
+      flex-shrink: 0;
+    }
+    .mode-tab {
+      appearance: none;
+      border: none;
+      background: transparent;
+      color: #334155;
+      padding: 8px 15px;
+      border-radius: 7px;
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .mode-tab.active-train { background: var(--primary); color: #fff; box-shadow: 0 2px 6px rgba(29,78,216,0.28); }
+    .mode-tab.active-test { background: #0f766e; color: #fff; box-shadow: 0 2px 6px rgba(15,118,110,0.28); }
+
+    /* Concept Lesson & Warmups (Training ONLY) */
+    .lesson-card {
+      border-left: 5px solid var(--primary);
+    }
+    .lesson-kicker {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--primary);
+      background: var(--primary-soft);
+      padding: 3px 9px;
+      border-radius: 6px;
+      margin-bottom: 8px;
+    }
+    .lesson-intro {
+      font-size: 14.5px;
+      margin: 0 0 14px;
+      color: #1e293b;
+    }
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      margin: 10px 0 14px;
+      border-radius: 10px;
+      border: 1px solid #cbd5e1;
+    }
+    .concept-table, .mini-table, .trans-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.2px;
+      background: #fff;
+      min-width: 520px;
+    }
+    .concept-table th, .mini-table th, .trans-table th {
+      background: #f1f5f9;
+      color: #0f172a;
+      font-weight: 700;
+      text-align: left;
+      padding: 9px 11px;
+      border-bottom: 1.5px solid #cbd5e1;
+      border-right: 1px solid #e2e8f0;
+    }
+    .concept-table td, .mini-table td, .trans-table td {
+      padding: 8px 11px;
+      border-bottom: 1px solid #e2e8f0;
+      border-right: 1px solid #f1f5f9;
+      vertical-align: top;
+    }
+    .mini-table tr.hl-ok td { background: #f0fdf4; }
+    .ascii-box {
+      background: #0f172a;
+      color: #e2e8f0;
+      font-family: "JetBrains Mono", "Fira Code", "Noto Sans Mono CJK SC", monospace;
+      font-size: 12.8px;
+      line-height: 1.55;
+      padding: 13px 15px;
+      border-radius: 10px;
+      overflow-x: auto;
+      white-space: pre;
+      margin: 12px 0;
+    }
+    .decision-box {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 12px 15px;
+      margin-top: 12px;
+    }
+    .decision-box h4 { margin: 0 0 6px; font-size: 14px; color: #1e3a8a; }
+    .decision-box ul { margin: 0; padding-left: 19px; font-size: 13.5px; }
+    .decision-box li { margin: 4px 0; }
+
+    /* Warmups */
+    .warmup-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 12px;
+      margin-top: 10px;
+    }
+    .warmup-item {
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      background: #f8fafc;
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .warmup-q { font-size: 13.5px; font-weight: 600; color: #0f172a; }
+    .warmup-a {
+      margin-top: 8px;
+      padding: 9px 11px;
+      border-radius: 8px;
+      background: #f0fdf4;
+      border: 1px solid #bbf7d0;
+      font-size: 13px;
+      color: #14532d;
+      display: none;
+    }
+    .warmup-a.open { display: block; }
+
+    /* Exam Quick Guide (2x2 clean grid, Training ONLY) */
+    .guide-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 12px;
+    }
+    .guide-box {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 13px 15px;
+    }
+    .guide-box h4 { margin: 0 0 7px; font-size: 14px; color: #0f172a; }
+    .guide-box ul, .guide-box ol { margin: 0; padding-left: 19px; font-size: 13.3px; }
+    .guide-box li { margin: 4px 0; }
+    .guide-box.pitfall-box { background: var(--warn-soft); border-color: #fde68a; }
+    .guide-box.pitfall-box h4 { color: var(--warn); }
+
+    /* Problem Cards */
+    .prob-card {
+      scroll-margin-top: 76px;
+      border-top: 4px solid #cbd5e1;
+    }
+    .prob-card.train-card { border-top-color: var(--primary); }
+    .prob-card.test-card { border-top-color: var(--accent); }
+    .prob-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+    .prob-title { margin: 0 0 4px; font-size: 16px; font-weight: 700; }
+    .prob-meta { font-size: 12px; color: var(--muted); display: flex; flex-wrap: wrap; gap: 10px; }
+    .prob-target {
+      margin: 0 0 12px;
+      padding: 8px 12px;
+      background: #f5f3ff;
+      border: 1px solid #ddd6fe;
+      border-radius: 8px;
+      font-size: 13px;
+      color: #4c1d95;
+    }
+    .prob-actions { display: flex; flex-wrap: wrap; gap: 7px; flex-shrink: 0; }
+    .prob-stem {
+      font-size: 14.5px;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 14px 16px;
+      margin-bottom: 14px;
+      overflow-x: auto;
+      overflow-y: hidden;
+    }
+    .prob-stem ol, .prob-stem ul { margin: 8px 0 2px; padding-left: 22px; }
+    .prob-stem li { margin: 4px 0; }
+    .svg-wrap {
+      display: flex;
+      justify-content: center;
+      margin: 10px 0 14px;
+      overflow-x: auto;
+    }
+    .graph-svg {
+      max-width: 100%;
+      width: 340px;
+      height: auto;
+      background: #fff;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 6px;
+    }
+
+    /* 4 Elements in Training */
+    .elem-label {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 14px 0 8px;
+      font-size: 14px;
+      font-weight: 800;
+      color: #1e3a8a;
+    }
+    .step-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 10px 0 12px;
+      align-items: center;
+    }
+    .step-progress-pill {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--muted);
+      background: #f1f5f9;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+    .step-list { display: flex; flex-direction: column; gap: 10px; }
+    .step-item {
+      border: 1px solid #bfdbfe;
+      border-left: 4px solid var(--primary);
+      border-radius: 10px;
+      background: #ffffff;
+      padding: 12px 15px;
+      display: none;
+    }
+    .step-item.revealed { display: block; }
+    .step-item-title {
+      font-size: 14.2px;
+      font-weight: 700;
+      color: #1e3a8a;
+      margin-bottom: 5px;
+    }
+    .step-why {
+      font-size: 13px;
+      color: #0f766e;
+      background: #f0fdfa;
+      border-radius: 7px;
+      padding: 6px 10px;
+      margin-bottom: 8px;
+    }
+    .step-detail {
+      font-size: 13.8px;
+      color: #0f172a;
+      overflow-x: auto;
+      overflow-y: hidden;
+    }
+    .step-detail ol, .step-detail ul { margin: 6px 0; padding-left: 22px; }
+    .step-detail li { margin: 4px 0; }
+    .exam-answer-box {
+      margin-top: 12px;
+      border: 1.5px solid #86efac;
+      border-radius: 11px;
+      background: #f0fdf4;
+      padding: 14px 16px;
+      display: none;
+    }
+    .exam-answer-box.open { display: block; }
+    .exam-answer-title {
+      font-size: 14.2px;
+      font-weight: 800;
+      color: #166534;
+      margin-bottom: 8px;
+    }
+    .exam-answer-body {
+      font-size: 13.8px;
+      color: #0f172a;
+      background: #fff;
+      border: 1px solid #dcfce7;
+      border-radius: 8px;
+      padding: 12px 14px;
+      overflow-x: auto;
+      overflow-y: hidden;
+    }
+
+    /* Rubric & Pitfalls */
+    .rubric-box {
+      margin-top: 12px;
+      background: #fff;
+      border: 1px solid #cbd5e1;
+      border-radius: 9px;
+      padding: 11px 14px;
+    }
+    .rubric-box h5 { margin: 0 0 7px; font-size: 13.5px; color: #0f172a; }
+    .rubric-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      font-size: 13.2px;
+      padding: 4px 0;
+      cursor: pointer;
+    }
+    .rubric-item input[type="checkbox"] {
+      margin-top: 4px;
+      width: 15px;
+      height: 15px;
+      accent-color: var(--success);
+      flex-shrink: 0;
+    }
+    .rubric-item.checked span { color: #166534; text-decoration: line-through; text-decoration-color: rgba(22,101,52,0.4); }
+    .pitfall-mini {
+      margin-top: 10px;
+      background: var(--warn-soft);
+      border: 1px solid #fde68a;
+      border-radius: 9px;
+      padding: 10px 14px;
+      font-size: 13px;
+      color: #78350f;
+    }
+    .pitfall-mini strong { color: #b45309; }
+    .pitfall-mini ul { margin: 4px 0 0; padding-left: 19px; }
+
+    /* Test Mode Inputs & Solution */
+    .test-banner {
+      background: linear-gradient(135deg, #0f766e, #115e59);
+      color: #fff;
+      border: none;
+      padding: 15px 18px;
+    }
+    .test-banner h3 { margin: 0 0 4px; font-size: 16px; }
+    .test-banner p { margin: 0; font-size: 13px; color: rgba(240,253,250,0.92); }
+    .opt-list { display: flex; flex-direction: column; gap: 8px; margin: 10px 0 14px; }
+    .opt-label {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      padding: 9px 12px;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      background: #fff;
+      cursor: pointer;
+      font-size: 14px;
+    }
+    .opt-label:hover { background: #f8fafc; border-color: #93c5fd; }
+    .subitem-row {
+      padding: 9px 12px;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      background: #fff;
+      margin-bottom: 8px;
+      font-size: 13.8px;
+    }
+    .tf-radios { display: inline-flex; gap: 12px; margin-top: 6px; }
+    .fill-input {
+      width: 100%;
+      margin-top: 6px;
+      padding: 7px 10px;
+      border: 1px solid #cbd5e1;
+      border-radius: 7px;
+      font-size: 13.5px;
+      font-family: inherit;
+    }
+    .scratch-area {
+      width: 100%;
+      min-height: 92px;
+      padding: 10px 12px;
+      border: 1px solid #cbd5e1;
+      border-radius: 9px;
+      font-size: 13.5px;
+      font-family: inherit;
+      resize: vertical;
+      margin-bottom: 12px;
+    }
+    .test-solution {
+      margin-top: 14px;
+      border: 1.5px solid #86efac;
+      background: #f0fdf4;
+      border-radius: 11px;
+      padding: 14px 16px;
+    }
+    .auto-feedback {
+      padding: 8px 12px;
+      border-radius: 8px;
+      font-size: 13.2px;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+    .auto-feedback.ok { background: #dcfce7; color: #166534; }
+    .auto-feedback.mid { background: #fef3c7; color: #92400e; }
+    .test-steps {
+      background: #fff;
+      border: 1px solid #dcfce7;
+      border-radius: 8px;
+      padding: 11px 14px;
+      margin-top: 8px;
+      font-size: 13.6px;
+      overflow-x: auto;
+    }
+    .test-steps ol { margin: 4px 0 0; padding-left: 20px; }
+    .test-steps li { margin: 5px 0; }
+
+    /* KaTeX overflow safety */
+    .katex-display {
+      overflow-x: auto;
+      overflow-y: hidden;
+      padding: 4px 0;
+      margin: 0.6em 0 !important;
+      max-width: 100%;
+    }
+    .katex { font-size: 1.03em; }
+
+    /* Mobile tweaks */
+    @media (max-width: 640px) {
+      .container { padding: 14px 10px 44px; }
+      .card { padding: 14px 13px; }
+      .type-grid { grid-template-columns: 1fr; }
+      .card-actions { grid-template-columns: 1fr; }
+      .hero h2 { font-size: 18px; }
+      .brand h1 { font-size: 14.5px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand" id="brandHome">
+        <span class="brand-badge">离散数学</span>
+        <h1>期末题型汇编 · 零基础带做与独立测试</h1>
+      </div>
+      <div class="nav-actions">
+        <button class="nav-btn active" id="navHome">题型目录</button>
+        <button class="nav-btn" id="navWrong">错题本 <span class="nav-pill-count" id="wrongBadge">0</span></button>
+        <button class="nav-btn" id="navReset">重置进度</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container" id="app"></main>
+
+  <script src="./资源/katex/katex.min.js"></script>
+  <script src="./资源/katex/contrib/auto-render.min.js"></script>
+  <script src="./资源/data.js"></script>
+  <script>
+  (function () {
+    "use strict";
+    const DATA = window.EXAM_DATA;
+    const STORAGE_KEY = "discrete_math_exam_v2_state";
+
+    function defaultState() {
+      return {
+        done: {},          // probId -> true (mastered train)
+        wrong: {},         // probId -> true
+        submitted: {},     // testProbId -> true
+        rubricChecked: {}, // "probId::idx" -> true
+        testDraft: {}      // testProbId -> user answer object/string
+      };
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return defaultState();
+        const parsed = JSON.parse(raw);
+        return Object.assign(defaultState(), parsed);
+      } catch (e) {
+        return defaultState();
+      }
+    }
+
+    function saveState() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+    }
+
+    let state = loadState();
+    let route = { view: "home", typeId: "T1", mode: "train" };
+
+    // In-memory UI state preserved across in-place button actions
+    const ui = {
+      revealed: {},     // trainProbId -> integer count of revealed walkthrough steps (0..N)
+      examOpen: {},     // trainProbId -> boolean (whether examAnswer+rubric+pitfalls panel is open)
+      warmupOpen: {}    // "T1::0" -> boolean
+    };
+
+    const $app = document.getElementById("app");
+    const $wrongBadge = document.getElementById("wrongBadge");
+    const $navHome = document.getElementById("navHome");
+    const $navWrong = document.getElementById("navWrong");
+
+    function renderMath(el) {
+      if (typeof renderMathInElement === "function" && el) {
+        renderMathInElement(el, {
+          delimiters: [
+            { left: "$$", right: "$$", display: true },
+            { left: "$", right: "$", display: false }
+          ],
+          throwOnError: false,
+          strict: "ignore"
+        });
+      }
+    }
+
+    function countStats() {
+      let totalTrain = 0, doneTrain = 0, totalTest = 0, doneTest = 0;
+      for (const t of DATA.types) {
+        totalTrain += t.train.length;
+        totalTest += t.test.length;
+        for (const q of t.train) if (state.done[q.id]) doneTrain++;
+        for (const q of t.test) if (state.submitted[q.id]) doneTest++;
+      }
+      const wrongCount = Object.keys(state.wrong).filter(k => state.wrong[k]).length;
+      return { totalTrain, doneTrain, totalTest, doneTest, wrongCount };
+    }
+
+    function typeStats(t) {
+      const trDone = t.train.filter(q => state.done[q.id]).length;
+      const teDone = t.test.filter(q => state.submitted[q.id]).length;
+      const wr = [...t.train, ...t.test].filter(q => state.wrong[q.id]).length;
+      const total = t.train.length + t.test.length;
+      const pct = total ? Math.round(((trDone + teDone) / total) * 100) : 0;
+      return { trDone, trTotal: t.train.length, teDone, teTotal: t.test.length, wr, pct };
+    }
+
+    function updateNavBadges() {
+      const s = countStats();
+      $wrongBadge.textContent = String(s.wrongCount);
+      $navHome.classList.toggle("active", route.view === "home");
+      $navWrong.classList.toggle("active", route.view === "wrong");
+    }
+
+    function escapeHtml(s) {
+      return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+    }
+
+    function getType(id) {
+      return DATA.types.find(t => t.id === id) || DATA.types[0];
+    }
+
+    // ==================== HOME VIEW ====================
+    function renderHome() {
+      const s = countStats();
+      const totalAll = s.totalTrain + s.totalTest;
+      const doneAll = s.doneTrain + s.doneTest;
+      const pctAll = totalAll ? Math.round((doneAll / totalAll) * 100) : 0;
+
+      const stageHtml = DATA.meta.zeroStages.map(st => {
+        const pills = st.ids.map((tid, idx) => {
+          const t = getType(tid);
+          const ts = typeStats(t);
+          const isDone = ts.trDone === ts.trTotal && ts.trTotal > 0;
+          return `${idx > 0 ? '<span class="z-arrow">→</span>' : ''}
+            <button class="z-pill ${isDone ? 'done-pill' : ''}" data-go-type="${tid}" data-go-mode="train" title="点击进入 ${tid} 零基础训练">
+              第${t.zeroOrder}步 · ${tid}（排#${t.rank}）${isDone ? ' ✓' : ''}
+            </button>`;
+        }).join("");
+        return `<div class="stage-box">
+          <div class="stage-title">${escapeHtml(st.title)}</div>
+          <div class="stage-desc">${escapeHtml(st.desc)}</div>
+          <div class="stage-pills">${pills}</div>
+        </div>`;
+      }).join("");
+
+      const cardsHtml = DATA.types.map(t => {
+        const ts = typeStats(t);
+        const cls = t.rank <= 5 ? "big5" : "obj4";
+        const tags = t.tags.map(tag => `<span class="tag">${escapeHtml(tag)}</span>`).join("");
+        return `<article class="type-card ${cls}">
+          <div>
+            <div class="type-head">
+              <span class="rank-badge">重要性第 ${t.rank} 名 · ${t.id}</span>
+              <span class="zero-badge">零基础第 ${t.zeroOrder} 步</span>
+            </div>
+            <h4 class="type-name">${t.name}</h4>
+            <div class="tag-row">${tags}</div>
+            <p class="rank-reason"><strong>排序依据：</strong>${t.rankReason}</p>
+          </div>
+          <div>
+            <div class="prog-row">
+              <span>训练 ${ts.trDone}/${ts.trTotal} · 测试 ${ts.teDone}/${ts.teTotal}</span>
+              <span>${ts.wr > 0 ? `<strong style="color:#b91c1c">错题 ${ts.wr}</strong>` : `${ts.pct}%`}</span>
+            </div>
+            <div class="prog-bar"><div class="prog-fill" style="width:${ts.pct}%"></div></div>
+            <div class="card-actions">
+              <button class="btn btn-primary" data-go-type="${t.id}" data-go-mode="train">零基础训练 (${t.train.length}题)</button>
+              <button class="btn btn-accent" data-go-type="${t.id}" data-go-mode="test">独立测试 (${t.test.length}题)</button>
+            </div>
+          </div>
+        </article>`;
+      }).join("");
+
+      $app.innerHTML = `
+        <section class="card hero">
+          <div class="hero-top">
+            <div>
+              <h2>《离散数学》期末冲刺题型汇编（离线版）</h2>
+              <p>${escapeHtml(DATA.meta.course)}</p>
+              <p><strong>试卷结构：</strong>${escapeHtml(DATA.meta.examFormat)}</p>
+            </div>
+            <div class="hero-stats">
+              <div class="stat-box"><div class="stat-num">${doneAll}/${totalAll}</div><div class="stat-label">总完成进度 (${pctAll}%)</div></div>
+              <div class="stat-box"><div class="stat-num">${s.doneTrain}/${s.totalTrain}</div><div class="stat-label">训练已掌握</div></div>
+              <div class="stat-box"><div class="stat-num">${s.doneTest}/${s.totalTest}</div><div class="stat-label">测试已交卷</div></div>
+              <div class="stat-box"><div class="stat-num">${s.wrongCount}</div><div class="stat-label">已标错题</div></div>
+            </div>
+          </div>
+          <div class="convention-strip">
+            ${DATA.meta.conventions.map(c => `<div>📌 ${escapeHtml(c)}</div>`).join("")}
+          </div>
+        </section>
+
+        <section class="card roadmap-card" id="zeroRoadmap">
+          <div class="roadmap-header">
+            <h3>🧭 零基础建议学习顺序（先打地基、再攻综合大题）</h3>
+            <span class="roadmap-sub">目录仍按考试重要性升序排列；若基础薄弱，建议按下方 1→9 步依次点击进入训练</span>
+          </div>
+          <div class="stages-grid">${stageHtml}</div>
+        </section>
+
+        <div class="section-title">
+          <h3>📋 考试重要性排名目录（第 1 名 → 第 9 名）</h3>
+          <span style="font-size:13px;color:#475569">T1–T5 对应黑板必考五大解答/证明题（约 50 分）；T6–T9 对应客观题四大板块（50 分）</span>
+        </div>
+        <section class="type-grid">${cardsHtml}</section>
+      `;
+
+      $app.querySelectorAll("[data-go-type]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          route = { view: "type", typeId: btn.dataset.goType, mode: btn.dataset.goMode };
+          render();
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        });
+      });
+      renderMath($app);
+    }
+
+    // ==================== TYPE VIEW (TRAIN vs TEST) ====================
+    function renderType() {
+      const t = getType(route.typeId);
+      const isTrain = route.mode === "train";
+
+      const switcherHtml = DATA.types.map(item => `
+        <button class="sw-chip ${item.id === t.id ? 'active' : ''}" data-switch-type="${item.id}">
+          #${item.rank} ${item.id}
+        </button>`).join("");
+
+      let bodyHtml = "";
+      if (isTrain) {
+        bodyHtml = renderTrainBody(t);
+      } else {
+        bodyHtml = renderTestBody(t);
+      }
+
+      $app.innerHTML = `
+        <div class="type-switcher">${switcherHtml}</div>
+        <section class="card">
+          <div class="type-banner">
+            <div style="flex:1;min-width:260px">
+              <div class="type-head" style="justify-content:flex-start;gap:8px">
+                <span class="rank-badge">重要性第 ${t.rank} 名 · ${t.id}</span>
+                <span class="zero-badge">零基础第 ${t.zeroOrder} 步 · ${escapeHtml(t.zeroStage)}</span>
+              </div>
+              <h2>${t.name}</h2>
+              <p class="rank-reason"><strong>排名依据：</strong>${t.rankReason}</p>
+            </div>
+            <div class="mode-tabs" role="tablist">
+              <button class="mode-tab ${isTrain ? 'active-train' : ''}" id="tabTrain">零基础训练 (${t.train.length}题)</button>
+              <button class="mode-tab ${!isTrain ? 'active-test' : ''}" id="tabTest">独立测试 (${t.test.length}题)</button>
+            </div>
+          </div>
+        </section>
+        ${bodyHtml}
+      `;
+
+      $app.querySelectorAll("[data-switch-type]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          route.typeId = btn.dataset.switchType;
+          render();
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        });
+      });
+      document.getElementById("tabTrain").addEventListener("click", () => {
+        if (route.mode !== "train") { route.mode = "train"; render(); }
+      });
+      document.getElementById("tabTest").addEventListener("click", () => {
+        if (route.mode !== "test") { route.mode = "test"; render(); }
+      });
+
+      if (isTrain) bindTrainEvents(t);
+      else bindTestEvents(t);
+
+      renderMath($app);
+    }
+
+    function renderConceptAndGuide(t) {
+      const cl = t.conceptLesson;
+      const ths = cl.table.headers.map(h => `<th>${h}</th>`).join("");
+      const trs = cl.table.rows.map(row => `<tr>${row.map(cell => `<td>${cell}</td>`).join("")}</tr>`).join("");
+      const dtItems = cl.decisionTree.map(d => `<li>${d}</li>`).join("");
+
+      const warmupsHtml = t.warmups.map((w, idx) => {
+        const wKey = `${t.id}::${idx}`;
+        const isOpen = !!ui.warmupOpen[wKey];
+        return `<div class="warmup-item">
+          <div class="warmup-q">热身 ${idx + 1}：${w.q}</div>
+          <div>
+            <button class="btn btn-sm btn-soft" data-warmup-toggle="${wKey}">${isOpen ? '收起自测解析' : '查看自测解析'}</button>
+            <div class="warmup-a ${isOpen ? 'open' : ''}" data-warmup-panel="${wKey}">${w.a}</div>
+          </div>
+        </div>`;
+      }).join("");
+
+      return `
+        <section class="card lesson-card" id="conceptLessonSection">
+          <span class="lesson-kicker">① 零基础前置概念课（先看懂再做题）</span>
+          <p class="lesson-intro">${cl.intro}</p>
+          <div class="table-wrap">
+            <table class="concept-table">
+              <thead><tr>${ths}</tr></thead>
+              <tbody>${trs}</tbody>
+            </table>
+          </div>
+          ${cl.visual ? `<div class="table-wrap" style="border:none">${cl.visual}</div>` : ""}
+          <div class="decision-box">
+            <h4>⚡ 3 秒选法决策树</h4>
+            <ul>${dtItems}</ul>
+          </div>
+        </section>
+
+        <section class="card" id="warmupSection">
+          <span class="lesson-kicker" style="background:#f0fdfa;color:#0f766e">② 10 秒热身自测（先自己口答，再点开核对）</span>
+          <div class="warmup-grid">${warmupsHtml}</div>
+        </section>
+
+        <section class="card" id="examGuideSection">
+          <span class="lesson-kicker" style="background:#f5f3ff;color:#6d28d9">③ 考场速查卡（识别 · 条件 · 步骤 · 陷阱）</span>
+          <div class="guide-grid">
+            <div class="guide-box">
+              <h4>🔍 识别信号</h4>
+              <ul>${t.signals.map(s => `<li>${s}</li>`).join("")}</ul>
+            </div>
+            <div class="guide-box">
+              <h4>📐 适用条件与考场口径</h4>
+              <p style="margin:0;font-size:13.3px">${t.conditions}</p>
+            </div>
+            <div class="guide-box">
+              <h4>🧭 标准解题步骤</h4>
+              <ol>${t.template.map(s => `<li>${s}</li>`).join("")}</ol>
+            </div>
+            <div class="guide-box pitfall-box">
+              <h4>⚠️ 本题型高频陷阱</h4>
+              <ul>${t.pitfalls.map(s => `<li>${s}</li>`).join("")}</ul>
+            </div>
+          </div>
+        </section>
+      `;
+    }
+
+    function renderRubricList(probId, rubric) {
+      return rubric.map((item, idx) => {
+        const key = `${probId}::${idx}`;
+        const checked = !!state.rubricChecked[key];
+        return `<label class="rubric-item ${checked ? 'checked' : ''}" data-rubric-label="${key}">
+          <input type="checkbox" data-rubric-key="${key}" ${checked ? 'checked' : ''} />
+          <span>${item}</span>
+        </label>`;
+      }).join("");
+    }
+
+    function renderTrainBody(t) {
+      const probsHtml = t.train.map((q, qIdx) => {
+        const totalSteps = q.walkthrough.length;
+        const rev = Math.min(ui.revealed[q.id] || 0, totalSteps);
+        const examOpen = !!ui.examOpen[q.id];
+        const allOpen = (rev === totalSteps) && examOpen;
+        const isWrong = !!state.wrong[q.id];
+        const isDone = !!state.done[q.id];
+
+        const transRows = q.translation.map(r => `
+          <tr>
+            <td><strong>${r.phrase}</strong></td>
+            <td>${r.symbol}</td>
+            <td>${r.meaning}</td>
+            <td>${r.clue}</td>
+          </tr>`).join("");
+
+        const stepsHtml = q.walkthrough.map((st, sIdx) => `
+          <div class="step-item ${sIdx < rev ? 'revealed' : ''}" data-step-item="${q.id}" data-step-idx="${sIdx}">
+            <div class="step-item-title">${st.title}</div>
+            <div class="step-why">💡 <strong>为什么这样做：</strong>${st.why}</div>
+            <div class="step-detail">${st.detail}</div>
+          </div>`).join("");
+
+        return `<article class="card prob-card train-card" id="prob-${q.id}" data-prob-card="${q.id}">
+          <div class="prob-head">
+            <div>
+              <h3 class="prob-title">${q.title}</h3>
+              <div class="prob-meta">
+                <span>📚 ${escapeHtml(q.source)}</span>
+                <span>✅ ${escapeHtml(q.answerOrigin)}</span>
+              </div>
+            </div>
+            <div class="prob-actions">
+              <button class="btn btn-sm ${isWrong ? 'btn-danger-active' : ''}" data-toggle-wrong="${q.id}">
+                ${isWrong ? '★ 已标错题' : '☆ 标记错题'}
+              </button>
+              <button class="btn btn-sm ${isDone ? 'btn-success-active' : ''}" data-toggle-done="${q.id}">
+                ${isDone ? '✓ 已掌握' : '○ 标记已掌握'}
+              </button>
+            </div>
+          </div>
+
+          ${q.target ? `<div class="prob-target">🎯 <strong>本例训练目标：</strong>${q.target}</div>` : ""}
+          ${q.svg ? `<div class="svg-wrap">${q.svg}</div>` : ""}
+          <div class="prob-stem">${q.stem}</div>
+
+          <div class="elem-label"><span>① 读题翻译（把中文条件拆成数学符号与审题线索）</span></div>
+          <div class="table-wrap">
+            <table class="trans-table">
+              <thead><tr><th>题干信息 / 原话</th><th>数学符号 / 工具</th><th>含义 / 转换</th><th>审题线索</th></tr></thead>
+              <tbody>${transRows}</tbody>
+            </table>
+          </div>
+
+          <div class="elem-label">
+            <span>② 按题定制分步带做（零跳步演算）</span>
+            <span class="step-progress-pill" data-step-pill="${q.id}">已展开 ${rev} / ${totalSteps} 步</span>
+          </div>
+          <div class="step-toolbar">
+            <button class="btn btn-primary btn-sm" data-next-step="${q.id}" ${rev >= totalSteps ? 'disabled' : ''}>
+              显示下一步 (${Math.min(rev + 1, totalSteps)}/${totalSteps})
+            </button>
+            <button class="btn btn-soft btn-sm" data-toggle-all="${q.id}">
+              ${allOpen ? '收起全部步骤与解答' : '一键展开全部步骤与解答'}
+            </button>
+            <button class="btn btn-sm" data-toggle-exam="${q.id}">
+              ${examOpen ? '隐藏考场标准作答' : '查看考场标准作答与得分点'}
+            </button>
+          </div>
+          <div class="step-list">${stepsHtml}</div>
+
+          <div class="exam-answer-box ${examOpen ? 'open' : ''}" data-exam-panel="${q.id}">
+            <div class="exam-answer-title">③ 考场标准作答（直接可抄卷的完整规范格式）</div>
+            <div class="exam-answer-body">${q.examAnswer}</div>
+            <div class="rubric-box">
+              <h5>④ 逐条核对建议得分点（点击勾选自检）</h5>
+              ${renderRubricList(q.id, q.rubric)}
+            </div>
+            <div class="pitfall-mini">
+              <strong>⚠️ 本题专属避坑：</strong>
+              <ul>${q.pitfalls.map(p => `<li>${p}</li>`).join("")}</ul>
+            </div>
+          </div>
+        </article>`;
+      }).join("");
+
+      return renderConceptAndGuide(t) + probsHtml;
+    }
+
+    function syncTrainCardUI(probId, totalSteps) {
+      const rev = ui.revealed[probId] || 0;
+      const examOpen = !!ui.examOpen[probId];
+      const allOpen = (rev === totalSteps) && examOpen;
+
+      const card = document.querySelector(`[data-prob-card="${probId}"]`);
+      if (!card) return;
+
+      card.querySelectorAll(`[data-step-item="${probId}"]`).forEach(el => {
+        const idx = Number(el.dataset.stepIdx);
+        el.classList.toggle("revealed", idx < rev);
+      });
+
+      const pill = card.querySelector(`[data-step-pill="${probId}"]`);
+      if (pill) pill.textContent = `已展开 ${rev} / ${totalSteps} 步`;
+
+      const nextBtn = card.querySelector(`[data-next-step="${probId}"]`);
+      if (nextBtn) {
+        nextBtn.disabled = rev >= totalSteps;
+        nextBtn.textContent = rev >= totalSteps
+          ? `全部 ${totalSteps} 步已展开`
+          : `显示下一步 (${rev + 1}/${totalSteps})`;
+      }
+
+      const toggleAllBtn = card.querySelector(`[data-toggle-all="${probId}"]`);
+      if (toggleAllBtn) {
+        toggleAllBtn.textContent = allOpen ? "收起全部步骤与解答" : "一键展开全部步骤与解答";
+      }
+
+      const toggleExamBtn = card.querySelector(`[data-toggle-exam="${probId}"]`);
+      if (toggleExamBtn) {
+        toggleExamBtn.textContent = examOpen ? "隐藏考场标准作答" : "查看考场标准作答与得分点";
+      }
+
+      const examPanel = card.querySelector(`[data-exam-panel="${probId}"]`);
+      if (examPanel) examPanel.classList.toggle("open", examOpen);
+    }
+
+    function bindTrainEvents(t) {
+      // Warmup toggles (in-place, no re-render)
+      $app.querySelectorAll("[data-warmup-toggle]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const key = btn.dataset.warmupToggle;
+          const next = !ui.warmupOpen[key];
+          ui.warmupOpen[key] = next;
+          btn.textContent = next ? "收起自测解析" : "查看自测解析";
+          const panel = $app.querySelector(`[data-warmup-panel="${key}"]`);
+          if (panel) panel.classList.toggle("open", next);
+        });
+      });
+
+      // Walkthrough progressive & synced toggle controls (in-place)
+      for (const q of t.train) {
+        const total = q.walkthrough.length;
+        const nextBtn = $app.querySelector(`[data-next-step="${q.id}"]`);
+        const allBtn = $app.querySelector(`[data-toggle-all="${q.id}"]`);
+        const examBtn = $app.querySelector(`[data-toggle-exam="${q.id}"]`);
+
+        if (nextBtn) {
+          nextBtn.addEventListener("click", () => {
+            const cur = ui.revealed[q.id] || 0;
+            if (cur < total) {
+              ui.revealed[q.id] = cur + 1;
+              syncTrainCardUI(q.id, total);
+            }
+          });
+        }
+        if (allBtn) {
+          allBtn.addEventListener("click", () => {
+            const cur = ui.revealed[q.id] || 0;
+            const isAllOpen = (cur === total) && !!ui.examOpen[q.id];
+            if (isAllOpen) {
+              ui.revealed[q.id] = 0;
+              ui.examOpen[q.id] = false;
+            } else {
+              ui.revealed[q.id] = total;
+              ui.examOpen[q.id] = true;
+            }
+            syncTrainCardUI(q.id, total);
+          });
+        }
+        if (examBtn) {
+          examBtn.addEventListener("click", () => {
+            ui.examOpen[q.id] = !ui.examOpen[q.id];
+            syncTrainCardUI(q.id, total);
+          });
+        }
+      }
+
+      // Common in-place buttons: wrong, done, rubric checkboxes — NEVER reset expanded steps!
+      bindCommonCardButtons();
+    }
+
+    // ==================== TEST MODE (STRICTLY HIDES CONCEPT/WARMUPS/GUIDE/ANSWERS) ====================
+    function renderTestInput(q) {
+      const draft = state.testDraft[q.id];
+      const disabled = state.submitted[q.id] ? "disabled" : "";
+      if (q.objType === "multi" && q.options) {
+        const picked = Array.isArray(draft) ? draft : [];
+        return `<div class="opt-list">
+          ${q.options.map(opt => `
+            <label class="opt-label">
+              <input type="checkbox" name="opt-${q.id}" value="${opt.key}" ${picked.includes(opt.key) ? 'checked' : ''} ${disabled} />
+              <span><strong>${opt.key}.</strong> ${opt.text}</span>
+            </label>`).join("")}
+        </div>`;
+      }
+      if (q.objType === "tf-group" && q.subitems) {
+        const map = (draft && typeof draft === "object") ? draft : {};
+        return `<div style="margin:10px 0 14px">
+          ${q.subitems.map((sub, i) => `
+            <div class="subitem-row">
+              <div><strong>${sub.label}</strong> ${sub.text}</div>
+              <div class="tf-radios">
+                <label><input type="radio" name="tf-${q.id}-${i}" value="T" ${map[i] === 'T' ? 'checked' : ''} ${disabled} /> √（正确）</label>
+                <label><input type="radio" name="tf-${q.id}-${i}" value="F" ${map[i] === 'F' ? 'checked' : ''} ${disabled} /> ×（错误）</label>
+              </div>
+            </div>`).join("")}
+        </div>`;
+      }
+      if (q.objType === "fill-group" && q.subitems) {
+        const map = (draft && typeof draft === "object") ? draft : {};
+        return `<div style="margin:10px 0 14px">
+          ${q.subitems.map((sub, i) => `
+            <div class="subitem-row">
+              <div><strong>${sub.label}</strong> ${sub.text}</div>
+              <input class="fill-input" type="text" data-fill-idx="${i}" data-fill-prob="${q.id}" placeholder="输入你的填空结果（可手算后核对）" value="${escapeHtml(map[i] || '')}" ${disabled} />
+            </div>`).join("")}
+        </div>`;
+      }
+      return `<textarea class="scratch-area" data-scratch-prob="${q.id}" placeholder="在此记录你的解题要点、公式或关键步骤（也可在草稿纸上完整作答后点击下方交卷核对）" ${disabled}>${escapeHtml(typeof draft === 'string' ? draft : '')}</textarea>`;
+    }
+
+    function evaluateObjective(q) {
+      const draft = state.testDraft[q.id];
+      if (q.objType === "multi") {
+        const picked = (Array.isArray(draft) ? [...draft].sort().join("") : "");
+        if (!picked) return { cls: "mid", text: `未勾选选项。标准答案：${q.answer}` };
+        if (picked === q.answer) return { cls: "ok", text: `✓ 客观判分：全对！（你的选择：${picked}）` };
+        return { cls: "mid", text: `你的选择：${picked} ｜ 标准答案：${q.answer}（请核对下方逐项解析）` };
+      }
+      if (q.objType === "tf-group" && q.subitems) {
+        const map = (draft && typeof draft === "object") ? draft : {};
+        let right = 0;
+        q.subitems.forEach((sub, i) => { if (map[i] === sub.ans) right++; });
+        const cls = right === q.subitems.length ? "ok" : "mid";
+        return { cls, text: `客观判分：答对 ${right} / ${q.subitems.length} 小题（对照下方逐题依据）` };
+      }
+      return null;
+    }
+
+    function renderTestBody(t) {
+      const probsHtml = t.test.map(q => {
+        const isSub = !!state.submitted[q.id];
+        const isWrong = !!state.wrong[q.id];
+        const fb = isSub ? evaluateObjective(q) : null;
+
+        const solHtml = isSub ? `
+          <div class="test-solution" data-test-solution="${q.id}">
+            ${fb ? `<div class="auto-feedback ${fb.cls}">${fb.text}</div>` : ""}
+            <div class="exam-answer-title">✅ 参考答案与解析</div>
+            <div class="exam-answer-body"><strong>参考答案：</strong>${q.answer}</div>
+            <div class="test-steps">
+              <strong>关键步骤：</strong>
+              <ol>${q.steps.map(st => `<li>${st}</li>`).join("")}</ol>
+            </div>
+            <div class="rubric-box">
+              <h5>逐条核对得分点（点击勾选自检）</h5>
+              ${renderRubricList(q.id, q.rubric)}
+            </div>
+            <div class="pitfall-mini">
+              <strong>⚠️ 易错提醒：</strong>
+              <ul>${q.pitfalls.map(p => `<li>${p}</li>`).join("")}</ul>
+            </div>
+          </div>` : "";
+
+        return `<article class="card prob-card test-card" id="prob-${q.id}" data-prob-card="${q.id}">
+          <div class="prob-head">
+            <div>
+              <h3 class="prob-title">${q.title}</h3>
+              <div class="prob-meta">
+                <span>📚 ${escapeHtml(q.source)}</span>
+                <span>✅ ${escapeHtml(q.answerOrigin)}</span>
+              </div>
+            </div>
+            <div class="prob-actions">
+              <button class="btn btn-sm ${isWrong ? 'btn-danger-active' : ''}" data-toggle-wrong="${q.id}">
+                ${isWrong ? '★ 已标错题' : '☆ 标记错题'}
+              </button>
+            </div>
+          </div>
+          ${q.svg ? `<div class="svg-wrap">${q.svg}</div>` : ""}
+          <div class="prob-stem">${q.stem}</div>
+          ${renderTestInput(q)}
+          <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center">
+            ${!isSub
+              ? `<button class="btn btn-accent" data-submit-test="${q.id}">交卷核对（显示答案与得分点）</button>`
+              : `<button class="btn btn-warn" data-retry-test="${q.id}">重新作答（隐藏解析）</button>`}
+          </div>
+          ${solHtml}
+        </article>`;
+      }).join("");
+
+      return `
+        <section class="card test-banner" id="testIsolationBanner">
+          <h3>📝 独立测试模式（无提示闭卷自测）</h3>
+          <p>为检验真实掌握度，概念课、热身自测、考场速查卡及所有解析均已完全隐藏。请独立作答后点击「交卷核对」逐条检查得分点。</p>
+        </section>
+        ${probsHtml}
+      `;
+    }
+
+    function bindTestEvents(t) {
+      for (const q of t.test) {
+        // Save inputs
+        if (q.objType === "multi") {
+          $app.querySelectorAll(`input[name="opt-${q.id}"]`).forEach(cb => {
+            cb.addEventListener("change", () => {
+              const vals = [...$app.querySelectorAll(`input[name="opt-${q.id}"]:checked`)].map(x => x.value);
+              state.testDraft[q.id] = vals;
+              saveState();
+            });
+          });
+        } else if (q.objType === "tf-group" && q.subitems) {
+          q.subitems.forEach((_, i) => {
+            $app.querySelectorAll(`input[name="tf-${q.id}-${i}"]`).forEach(rd => {
+              rd.addEventListener("change", () => {
+                if (!state.testDraft[q.id] || typeof state.testDraft[q.id] !== "object") state.testDraft[q.id] = {};
+                state.testDraft[q.id][i] = rd.value;
+                saveState();
+              });
+            });
+          });
+        } else if (q.objType === "fill-group") {
+          $app.querySelectorAll(`input[data-fill-prob="${q.id}"]`).forEach(inp => {
+            inp.addEventListener("input", () => {
+              if (!state.testDraft[q.id] || typeof state.testDraft[q.id] !== "object") state.testDraft[q.id] = {};
+              state.testDraft[q.id][inp.dataset.fillIdx] = inp.value;
+              saveState();
+            });
+          });
+        } else {
+          const ta = $app.querySelector(`textarea[data-scratch-prob="${q.id}"]`);
+          if (ta) {
+            ta.addEventListener("input", () => {
+              state.testDraft[q.id] = ta.value;
+              saveState();
+            });
+          }
+        }
+
+        const subBtn = $app.querySelector(`[data-submit-test="${q.id}"]`);
+        if (subBtn) {
+          subBtn.addEventListener("click", () => {
+            state.submitted[q.id] = true;
+            saveState();
+            const y = window.scrollY;
+            renderType();
+            window.scrollTo(0, y);
+          });
+        }
+        const retryBtn = $app.querySelector(`[data-retry-test="${q.id}"]`);
+        if (retryBtn) {
+          retryBtn.addEventListener("click", () => {
+            delete state.submitted[q.id];
+            delete state.testDraft[q.id];
+            saveState();
+            const y = window.scrollY;
+            renderType();
+            window.scrollTo(0, y);
+          });
+        }
+      }
+      bindCommonCardButtons();
+    }
+
+    function bindCommonCardButtons() {
+      // Mark wrong — IN-PLACE ONLY, never collapses walkthrough steps!
+      $app.querySelectorAll("[data-toggle-wrong]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const id = btn.dataset.toggleWrong;
+          if (state.wrong[id]) delete state.wrong[id];
+          else state.wrong[id] = true;
+          saveState();
+          const on = !!state.wrong[id];
+          btn.classList.toggle("btn-danger-active", on);
+          btn.textContent = on ? "★ 已标错题" : "☆ 标记错题";
+          updateNavBadges();
+        });
+      });
+
+      // Mark mastered (train) — IN-PLACE ONLY, never collapses walkthrough steps!
+      $app.querySelectorAll("[data-toggle-done]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const id = btn.dataset.toggleDone;
+          if (state.done[id]) delete state.done[id];
+          else state.done[id] = true;
+          saveState();
+          const on = !!state.done[id];
+          btn.classList.toggle("btn-success-active", on);
+          btn.textContent = on ? "✓ 已掌握" : "○ 标记已掌握";
+        });
+      });
+
+      // Rubric checklist checkboxes — IN-PLACE ONLY!
+      $app.querySelectorAll("[data-rubric-key]").forEach(cb => {
+        cb.addEventListener("change", () => {
+          const key = cb.dataset.rubricKey;
+          if (cb.checked) state.rubricChecked[key] = true;
+          else delete state.rubricChecked[key];
+          saveState();
+          const lbl = $app.querySelector(`[data-rubric-label="${key}"]`);
+          if (lbl) lbl.classList.toggle("checked", cb.checked);
+        });
+      });
+    }
+
+    // ==================== WRONG NOTEBOOK VIEW ====================
+    function renderWrong() {
+      const items = [];
+      for (const t of DATA.types) {
+        for (const q of t.train) if (state.wrong[q.id]) items.push({ t, q, mode: "train" });
+        for (const q of t.test) if (state.wrong[q.id]) items.push({ t, q, mode: "test" });
+      }
+
+      if (items.length === 0) {
+        $app.innerHTML = `<section class="card" style="text-align:center;padding:38px 20px">
+          <h3 style="margin:0 0 8px">🎉 错题本目前为空</h3>
+          <p style="color:#475569;margin:0 0 16px">在训练题或测试题右上角点击「☆ 标记错题」，即可在此集中复盘。</p>
+          <button class="btn btn-primary" id="backHomeEmpty">返回题型目录</button>
+        </section>`;
+        document.getElementById("backHomeEmpty").addEventListener("click", () => { route.view = "home"; render(); });
+        return;
+      }
+
+      $app.innerHTML = `
+        <section class="card">
+          <h2 style="margin:0 0 6px">📕 我的错题本（共 ${items.length} 题）</h2>
+          <p style="margin:0;font-size:13.5px;color:#475569">点击题目右侧按钮可直接跳回原题（训练题保留零基础带做，测试题可重做核对）。</p>
+        </section>
+        ${items.map(({ t, q, mode }) => `
+          <article class="card prob-card">
+            <div class="prob-head">
+              <div>
+                <div class="type-head" style="justify-content:flex-start;gap:6px;margin-bottom:5px">
+                  <span class="rank-badge">#${t.rank} ${t.id}</span>
+                  <span class="tag">${mode === 'train' ? '训练集' : '测试集'}</span>
+                </div>
+                <h4 class="prob-title">${q.title}</h4>
+                <div class="prob-meta"><span>📚 ${escapeHtml(q.source)}</span></div>
+              </div>
+              <div class="prob-actions">
+                <button class="btn btn-primary btn-sm" data-jump-type="${t.id}" data-jump-mode="${mode}" data-jump-prob="${q.id}">跳回重练</button>
+                <button class="btn btn-sm" data-remove-wrong="${q.id}">移出错题本</button>
+              </div>
+            </div>
+            <div class="prob-stem" style="margin-bottom:0">${q.stem}</div>
+          </article>`).join("")}
+      `;
+
+      $app.querySelectorAll("[data-jump-type]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          route = { view: "type", typeId: btn.dataset.jumpType, mode: btn.dataset.jumpMode };
+          const pid = btn.dataset.jumpProb;
+          render();
+          setTimeout(() => {
+            const target = document.getElementById("prob-" + pid);
+            if (target) target.scrollIntoView({ behavior: "smooth" });
+          }, 50);
+        });
+      });
+      $app.querySelectorAll("[data-remove-wrong]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          delete state.wrong[btn.dataset.removeWrong];
+          saveState();
+          render();
+        });
+      });
+      renderMath($app);
+    }
+
+    function render() {
+      updateNavBadges();
+      if (route.view === "home") renderHome();
+      else if (route.view === "type") renderType();
+      else if (route.view === "wrong") renderWrong();
+    }
+
+    // Topbar actions
+    document.getElementById("brandHome").addEventListener("click", () => { route.view = "home"; render(); window.scrollTo(0, 0); });
+    $navHome.addEventListener("click", () => { route.view = "home"; render(); window.scrollTo(0, 0); });
+    $navWrong.addEventListener("click", () => { route.view = "wrong"; render(); window.scrollTo(0, 0); });
+    document.getElementById("navReset").addEventListener("click", () => {
+      if (confirm("确定要清空所有掌握记录、测试交卷记录与错题本吗？")) {
+        state = defaultState();
+        ui.revealed = {};
+        ui.examOpen = {};
+        ui.warmupOpen = {};
+        saveState();
+        render();
+      }
+    });
+
+    render();
+  })();
+  </script>
+</body>
+</html>

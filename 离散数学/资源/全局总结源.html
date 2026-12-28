@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <title>离散数学 · 考前全局总结速记</title>
+  <link rel="stylesheet" href="./katex/katex.min.css" />
+  <style>
+    @page {
+      size: A4 portrait;
+      margin: 11mm 11mm 12mm 11mm;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Noto Sans CJK SC", "Microsoft YaHei", sans-serif;
+      color: #0f172a;
+      font-size: 9.2pt;
+      line-height: 1.42;
+      background: #fff;
+    }
+    .page-break { page-break-before: always; break-before: page; }
+    .avoid-break { break-inside: avoid; page-break-inside: avoid; }
+
+    /* Header Banner */
+    .doc-header {
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
+      color: #fff;
+      padding: 10px 14px;
+      border-radius: 8px;
+      margin-bottom: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+    .doc-header h1 { margin: 0; font-size: 15.5pt; letter-spacing: 0.4px; }
+    .doc-header .sub { font-size: 8.5pt; color: #cbd5e1; margin-top: 2px; }
+    .doc-header .badge {
+      background: rgba(255,255,255,0.16);
+      border: 1px solid rgba(255,255,255,0.28);
+      padding: 4px 9px;
+      border-radius: 6px;
+      font-size: 8.2pt;
+      text-align: right;
+      white-space: nowrap;
+    }
+
+    h2 {
+      margin: 8px 0 5px;
+      font-size: 11pt;
+      color: #1e3a8a;
+      border-bottom: 1.6px solid #1d4ed8;
+      padding-bottom: 2px;
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+    }
+    h2 .h2-tag { font-size: 8pt; font-weight: 600; color: #475569; }
+    h3 {
+      margin: 5px 0 3px;
+      font-size: 9.6pt;
+      color: #0f172a;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+    .box {
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      padding: 6px 8px;
+      background: #f8fafc;
+      margin-bottom: 6px;
+    }
+    .box-red {
+      border: 1px solid #fca5a5;
+      border-left: 3.5px solid #dc2626;
+      background: #fef2f2;
+      border-radius: 6px;
+      padding: 6px 9px;
+      margin-bottom: 7px;
+    }
+    .box-blue {
+      border: 1px solid #bfdbfe;
+      border-left: 3.5px solid #1d4ed8;
+      background: #eff6ff;
+      border-radius: 6px;
+      padding: 6px 9px;
+      margin-bottom: 7px;
+    }
+    .box-teal {
+      border: 1px solid #99f6e4;
+      border-left: 3.5px solid #0f766e;
+      background: #f0fdfa;
+      border-radius: 6px;
+      padding: 6px 9px;
+      margin-bottom: 6px;
+    }
+
+    ul, ol { margin: 2px 0; padding-left: 15px; }
+    li { margin-bottom: 1.5px; }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 4px 0 6px;
+      font-size: 8.5pt;
+    }
+    th, td {
+      border: 1px solid #cbd5e1;
+      padding: 3px 5px;
+      text-align: left;
+      vertical-align: top;
+    }
+    th {
+      background: #e2e8f0;
+      color: #0f172a;
+      font-weight: 700;
+    }
+    tr:nth-child(even) td { background: #f8fafc; }
+
+    /* Type Method Cards */
+    .type-block {
+      border: 1px solid #cbd5e1;
+      border-radius: 7px;
+      padding: 7px 9px;
+      margin-bottom: 7px;
+      background: #fff;
+    }
+    .type-block.big5 { border-left: 4px solid #1d4ed8; }
+    .type-block.obj4 { border-left: 4px solid #0f766e; }
+    .tb-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 6px;
+      margin-bottom: 3px;
+      border-bottom: 1px dashed #e2e8f0;
+      padding-bottom: 2px;
+    }
+    .tb-title { font-size: 9.8pt; font-weight: 800; color: #0f172a; }
+    .tb-rank {
+      display: inline-block;
+      background: #1d4ed8;
+      color: #fff;
+      font-size: 7.8pt;
+      font-weight: 700;
+      padding: 1px 6px;
+      border-radius: 4px;
+      margin-right: 4px;
+    }
+    .type-block.obj4 .tb-rank { background: #0f766e; }
+    .tb-meta { font-size: 7.8pt; color: #64748b; white-space: nowrap; }
+    .tb-row { margin: 2px 0; font-size: 8.8pt; }
+    .tb-row strong { color: #1e3a8a; }
+    .tb-row.pit strong { color: #b91c1c; }
+
+    .katex { font-size: 0.98em; }
+    .katex-display { margin: 2px 0 !important; }
+    .footer-note {
+      margin-top: 6px;
+      font-size: 8pt;
+      color: #64748b;
+      text-align: center;
+      border-top: 1px solid #e2e8f0;
+      padding-top: 4px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ==================== PAGE 1 ==================== -->
+  <div class="doc-header">
+    <div>
+      <h1>离散数学 · 期末考前全局总结速记</h1>
+      <div class="sub">对齐《题型汇编.html》T1–T9 排名与编号 ｜ 依据黑板划重点 + 屈婉玲(第4版) + 8 套历年独特卷</div>
+    </div>
+    <div class="badge">
+      客观题 50 分（选10/判10/填30）<br>
+      必考五大题 T1–T5（黑板明示）
+    </div>
+  </div>
+
+  <div class="box-blue avoid-break">
+    <strong>一、本次卷面结构与不考范围（依据黑板划重点与授课课件）</strong>
+    <ul>
+      <li><strong>客观题（50 分）</strong>：一、不定项选择 $5\times2=10$ 分；二、判断是非 $5\times2=10$ 分；三、填空 $15\times2=30$ 分（对应题型 <strong>T6–T9</strong>）。</li>
+      <li><strong>五大必考大题（暂估 50 分）</strong>：四、主范式解决实际问题（<strong>T1</strong>，点名 P47 例2.21）；五、自然推理系统（<strong>T2</strong>，写依据）；六、图矩阵表示与连通性（<strong>T3</strong>，点名例6.10）；七、函数复合单满射证明（<strong>T4</strong>）；八、子群证明（<strong>T5</strong>，定理一/二，$H\le G$）。</li>
+      <li><strong>明确不考（直接跳过）</strong>：置换分解为对换；有向树/根树/最优二叉树（仅考 7.1 无向树与最小生成树）；一阶逻辑自然推理（§3.3）；环/域大题与陪集/商群深层推导。</li>
+      <li><strong>零基础建议学习顺序</strong>：<code>T7→T1→T2</code>（逻辑）→ <code>T6→T4</code>（关系/函数）→ <code>T8→T3</code>（图论/树）→ <code>T9→T5</code>（代数/群）；下表与目录仍按重要性第 1–9 名排列。</li>
+    </ul>
+  </div>
+
+  <div class="box-red avoid-break">
+    <strong>二、全科五大防崩盘红线（考场写错直接丢大题或整空）</strong>
+    <ol>
+      <li><strong>本校统一右复合（先左后右）</strong>：关系合成 $S\circ R$、函数复合 $(f\circ g)(x)=g(f(x))$、置换乘积 $(\sigma\tau)(x)=\tau(\sigma(x))$ 全部<strong>先算左边再算右边</strong>！</li>
+      <li><strong>主范式求方案用 $\Pi\to\Sigma$</strong>：合取求各条件成假集 $\Pi$ 的<strong>并集</strong>，再从 $\{0,\dots,2^n-1\}$ 取补集得 $\Sigma$，切勿硬乘分配律！</li>
+      <li><strong>不定项选择必防漏选</strong>：① <strong>重言式必是可满足式</strong>（两者同选）；② 对称性与反对称性可共存（无不同点双向边即反对称），逐项核对等价/偏序/函数定义防漏选。</li>
+      <li><strong>自然推理每步必写依据</strong>：行号 + 公式 + 规则名（含引用行号）；邻接矩阵求通路做<strong>普通矩阵乘法</strong>，求可达矩阵 $P$ <strong>主对角线必全改为 1</strong>。</li>
+      <li><strong>子群证明必先证非空</strong>：定理一/定理二的第一行永远先验证单位元 $e\in H$（加法群证 $0\in H$ 或零矩阵 $O\in H$，逆元为 $-b$，写作 $a-b$）！</li>
+    </ol>
+  </div>
+
+  <h2>必背公式与概念速查（一）：命题逻辑、主范式、自然推理与一阶逻辑 <span class="h2-tag">对应 T1 / T2 / T7</span></h2>
+
+  <div class="grid-2 avoid-break">
+    <div class="box">
+      <h3>1. 命题、联结词与完备集</h3>
+      <ul>
+        <li><strong>命题</strong>：真值唯一确定的陈述句（祈使/疑问/感叹/悖论/含自由未知数均不是；客观唯一但暂未知真假者<strong>是</strong>命题）。</li>
+        <li><strong>简单命题陷阱</strong>：“北京与天津距离很近”不可拆，是简单命题。</li>
+        <li><strong>蕴含</strong> $p\to q$：仅 $1\to 0$ 为假；“除非 $q$ 否则 $\neg p$”即 $p\to q$。</li>
+        <li><strong>完备集</strong>：$\{\neg,\land,\lor\},\{\neg,\land\},\{\neg,\lor\},\{\neg,\to\},\{\uparrow\},\{\downarrow\}$ 全是完备集；$\{\land,\lor,\to,\leftrightarrow\}$ <strong>不是</strong>（缺 $\neg$，造不出矛盾式）。</li>
+        <li><strong>$n$ 变元计数</strong>：极小/极大项最多 $2^n$ 个；不等值公式共 $2^{2^n}$ 个。</li>
+      </ul>
+    </div>
+    <div class="box">
+      <h3>2. 核心等值式与主范式公式</h3>
+      <ul>
+        <li>蕴含：$A\to B \Leftrightarrow \neg A\lor B$；等价：$A\leftrightarrow B \Leftrightarrow (A\to B)\land(B\to A)$。</li>
+        <li>德摩根：$\neg(A\lor B)\Leftrightarrow \neg A\land\neg B$；$\neg(A\land B)\Leftrightarrow \neg A\lor\neg B$。</li>
+        <li>假言易位：$A\to B \Leftrightarrow \neg B\to\neg A$；吸收律：$A\lor(A\land B)\Leftrightarrow A$。</li>
+        <li><strong>主范式唯一性</strong>：普通范式不唯一；主析取/主合取范式<strong>存在且唯一</strong>。$\neg m_i\Leftrightarrow M_i$，下标互补（$\Sigma$ 与 $\Pi$ 互为补集）。</li>
+        <li><strong>公式分类</strong>：重言式 $\Leftrightarrow \Sigma(\text{全})\Leftrightarrow\Pi(\text{空})=1$；矛盾式 $\Leftrightarrow \Sigma(\text{空})=0\Leftrightarrow\Pi(\text{全})$；可满足式 $\Leftrightarrow$ 至少含 1 个极小项。</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="avoid-break">
+    <h3>3. 自然推理系统 P 必背推理规则与依据写法（T2 考场速查表）</h3>
+    <table>
+      <thead>
+        <tr>
+          <th style="width:16%">规则名称（依据）</th>
+          <th style="width:34%">形式结构</th>
+          <th style="width:16%">规则名称（依据）</th>
+          <th style="width:34%">形式结构</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>前提引入</strong></td><td>直接抄写已知前提</td><td><strong>附加前提引入(CP)</strong></td><td>结论为 $C\to B$ 时，引入 $C$ 作前提，改推 $B$</td></tr>
+        <tr><td><strong>化简</strong></td><td>$A\land B \Rightarrow A$（或 $B$）</td><td><strong>合取引入 / 附加</strong></td><td>$A, B \Rightarrow A\land B$；$A \Rightarrow A\lor B$</td></tr>
+        <tr><td><strong>假言推理</strong></td><td>$A\to B,\ A \Rightarrow B$</td><td><strong>拒取式</strong></td><td>$A\to B,\ \neg B \Rightarrow \neg A$</td></tr>
+        <tr><td><strong>析取三段论</strong></td><td>$A\lor B,\ \neg B \Rightarrow A$</td><td><strong>假言三段论</strong></td><td>$A\to B,\ B\to C \Rightarrow A\to C$</td></tr>
+        <tr><td><strong>构造性二难</strong></td><td>$(A\to B)\land(C\to D)\land(A\lor C)\Rightarrow B\lor D$</td><td><strong>破坏性二难</strong></td><td>$(A\to B)\land(C\to D)\land(\neg B\lor\neg D)\Rightarrow \neg A\lor\neg C$</td></tr>
+        <tr><td><strong>置换规则</strong></td><td>用等值公式替换（如德摩根、双否、等价拆解）</td><td><strong>结论否定引入(归谬)</strong></td><td>引入 $\neg B$ 作前提，推出矛盾 $A\land\neg A$（即 $0$）</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="box avoid-break">
+    <h3>4. 一阶逻辑核心规则（T7 填空/判断必背）</h3>
+    <ul>
+      <li><strong>符号化铁律</strong>：全称配蕴含 $\forall x(F(x)\to G(x))$；存在配合取 $\exists x(F(x)\land G(x))$。“并非所有…”先翻肯定句再整体加 $\neg$。</li>
+      <li><strong>闭式与解释</strong>：不含自由变项的公式叫闭式，闭式在给定解释下必成命题。有限域 $D=\{a_1,a_2\}$ 求值：$\forall x A(x)\Leftrightarrow A(a_1)\land A(a_2)$，$\exists x A(x)\Leftrightarrow A(a_1)\lor A(a_2)$。</li>
+      <li><strong>量词等值与禁区</strong>：$\neg\forall x A\Leftrightarrow\exists x\neg A$，$\neg\exists x A\Leftrightarrow\forall x\neg A$；<strong>$\forall$ 对 $\land$ 分配、$\exists$ 对 $\lor$ 分配</strong>；$\forall$ 对 $\lor$、$\exists$ 对 $\land$ <strong>无分配律</strong>！</li>
+    </ul>
+  </div>
+
+  <!-- ==================== PAGE 2 ==================== -->
+  <div class="page-break"></div>
+  <h2>必背公式与概念速查（二）：集合、二元关系、偏序集与函数 <span class="h2-tag">对应 T4 / T6</span></h2>
+
+  <div class="grid-2 avoid-break">
+    <div class="box">
+      <h3>1. 集合运算与二元关系运算</h3>
+      <ul>
+        <li>幂集 $|P(A)|=2^{|A|}$，$\varnothing\subseteq P(\varnothing)$ 且 $\varnothing\in P(\varnothing)$。</li>
+        <li>对称差：$A\oplus A=\varnothing$，$A\oplus\varnothing=A$，$\cap$ 对 $\oplus$ 可分配，满足消去律。</li>
+        <li>关系右复合：$S\circ R = \{\langle x,z\rangle\mid\exists y(\langle x,y\rangle\in S\land\langle y,z\rangle\in R)\}$；$(F\circ G)^{-1}=G^{-1}\circ F^{-1}$。</li>
+        <li><strong>三大闭包</strong>：$r(R)=R\cup I_A$（矩阵 $M+E$）；$s(R)=R\cup R^{-1}$（$M+M^T$）；$t(R)=\bigcup_{k=1}^n R^k$（Warshall 逐列扫描，若 $m_{ik}=1$ 则第 $i$ 行逻辑加第 $k$ 行）。</li>
+        <li><strong>关系性质保持</strong>：$R_1,R_2$ 传递 $\Rightarrow R_1\cap R_2$、$R^{-1}$ 必传递，但 $R_1\cup R_2$ <strong>未必传递</strong>。</li>
+      </ul>
+    </div>
+    <div class="box">
+      <h3>2. 关系五大性质判别表（非空集 $A$）</h3>
+      <table>
+        <thead><tr><th>性质</th><th>矩阵 $M_R$ 特征</th><th>易错辨析</th></tr></thead>
+        <tbody>
+          <tr><td>自反</td><td>主对角线全 1（$I_A\subseteq R$）</td><td rowspan="2">非空集上不能同为自反与反自反，可皆非</td></tr>
+          <tr><td>反自反</td><td>主对角线全 0（$I_A\cap R=\varnothing$）</td></tr>
+          <tr><td>对称</td><td>对称矩阵（$M_R=M_R^T$）</td><td rowspan="2">非对称 $\neq$ 反对称！$I_A$ 既对称又反对称</td></tr>
+          <tr><td>反对称</td><td>$i\neq j$ 时 $r_{ij},r_{ji}$ 不同为 1</td></tr>
+          <tr><td>传递</td><td>$M_R^2 \le M_R$（两步必有一步直达）</td><td>若无二步路则平凡传递</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="grid-2 avoid-break">
+    <div class="box">
+      <h3>3. 等价关系 vs 偏序关系 & 哈斯图 8 元</h3>
+      <ul>
+        <li><strong>等价关系</strong> = 自反 + 对称 + 传递。商集 $A/R=\{[x]_R\mid x\in A\}$（双层大括号）与 $A$ 的划分一一对应。</li>
+        <li><strong>偏序关系</strong> $\preceq$ = 自反 + 反对称 + 传递。全序 = 任意两元可比。哈斯图无环、低位在前、只连覆盖边，自反传递闭包还原 $R$。</li>
+        <li><strong>偏序子集 $B\subseteq A$ 的 8 个特殊元</strong>：
+          <br>• <strong>最大/最小/极大/极小元</strong>必须在 <strong>$B$ 内</strong>找（最大/最小若存在必唯一；有穷集极大/极小必存在，孤立点兼为极大极小）。
+          <br>• <strong>上界/下界/上确界/下确界</strong>在<strong>全集 $A$ 内</strong>找（上确界=上界集的最小元，下确界=下界集的最大元，若存在必唯一；$B$ 的最大元必是上确界，反之未必）。</li>
+      </ul>
+    </div>
+    <div class="box">
+      <h3>4. 函数定义、复合与反函数（T4 / T6 核心）</h3>
+      <ul>
+        <li>从 $A$ 到 $B$ 的函数：$f:A\to B$，$|B^A|=|B|^{|A|}$（$|A|=m,|B|=n\Rightarrow n^m$）。</li>
+        <li><strong>单射</strong>：$f(x_1)=f(x_2)\Rightarrow x_1=x_2$；<strong>满射</strong>：$\operatorname{ran}f=B$；<strong>双射</strong>=单且满。</li>
+        <li><strong>右复合定理</strong>：$f:A\to B,\ g:B\to C \Rightarrow f\circ g:A\to C,\ (f\circ g)(x)=g(f(x))$。</li>
+        <li><strong>单满射传递铁律（背死！）</strong>：
+          <br>① $f,g$ 均单/满/双 $\Rightarrow f\circ g$ 单/满/双；
+          <br>② <strong>前管单、后管满</strong>：$f\circ g$ 单 $\Rightarrow f$ 单；$f\circ g$ 满 $\Rightarrow g$ 满（逆否：$f$ 非单 $\Rightarrow f\circ g$ 非单；$g$ 非满 $\Rightarrow f\circ g$ 非满）；
+          <br>③ 加强条件：$f\circ g$ 满且 $g$ 单 $\Rightarrow f$ 满；$f\circ g$ 单且 $f$ 满 $\Rightarrow g$ 单。</li>
+        <li><strong>反函数</strong>：$f:A\to B$ 有反函数 $f^{-1}:B\to A \iff f$ 是双射；$f\circ f^{-1}=I_A,\ f^{-1}\circ f=I_B$。</li>
+      </ul>
+    </div>
+  </div>
+
+  <h2>必背公式与概念速查（三）：图论、矩阵表示、特殊图与无向树 <span class="h2-tag">对应 T3 / T8</span></h2>
+
+  <div class="grid-2 avoid-break">
+    <div class="box">
+      <h3>1. 图论核心公式（计算填空全靠这 6 条）</h3>
+      <ul>
+        <li><strong>握手定理</strong>：任何图 $\sum_{i=1}^n d(v_i)=2m$；奇度顶点必为<strong>偶数个</strong>；有向图 $\sum d^+(v_i)=\sum d^-(v_i)=m$。</li>
+        <li><strong>简单连通图边数</strong>：$n-1 \le m \le \frac{n(n-1)}{2}$（$K_n$ 边数为 $\frac{n(n-1)}{2}$）。</li>
+        <li><strong>惠特尼不等式</strong>：$\kappa(G) \le \lambda(G) \le \delta(G)$（有割点 $\kappa=1$；有桥 $\lambda=1$；完全图 $K_n$ 无点割集，$\kappa(K_n)=n-1$）。</li>
+        <li><strong>连通平面图欧拉公式</strong>：$n - m + r = 2$（$p$ 个连通分支为 $n-m+r=p+1$）；<strong>面次和</strong>：$\sum \deg(R_i)=2m$。</li>
+        <li><strong>极大平面图($n\ge 3$)</strong>：每面次数均为 3，必有 $m=3n-6$；一般连通简单平面图 $m\le 3n-6$（无三角形则 $m\le 2n-4$）。</li>
+        <li><strong>对偶图 $G^*$（$G$ 连通）</strong>：$n^*=r,\ m^*=m,\ r^*=n,\ d^*(v_i^*)=\deg(R_i)$。</li>
+      </ul>
+    </div>
+    <div class="box">
+      <h3>2. 图的矩阵与连通性（T3 核心公式）</h3>
+      <ul>
+        <li><strong>邻接矩阵 $A=(a_{ij})$</strong>：$v_i\to v_j$ 有向边数（含自环与平行边重数）。行和=出度，列和=入度，元素总和=$m$，主对角线和=环数。</li>
+        <li><strong>定理 6.6（定义意义）</strong>：$A^l$ 中 $a_{ij}^{(l)}$ = $v_i\to v_j$ 长为 $l$ 的通路数；$\sum_{i,j}a_{ij}^{(l)}$ = 长为 $l$ 的通路总数；$\sum_i a_{ii}^{(l)}$ = 长为 $l$ 的回路总数。</li>
+        <li><strong>长度 $\le l$</strong>：$B_l = A+A^2+\dots+A^l$，累加对应位置或主对角线之和。</li>
+        <li><strong>可达矩阵 $P$</strong>：算 $B_{n-1}=A+\dots+A^{n-1}$，<strong>非零改 1 + 主对角线强制全改 1</strong>。</li>
+        <li><strong>有向图连通分类</strong>：<strong>强连通</strong> $\iff P$ 全为 1（存在经所有点的回路）；<strong>单向连通</strong> $\iff \forall i\neq j,\ p_{ij}+p_{ji}\ge 1$；<strong>弱连通</strong> $\iff$ 基图连通。</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- ==================== PAGE 3 ==================== -->
+  <div class="page-break"></div>
+  <div class="avoid-break">
+    <h3>3. 四大特殊图与无向树（含 7.1.2 最小生成树）对比速查表</h3>
+    <table>
+      <thead>
+        <tr>
+          <th style="width:15%">图类</th>
+          <th style="width:45%">定义与核心判别定理</th>
+          <th style="width:40%">高频考点与相互关系</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>二部图</strong></td><td>点集分 $V_1,V_2$ 且边仅跨两组；<strong>充要</strong>：无奇数长度回路</td><td>$n$ 阶零图（含平凡图）、所有树均为二部图；$K_{r,s}$ 边数 $rs$</td></tr>
+        <tr><td><strong>欧拉图</strong></td><td>有经所有点、每边恰一次的回路；<strong>充要</strong>(无向)：连通且无奇度点</td><td>有向欧拉图 $\iff$ 强连通且 $\forall v, d^+(v)=d^-(v)$；半欧拉图恰 2 个奇度点</td></tr>
+        <tr><td><strong>哈密顿图</strong></td><td>有经每点恰一次的回路；<strong>必要</strong>：$\forall V_1\subset V,\ p(G-V_1)\le|V_1|$</td><td><strong>有割点的连通图绝非哈密顿图</strong>；充分条件：$u,v$ 不邻时 $d(u)+d(v)\ge n$</td></tr>
+        <tr><td><strong>平面图</strong></td><td>可无交叉画于平面；<strong>库拉图斯基</strong>：不含同胚于 $K_5$ 或 $K_{3,3}$ 的子图</td><td>$K_5$（5点10边）与 $K_{3,3}$（6点9边）为极小非平面图</td></tr>
+        <tr><td><strong>无向树 $T$</strong></td><td>连通无回路无向图；等价条件：$m=n-1$ 且连通 / 无回路</td><td>$n\ge 2$ 至少 2 片树叶；树必是<strong>二部图、平面图</strong>，绝非欧拉/哈密顿图；<strong>最小生成树</strong>含 $n-1$ 条边，用 Kruskal 按权升序避圈选边</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2>必背公式与概念速查（四）：代数系统、群、循环群与置换群 <span class="h2-tag">对应 T5 / T9</span></h2>
+
+  <div class="grid-2 avoid-break">
+    <div class="box">
+      <h3>1. 四级代数结构与特异元</h3>
+      <ul>
+        <li><strong>层次</strong>：封闭（代数系统）$\supset$ +结合（<strong>半群</strong>）$\supset$ +单位元 $e$（<strong>独异点</strong>）$\supset$ +处处有逆元（<strong>群</strong>）$\supset$ +交换（<strong>阿贝尔群</strong>）$\supset$ 单元素生成（<strong>循环群</strong>）。</li>
+        <li><strong>唯一性定理</strong>：若同时存在左、右单位元（或零元/逆元），则两者<strong>必相等且唯一</strong>。</li>
+        <li><strong>特异元与零元红线</strong>：$|S|>1$ 且有零元则<strong>绝非群</strong>；<strong>平凡群 $\{e\}$ 是唯一有零元的群</strong>；群中唯一幂等元是 $e$。</li>
+        <li><strong>常见标本</strong>：$\langle\mathbb{Z}_n,\oplus\rangle$（$n$ 阶循环交换群）；Klein 四元群（4 阶<strong>非循环交换群</strong>，各元自逆）；$\langle P(A),\oplus\rangle$（交换群，单位元 $\varnothing$，各元自逆）；$\langle\{1,\dots,10\},\min\rangle$（独异点，单位元 10，零元 1）；$\langle\mathbb{R},x+y-xy\rangle$（单位元 0，零元 $1$ 无逆元，非群）。</li>
+      </ul>
+    </div>
+    <div class="box">
+      <h3>2. 群性质、子群判定、循环群与置换群</h3>
+      <ul>
+        <li><strong>群幂与消去律</strong>：$(xy)^{-1}=y^{-1}x^{-1}$；$ab=ac\Rightarrow b=c$；若 $\forall a, a^2=e$ 则必为交换群；交换群才满足 $(xy)^n=x^n y^n$。</li>
+        <li><strong>元素的阶 $|a|$</strong>：使 $a^k=e$ 的最小正整数 $k$。有限群必有 <strong>$|a|\mid |G|$</strong>，且 $|a^{-1}|=|a|$，$a^m=e \iff |a|\mid m$。</li>
+        <li><strong>子群判定（$H\subseteq G$ 且 $H\neq\varnothing$）</strong>：
+          <br>• <strong>定理一</strong>：$\forall a,b\in H\Rightarrow ab\in H$ 且 $\forall a\in H\Rightarrow a^{-1}\in H$；
+          <br>• <strong>定理二</strong>：$\forall a,b\in H\Rightarrow ab^{-1}\in H$（加法群写成 $a-b\in H$）。</li>
+        <li><strong>循环群 $G=\langle a\rangle$</strong>：无限循环群仅 2 个生成元 $a, a^{-1}$；$n$ 阶循环群有 $\varphi(n)$ 个生成元（$\gcd(r,n)=1$ 的 $a^r$）；$\langle\mathbb{Z}_n,\oplus\rangle$ 中 $|a|=\dfrac{n}{\gcd(n,a)}$，对每个因子 $d\mid n$ 恰有唯一 $d$ 阶子群 $\langle n/d\rangle$。</li>
+        <li><strong>置换群 $S_n$</strong>：轮换逆直接倒写 $(i_1\dots i_k)^{-1}=(i_1 i_k\dots i_2)$；乘积 $\sigma\tau$ 按本校<strong>右复合（先左 $\sigma$ 后右 $\tau$）</strong>逐点追踪。</li>
+      </ul>
+    </div>
+  </div>
+
+  <h2>按重要性排名的 9 大题型考场实战做法（第 1 名 → 第 9 名） <span class="h2-tag">与 HTML 编号完全一致</span></h2>
+
+  <div class="type-block big5 avoid-break">
+    <div class="tb-head">
+      <div class="tb-title"><span class="tb-rank">第 1 名 · T1</span>给自然语言选派/约束条件，用主范式求全部可行方案</div>
+      <div class="tb-meta">黑板四 ｜ P47 例2.21</div>
+    </div>
+    <div class="tb-row"><strong>识别线索：</strong>给出 3–5 人的选派、排班、看电视等自然语言约束，明确要求用主范式求所有可行方案。</div>
+    <div class="tb-row"><strong>关键步骤：</strong>① 按固定顺序设 0/1 命题变项（确定位权 $2^{n-1},\dots,1$）；② 逐句符号化并用 $\land$ 连成合取式 $F$；③ 对每条条件求成假赋值编号 $\Pi(\dots)$（用“固定位+自由位”法，长度 $k$ 简单析取式恰占 $2^{n-k}$ 项）；④ 所有 $\Pi$ 取<strong>并集</strong>，再从 $\{0,\dots,2^n-1\}$ 取补集得主析取范式 $\Sigma(\dots)$；⑤ 转回二进制译成中文方案并代回口头复检。</div>
+    <div class="tb-row"><strong>得分点：</strong>设变项与逐句符号化（约 3–5 分）+ 合取式 $F$（1 分）+ 各条 $\Pi$ 与合并转 $\Sigma$（3–4 分）+ 中文可行方案（1–2 分）。</div>
+    <div class="tb-row pit"><strong>易错避坑：</strong>“不能都去”是 $\neg(A\land B)$（非 $\neg A\land\neg B$）；“除非 $q$ 否则 $\neg p$”是 $p\to q$；若 $m_0(000)$ 未被淘汰千万别漏写“都不去”方案！</div>
+  </div>
+
+  <div class="type-block big5 avoid-break">
+    <div class="tb-head">
+      <div class="tb-title"><span class="tb-rank">第 2 名 · T2</span>给前提与结论，在自然推理系统 P 中构造形式证明并写明依据</div>
+      <div class="tb-meta">黑板五 ｜ 写出依据</div>
+    </div>
+    <div class="tb-row"><strong>识别线索：</strong>文字推理或给定若干前提公式，要求在自然推理系统 $P$ 中推出结论并标明推理依据。</div>
+    <div class="tb-row"><strong>关键步骤：</strong>① 文字题先设肯定句变项，写明“前提：…”“结论：…”；② 选策略：结论为 $C\to B$ 首选<strong>附加前提法（CP 规则）</strong>引入 $C$ 改推 $B$；直接可推用直接法；卡壳时用<strong>归谬法</strong>引入 $\neg B$ 推矛盾 $0$；③ 优先找单文字或化简合取前提，撞 $\to$（假言推理/拒取式）或 $\lor$（析取三段论），遇 $\leftrightarrow$ 先等价置换再化简；④ 每步严格写“行号 + 公式 + 引用行号与规则名”。</div>
+    <div class="tb-row"><strong>得分点：</strong>文字题符号化与形式结构（3–4 分）+ 有效推理步骤按条给分（每步 1–2 分，写清规则名与行号）。</div>
+    <div class="tb-row pit"><strong>易错避坑：</strong>只写公式不写依据直接丢大分！拒取式对 $\neg r\to p$ 与 $\neg p$ 先得 $\neg\neg r$，再加“双重否定置换”得 $r$；不可把 $A\to B, B$ 错推 $A$！</div>
+  </div>
+
+  <!-- ==================== PAGE 4 ==================== -->
+  <div class="page-break"></div>
+
+  <div class="type-block big5 avoid-break">
+    <div class="tb-head">
+      <div class="tb-title"><span class="tb-rank">第 3 名 · T3</span>给有向图，用邻接矩阵幂次求通路/回路数、可达矩阵并判连通性</div>
+      <div class="tb-meta">黑板六 ｜ 例6.10</div>
+    </div>
+    <div class="tb-row"><strong>识别线索：</strong>给出 4 阶或 5 阶有向图（或无向图），要求通过邻接矩阵求指定长度通路/回路数、可达矩阵 $P$ 与强/单向连通性。</div>
+    <div class="tb-row"><strong>关键步骤：</strong>① 逐行写邻接矩阵 $A$（行=起点、列=终点，自环填对角线，平行边填重数），立刻用<strong>全矩阵元素和 = 边数</strong>验算；② 用普通实数矩阵乘法（推荐“行线性组合法”）算 $A^2, A^3, A^4$；③ 读数：$v_i\to v_j$ 长 $l$ 通路数 $=a_{ij}^{(l)}$，长 $l$ 通路总数 $=\sum_{i,j}a_{ij}^{(l)}$，长 $l$ 回路数 $=\sum_i a_{ii}^{(l)}$，长 $\le l$ 回路数累加 $A^1\sim A^l$ 主对角线；④ 算 $B_{n-1}=A+\dots+A^{n-1}$，非零改 1 且<strong>主对角线全改 1</strong> 得 $P$；⑤ $P$ 全 1 $\iff$ 强连通，$\forall i\neq j$ 至少一方向为 1 $\iff$ 单向连通。</div>
+    <div class="tb-row"><strong>得分点：</strong>正确矩阵 $A$ 与各次幂（5–6 分）+ 通路/回路读数准确（2–3 分）+ 可达矩阵 $P$ 与连通判定（2 分）。</div>
+    <div class="tb-row pit"><strong>易错避坑：</strong>算 $A^k$ 绝不能用布尔乘法！写 $P$ 绝不能漏把主对角线 0 改成 1！5 阶图求 $P$ 必须加到 $A^4$（$n-1=4$）！</div>
+  </div>
+
+  <div class="type-block big5 avoid-break">
+    <div class="tb-head">
+      <div class="tb-title"><span class="tb-rank">第 4 名 · T4</span>给两个函数的复合，证明单射、满射或双射相关命题</div>
+      <div class="tb-meta">黑板七 ｜ 第5章 §5.2</div>
+    </div>
+    <div class="tb-row"><strong>识别线索：</strong>设 $f:A\to B,\ g:B\to C$（或 $g:B\to A$），证明关于 $f, g$ 与复合函数 $f\circ g$ 的单射、满射、双射命题。</div>
+    <div class="tb-row"><strong>关键步骤：</strong>① 开篇写死定义域与右复合展开：$f\circ g:A\to C,\ (f\circ g)(x)=g(f(x))$（脑中画传送带 $A\xrightarrow{f}B\xrightarrow{g}C$）；② 证<strong>单射</strong>：任取 $x_1,x_2$ 设像相等，利用已知单射逐层剥离（或设 $x_1\neq x_2$ 推矛盾）；③ 证<strong>满射</strong>：从目标集任取 $c\in C$（或 $y\in B$），逐层倒找原像（遇加强条件如证 $f$ 满射，先把 $y\in B$ 送到 $z=g(y)\in C$ 再用 $f\circ g$ 满射拉回 $x\in A$，用 $g$ 单射得 $f(x)=y$）；④ 证<strong>非单射</strong>直接取 $a_1\neq a_2$ 使 $f(a_1)=f(a_2)$ 两边作用 $g$；证<strong>非满射</strong>用反证法（假设 $f\circ g$ 满射推出 $g$ 满射矛盾）。</div>
+    <div class="tb-row"><strong>得分点：</strong>按 2020A/2012A 官方标准，两小问各 5 分：正确写出单/满射量化定义（2 分）+ 规范展开 $(f\circ g)(x)=g(f(x))$ 并交代中间元素所属集合（2 分）+ 严密收尾/导矛盾（1 分）。</div>
+    <div class="tb-row pit"><strong>易错避坑：</strong>头号死穴是把 $(f\circ g)(x)$ 误写成 $f(g(x))$！记住：先看 $f:A\to B$、$g:B\to C$，$x\in A$ 只能先喂给 $f$ 再喂给 $g$，必是 $g(f(x))$！</div>
+  </div>
+
+  <div class="type-block big5 avoid-break">
+    <div class="tb-head">
+      <div class="tb-title"><span class="tb-rank">第 5 名 · T5</span>给群 G 与子集 H={...}，用判定定理一或定理二证明 H ≤ G</div>
+      <div class="tb-meta">黑板八 ｜ 第14章 §14.3.2</div>
+    </div>
+    <div class="tb-row"><strong>识别线索：</strong>给出群 $\langle G,*\rangle$ 与具体条件子集 $H=\{x\in G\mid\dots\}$（如群中心、对称矩阵、同态像/核、自同态相等集、交换群幂次集），证 $H\le G$，或由定义证明判定定理二。</div>
+    <div class="tb-row"><strong>关键步骤：</strong>① <strong>必证非空</strong>（2分）：说明 $H\subseteq G$ 并验证单位元 $e\in H$（加法群验 $0$ 或零矩阵 $O$，同态像验 $f(e_1)\in f(H)$）；② <strong>选用判定定理</strong>（6–7分）：
+      <br>• <em>定理一</em>：任取 $a,b\in H$ 证 $ab\in H$，再任取 $a\in H$ 证 $a^{-1}\in H$（如群中心对 $ax=xa$ 两端同乘 $a^{-1}$ 最稳）；
+      <br>• <em>定理二</em>：任取 $a,b\in H$ 一步证 $ab^{-1}\in H$（加法群证 $a-b\in H$，同态利用 $f(b)^{-1}=f(b^{-1})$，交换群幂次用 $(ab^{-1})^n=a^n(b^{-1})^n$）；
+      <br>• <em>若题干要求“从定义证明判定定理二”</em>：按序证 ① $x\in H\Rightarrow xx^{-1}=e\in H$；② $ea^{-1}=a^{-1}\in H$；③ $a(b^{-1})^{-1}=ab\in H$；④ 结合律继承。
+      <br>③ 规范收尾：引用子群判定定理一/二得 $H\le G$（1分）。</div>
+    <div class="tb-row"><strong>得分点：</strong>非空性 $e\in H$（2 分）+ 核心群演算无跳步、合理使用交换/同态条件（7 分）+ 明确引用判定定理（1 分）。</div>
+    <div class="tb-row pit"><strong>易错避坑：</strong>漏证 $H\neq\varnothing$ 直接扣 2 分！加法群切勿错写 $ab^{-1}$；非交换群不可随意交换元素，且 $(xy)^{-1}=y^{-1}x^{-1}$！</div>
+  </div>
+
+  <div class="type-block obj4 avoid-break">
+    <div class="tb-head">
+      <div class="tb-title"><span class="tb-rank">第 6 名 · T6</span>给集合、二元关系或具体函数，判性质并求商集、复合、反函数与偏序特殊元</div>
+      <div class="tb-meta">客观题 50分 ｜ 第1, 4, 5章</div>
+    </div>
+    <div class="tb-row"><strong>识别线索：</strong>不定项判关系 5 性质/恒等关系归属；判断对称/传递运算/反函数；填空求 $\operatorname{ran}(S\circ R)$、模 $m$ 商集 $A/R$、$(g^{-1}\circ f)(x)$ 或整除偏序集特殊元。</div>
+    <div class="tb-row"><strong>关键步骤：</strong>① 关系性质用小例子画 2–3 点箭头检验；② 合成 $S\circ R$ 从左 $S$ 尾接右 $R$ 头，取第二元素得值域；③ 商集按余数分堆写双层大括号 $\{\{\dots\},\{\dots\}\}$；④ $(g^{-1}\circ f)(x)$ 先反解 $g^{-1}(x)$ 再代入 $f(g^{-1}(x))$；⑤ 偏序集在 $B$ 内找最/极元，在全集 $A$ 内找上下界与确界。</div>
+    <div class="tb-row"><strong>得分点：</strong>不定项 2 分/题（全对得分）；判断与填空 2 分/空（商集须双层括号、右复合不写反）。</div>
+    <div class="tb-row pit"><strong>易错避坑：</strong>$y=x+1$ 兼具反自反与<strong>反对称</strong>（防漏选）；对称与反对称可共存且函数是特殊二元关系；$R_1\cup R_2$ 未必传递；$f\circ g$ 双射只保 $f$ 单、$g$ 满！</div>
+  </div>
+
+  <!-- ==================== PAGE 5 ==================== -->
+  <div class="page-break"></div>
+
+  <div class="type-block obj4 avoid-break">
+    <div class="tb-head">
+      <div class="tb-title"><span class="tb-rank">第 7 名 · T7</span>给逻辑语句、命题公式或一阶公式与解释，判类型、求主范式项数及一阶符号化与求值</div>
+      <div class="tb-meta">客观题 50分 ｜ 第2, 3章</div>
+    </div>
+    <div class="tb-row"><strong>识别线索：</strong>不定项选命题/公式类型；判断完备集/主范式唯一/闭式/量词分配；填空考一阶符号化、$2^n$ 极小项数、$\Sigma/\Pi$ 编码与有限域求值。</div>
+    <div class="tb-row"><strong>关键步骤：</strong>① 判命题排除祈使/疑问/感叹/悖论；② 公式类型先化简，重言式必兼选可满足式；③ 一阶符号化牢记 $\forall\to$、$\exists\land$；④ 有限域 $D=\{a,b\}$ 直接把 $\forall$ 展开为 $\land$、$\exists$ 展开为 $\lor$ 逐项算 0/1。</div>
+    <div class="tb-row"><strong>得分点：</strong>每小题/空 2 分；一阶符号化量词与联结词配对正确，自由变元代入指定常值。</div>
+    <div class="tb-row pit"><strong>易错避坑：</strong>切勿漏选“可满足式”；切勿混淆“最多极小项数 $2^n$”与“不等值公式数 $2^{2^n}$”；$\forall$ 对 $\lor$、$\exists$ 对 $\land$ 无分配律！</div>
+  </div>
+
+  <div class="type-block obj4 avoid-break">
+    <div class="tb-head">
+      <div class="tb-title"><span class="tb-rank">第 8 名 · T8</span>给图论参数、度数列或图结构，用握手定理、连通度、欧拉公式与树性质做计算及特殊图判定</div>
+      <div class="tb-meta">客观题 50分 ｜ 第6章 + §7.1</div>
+    </div>
+    <div class="tb-row"><strong>识别线索：</strong>给图求 $\kappa,\lambda,\delta$；给度数列或 $(n,m)$ 求平面图面数、面次数、对偶图参数或树叶数；判二部/欧拉/哈密顿/平面图/树；求最小生成树边数与总权。</div>
+    <div class="tb-row"><strong>关键步骤：</strong>① 连通度先算 $\delta(G)$ 并查割点，无割点且 $\delta=2$ 直接由 $2\le\kappa\le\lambda\le\delta=2$ 秒杀；② 度数列题连用 $\sum d=2m$、$n-m+r=2$、$\sum\deg(R_i)=2m$ 与对偶互换 $n^*=r,m^*=m,r^*=n$；③ 树叶题设 $x$ 片树叶解方程 $\sum d = 2(n-1)$；④ 最小生成树用 Kruskal 按权升序避圈选 $n-1$ 条边求和。</div>
+    <div class="tb-row"><strong>得分点：</strong>每空/题 2 分；关键公式代值无算术失误。</div>
+    <div class="tb-row pit"><strong>易错避坑：</strong>二部图充要条件是无<strong>奇</strong>圈（非无偶圈）；无向连通图无奇度点 $\iff$ 欧拉图（逆命题成立！）；$n$ 阶零图与树均是二部图且树是平面图！</div>
+  </div>
+
+  <div class="type-block obj4 avoid-break">
+    <div class="tb-head">
+      <div class="tb-title"><span class="tb-rank">第 9 名 · T9</span>给代数系统、循环群或置换轮换，判结构并求特异元、阶、生成元及置换运算</div>
+      <div class="tb-meta">客观题 50分 ｜ 第14章</div>
+    </div>
+    <div class="tb-row"><strong>识别线索：</strong>判二元运算结合律/半群/独异点/群，找单位元/零元/逆元；求 $\langle\mathbb{Z}_n,\oplus\rangle$ 生成元个数 $\varphi(n)$ 及元素阶 $|a|$；求置换轮换逆与乘积 $ST, TS$。</div>
+    <div class="tb-row"><strong>关键步骤：</strong>① 否结合律代 $1,2,3$ 试反例；找单位元/零元留意有界集端点（$\min$ 单位元是最大值！）和负数/分母零点；② $\langle\mathbb{Z}_n,\oplus\rangle$ 列与 $n$ 互素的数得生成元，用 $|a|=n/\gcd(n,a)$ 算阶；③ 轮换求逆倒写；置换乘积按<strong>先左后右</strong>逐数字追踪 $x\to y\to z$ 再串成不相交轮换（1 阶轮换可省略）。</div>
+    <div class="tb-row"><strong>得分点：</strong>每空/题 2 分；置换乘积写出标准不相交轮换形式，生成元个数与具体元素不漏不错。</div>
+    <div class="tb-row pit"><strong>易错避坑：</strong>Klein 四元群是交换群但<strong>不是循环群</strong>；置换乘法方向搞反（先右后左）会直接算成 $TS$ 而非 $ST$！写完置换立即自检终点是否 $1\sim n$ 各出现一次！</div>
+  </div>
+
+  <div class="box-teal avoid-break" style="margin-top:8px;">
+    <h3 style="color:#0f766e;margin-top:0;">三、考前 10 分钟快速复核清单（进考场前最后扫一遍）</h3>
+    <div class="grid-2">
+      <ul>
+        <li><strong>T1 主范式</strong>：变项顺序固定了吗？$\Pi$ 并集转 $\Sigma$ 补集后代回原句口检了吗？漏没漏 $m_0$（都不去）？</li>
+        <li><strong>T2 自然推理</strong>：文字题设肯定变项写前提/结论了吗？结论是 $\to$ 时用了 CP 法吗？<strong>每一行都写规则名+行号</strong>了吗？</li>
+        <li><strong>T3 图矩阵</strong>：$A$ 元素总和=总边数吗？$A^k$ 用实数乘法了吗？$P$ 的<strong>主对角线全改 1</strong> 了吗？$n$ 阶图加到 $B_{n-1}$ 了吗？</li>
+        <li><strong>T4 函数复合</strong>：写对<strong>右复合 $(f\circ g)(x)=g(f(x))$</strong> 了吗？记牢“前管单、后管满”和加强条件反向拉回套路了吗？</li>
+      </ul>
+      <ul>
+        <li><strong>T5 子群证明</strong>：第一行先证<strong>非空（$e\in H$）</strong>了吗？加法群把 $ab^{-1}$ 改成 $a-b$ 了吗？最后引用定理一/二了吗？</li>
+        <li><strong>T6/T7 客观题</strong>：不定项检查多选（重言式+可满足式、对称/反对称可共存、反对称防漏）了吗？$2^n$ vs $2^{2^n}$ 分清了吗？</li>
+        <li><strong>T8/T9 客观题</strong>：$\sum d=2m$、$n-m+r=2$、$m=n-1$ 乘 2 没漏吧？$\min$ 单位元是最大值、$|a|=n/\gcd(n,a)$、置换<strong>先左后右</strong>记死了吧？</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="footer-note">
+    离散数学期末考前全局总结（共 5 页，严格 $\le 6$ 页）｜ 配套交互练习与零基础手把手带做见同目录《题型汇编.html》
+  </div>
+
+  <script src="./katex/katex.min.js"></script>
+  <script src="./katex/contrib/auto-render.min.js"></script>
+  <script>
+    renderMathInElement(document.body, {
+      delimiters: [
+        { left: "$$", right: "$$", display: true },
+        { left: "$", right: "$", display: false }
+      ],
+      throwOnError: false,
+      strict: false
+    });
+  </script>
+</body>
+</html>

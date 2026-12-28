@@ -1,0 +1,168 @@
+<!doctype html><html lang=zh-CN><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>数字逻辑 · 期末练习</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f6f5;color:#172f3e;font:16px/1.75 system-ui;overflow-wrap:anywhere}header{background:#123445;color:white;padding:24px max(5%,calc(50% - 565px))}h1,h2,p{margin:6px 0 12px}small,summary{color:#126a61}header small{color:#a9ddce;letter-spacing:2px}main{display:grid;grid-template-columns:290px 1fr;gap:28px;max-width:1180px;padding:24px;margin:auto}button,textarea{font:inherit;border:1px solid #ccd9d6;border-radius:8px;background:white;color:inherit;padding:7px 13px;cursor:pointer}button:hover{border-color:#0f7667}nav button{width:100%;display:flex;justify-content:space-between;font-size:14px;margin:2px 0;padding:9px}button.on{background:#09695e;color:white}nav{position:sticky;top:10px;align-self:start}article,details{border:1px solid #dde6e3;border-radius:12px;background:white;margin:15px 0;padding:20px}details{background:#edf6f1}summary{cursor:pointer}textarea{display:block;width:100%;min-height:105px;cursor:text;margin:14px 0}aside{background:#fff6e8;border-left:3px solid #cc843b;padding:12px;margin:12px 0}a{color:inherit}progress{width:100%;accent-color:#08766a}section{min-width:0}b{color:#965117}article p{font-size:18px}button{margin:3px}header a{float:right}@media(max-width:800px){main{display:block;padding:14px}nav{position:static}nav div{display:grid;grid-template-columns:1fr 1fr;gap:4px}nav button{font-size:12px;padding:5px;text-align:left}article{padding:13px}h2{font-size:21px}section{margin-top:24px}}
+
+.guide{margin:14px 0;border-left:3px solid #178778;padding:0 0 0 12px}
+.guide button{font-size:14px;padding:5px 10px}
+.guide details{margin:8px 0;padding:10px 12px;border-radius:6px}
+.guide summary{font-weight:600}
+.work{margin-top:9px}
+.grid{overflow:auto;margin:12px 0}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;background:white;white-space:nowrap}
+th,td{padding:5px 9px;text-align:center;border:1px solid #cadcd8}
+th{background:#175851;color:white}tr:nth-child(even){background:#f7faf9}
+@media(max-width:600px){th,td{padding:4px;font-size:14px}.guide{padding-left:6px}.guide details{padding:8px}}
+nav .path button{display:inline-block;width:auto}nav{max-height:96vh;overflow:auto}.path{background:#e1efe9;padding:10px;border-radius:8px;margin:8px 0}.path button{padding:3px 6px;font-size:13px}.lesson{background:white;border-top:4px solid #09695e}.lesson h3{margin:0}.lesson details{margin:7px 0;padding:10px}pre{overflow:auto;background:#133849;color:white;padding:12px;border-radius:6px;font:14px/1.7 monospace}label{display:block;padding:5px;cursor:pointer}button:disabled{opacity:.45;cursor:default}article{min-width:0}main{grid-template-columns:290px minmax(0,1fr)}@media(max-width:800px){nav{max-height:none}}@media(min-width:801px){nav .path button{display:inline-block;width:auto}} .start{background:#def1e8;color:#0b6559;margin-bottom:10px}nav .path button{display:inline-flex;justify-content:center;min-width:30px}section{line-height:1.85}.lesson{padding:22px 26px}.lesson h3{font-size:21px;margin:12px 0}.lesson p,.work,.demo,.post,.line,article>p{max-width:36em;font-size:17px}.demo,.drill{background:#eff6f3;padding:14px 18px;border-radius:8px;margin:14px 0}.drill input{width:min(100%,210px);padding:9px;font:inherit;border:1px solid #9bb9ad;border-radius:6px}.right{color:#07654d}.retry{color:#994510}.turn,.dots{display:flex;gap:5px;margin-top:12px}.turn{justify-content:space-between}.dots button{padding:3px 12px}.line{margin:10px 0}.guide details{background:#f6f9f8;padding:11px 16px}.guide details[open]{border-color:#73b5a5;background:white}.options{display:grid;grid-template-columns:repeat(2,1fr);gap:5px;margin-bottom:15px}.options div{background:#f3f7f6;padding:8px}.post h4{margin:12px 0 0}summary{font-weight:500}.lesson small{display:block}.drill div[role=status]{margin-top:8px} @media(max-width:800px){.lesson{padding:15px}nav .path{display:block}nav .path button{width:auto}nav div button{font-size:13px}.guide details{padding:10px}.work,.line{font-size:16px}}
+nav span{white-space:nowrap;flex:none;margin-left:6px}.mobile{display:none}
+@media(max-width:800px){nav:not(.expanded)>*:not(.mobile){display:none}nav .mobile{display:block;text-align:left;margin:0}nav.expanded>div:not(.path){grid-template-columns:1fr}nav.expanded>div:not(.path) button{font-size:15px;padding:8px}nav:not(.expanded){margin-bottom:0}section{margin-top:12px}header{padding:12px 16px;font-size:13px}h1{font-size:23px;margin:1px 0 5px}.lesson .turn button{font-size:14px}.dots button{padding:3px 8px}}
+</style>
+<header><a href="全局总结.pdf">速记 PDF ↗</a><small>2026.12　/　期末复习</small><h1>数字逻辑</h1>选择 20　判断 10　简答 20　设计 30　状态表化简 10　时序分析 10</header>
+<main><nav></nav><section></section></main>
+<script>
+const G=DATASET,N=document.querySelector('nav'),S=document.querySelector('section')
+let db={},i=10,m=0,filter=false,ok=true
+try{db=JSON.parse(localStorage.dl26||'{}')}catch{ok=false}
+function save(){try{localStorage.dl26=JSON.stringify(db)}catch{ok=false}menu()}
+let expanded=false
+function menu(){
+let d=Object.values(db),count=d.filter(x=>x.done).length
+N.classList.toggle('expanded',expanded)
+N.innerHTML='<button class="mobile" aria-expanded="'+expanded+'" onclick="expanded=!expanded;menu()">'+(expanded?'收起目录 ↑':'查看 13 类题型与学习顺序 ↓')+'　'+count+'/52</button><button class="start" onclick="go(10,0)">零基础从第 11 类开始 →</button><strong>考试优先级　'+count+' / 52</strong><progress max=52 value='+count+'></progress><div>'+G.map(([h],j)=>'<button class="'+(!filter&&i===j?'on':'')+'" onclick="go('+j+',0)">'+String(j+1).padStart(2,'0')+'　'+h[0]+'<span>'+[1,2,3,4].filter(k=>db[j*5+k]?.done).length+'/4</span></button>').join('')+'</div><button onclick="go(0,2)">错题本 · '+d.filter(x=>x.bad).length+'</button> <a href="资料索引.md">出处</a><div class="path" style="display:block">零基础建议顺序<br>'+route.map(j=>'<button onclick="go('+j+',0)">'+String(j+1).padStart(2,"0")+'</button>').join(" → ")+'</div><small>'+(ok?'进度保存在当前浏览器':'仅本次打开有效')+'</small>'
+}
+function go(j,t){expanded=false;if(j!==i||t===0)slide=0;i=j;m=t;filter=t===2;draw();S.scrollIntoView()}
+const guides=GUIDES,{intro,tryone,review,lessons,checks,figs,extra}=LESSONS
+const route=[11,7,8,9,6,12,4,10,5,2,1,3,13].map(x=>x-1)
+const flip=[0,2,5,7,8]
+function grid(rows){
+ if(!rows?.length)return ''
+ return '<div class="grid"><table>'+rows.map((row,n)=>'<tr>'+row.map(v=>n?'<td>'+v+'</td>':'<th>'+v+'</th>').join('')+'</tr>').join('')+'</table></div>'
+}
+let slide=0
+function lesson(){
+ const [,,choose,...quiz]=lessons[i],pages=intro[i],last=pages.length
+ const [title,first,example,rows]=pages[slide]||[]
+ const tips=['先用旧状态定各脚，再去算下一拍。','沿前输出看旧值，沿后输出看新值。','每次新划一个叉，都得回头看谁依赖它。','区分与阵列里的反变量和或阵列里的不接线。','地址按题设顺序接，编号仍按原函数顺序算。','只在能扩大合法圈时用无关项。','符号位占一位，不能额外多写一位。','先圈清楚撇号作用的范围。','验出几行相等还不能证明恒等。','先在图上写清哪只脚权重最大。','看清编码规则再按位计权。','先写原值，再按题目给的顺序更新。','反例本身也要满足题设。']
+ return `<article class="lesson"><small>入门课　${slide+1} / ${last+1}　·　零基础路线第 ${route.indexOf(i)+1} 站</small>
+ <div class="dots">${pages.concat([[]]).map((v,n)=>`<button class="${slide===n?'on':''}" onclick="turn(${n})">${n===last?'热身':n+1}</button>`).join('')}</div>
+ ${slide<last?`<h3>${title}</h3><p>${first}</p>${grid(rows)}<div class="demo">${example}</div>`:
+ `<h3>动笔前先想两题</h3>${quiz.map(q=>{const [prompt,ans]=q.split('？/');return '<details><summary>'+prompt+'？</summary>'+ans+'</details>'}).join('')}<b>什么时候用哪种方法？</b>${chunks(choose)}<small>留意　${tips[i]}</small>`}
+ <div class="turn"><button onclick="turn(${slide-1})" ${slide?'':'disabled'}>上一页</button><button class=on onclick="turn(${slide+1})">${slide===last?'开始训练':slide===last-1?'做两道热身':'下一页 →'}</button></div>
+ </article>`
+}
+function turn(n){
+ const el=S.querySelector('.lesson')
+ if(n>intro[i].length){el.nextElementSibling.scrollIntoView();return}
+ slide=n;el.outerHTML=lesson();S.querySelector('.lesson').scrollIntoView({block:'nearest'})
+}
+function chunks(s){
+ return (s.match(/[^。！？]+[。！？]?/g)||[]).map(t=>'<div class="line">'+t+'</div>').join('')
+}
+function drill(k,x){
+ const [question,key,hint,why]=tryone[k],node=document.createElement('div')
+ node.className='drill'
+ node.innerHTML='<strong>合上推导，自己试一步</strong><div class=line>'+question+'</div><input type=text aria-label="试一步" placeholder="可省略分隔符"><button>核对</button><button>看解法</button><div role=status></div>'
+ const input=node.querySelector('input'),[verify,show]=node.querySelectorAll('button'),result=node.querySelector('[role=status]')
+ const norm=v=>v.normalize('NFKC').replace(/[\s,，、→；;。]/g,'').replace(/[’‘`']/g,'′').toUpperCase()
+ input.value=x.trial||''
+ input.oninput=()=>{x.trial=input.value;result.textContent='';save()}
+ input.onkeydown=e=>{if(e.key==='Enter')verify.click()}
+ verify.onclick=()=>{
+   if(!norm(input.value)){result.textContent='先填一个结果，再核对。';return}
+   const right=key.split('/').map(norm).includes(norm(input.value))
+   result.textContent=right?'答对了。'+why:'再试一次。'+hint
+   result.className=right?'right':'retry'
+ }
+ show.onclick=()=>{result.textContent='参考结果　'+key.split('/')[0]+'。'+why;result.className=''}
+ return node
+}
+function post(k){
+ const [t,a,u,b,rows]=review[k]
+ return '<div class="post"><h4>1　'+t+'</h4>'+chunks(a)+grid(rows)+'<h4>2　'+u+'</h4>'+chunks(b)+'</div>'
+}
+function stem(k,q){
+ if(k>=11&&k<=13){
+ const [first,rows,end]=q.split('。').slice(k===11?1:0)
+ return '<p>'+ (k===11?'用隐含表化简。':end)+' 每格是次态 / 输出，– 表示未指定。</p>'+grid([['现态','x=0','x=1'],...rows.split('；').map(r=>r.split(' '))])
+ }
+ if(k===14)return '<p>只有一种输入。判断 {AB,C,D} 是否闭合，并求最简表。</p>'+grid([['现态','次态','输出'],['A','C','0'],['B','D','0'],['C','C','1'],['D','D','–']])
+ if(k>=51&&k<=59&&q.includes('　B ')){
+ const n=q.lastIndexOf('A ',q.indexOf('　B '))
+ return '<p>'+q.slice(0,n)+'</p><div class=options>'+q.slice(n).split('　').map(v=>'<div>'+v+'</div>').join('')+'</div>'
+ }
+ return '<p>'+q+'</p>'
+}
+function mark(k,btn){
+ const x=db[k];x.bad=!x.bad;save()
+ if(filter&&!x.bad){btn.closest('article').remove();if(!S.querySelector('article'))draw()}
+ else btn.textContent=x.bad?'移出错题':'标为错题'
+}
+function answer(k,head){
+ const x=db[k], [,points,pit]=checks[k]
+ return '<aside>'+(review[k]?post(k):'')+'<b>'+head+'</b>'+chunks(G[Math.floor(k/5)][k%5][3])+'<b>建议得分点 · 自评</b>'+points.split('；').map((pt,n)=>`<label><input type=checkbox ${x.ticks?.[n]?'checked':''} onchange="(db[${k}].ticks??={})[${n}]=this.checked;save()"> ${pt}</label>`).join('')+'<b>本题避坑</b>　'+pit+'</aside>'
+}
+function walk(k,x){
+ const wrap=document.createElement('div')
+ wrap.className='guide'
+ const parts=guides[k].map(([title,body,rows])=>[title,chunks(body)+grid(rows)])
+ if(figs[k])parts.push(['照图核对连线或状态转移','<pre>'+figs[k]+'</pre>'])
+ parts.push(['考场标准作答与逐项核对',answer(k,'主问题 · 参考作答')])
+ for(const [name,body,rows] of extra[k]||[])parts.push([name,chunks(body)+grid(rows)])
+ for(let a=4;a<tryone[k].length;a+=2)parts.push([tryone[k][a],chunks(tryone[k][a+1])])
+ wrap.innerHTML='<strong>逐步带做</strong> <button>下一步</button><button>全部展开</button><button>收起</button>'+parts.map(([name,html],n)=>`<details ${x.steps?.[n]?'open':''}><summary>${n+1}　${name}</summary><div class=work>${html}</div></details>`).join('')
+ const [next,all,close]=wrap.querySelectorAll('button'),panels=[...wrap.querySelectorAll('details')]
+ function sync(write){
+   const states=panels.map(p=>p.open)
+   next.disabled=all.disabled=states.every(Boolean)
+   close.disabled=!states.some(Boolean)
+   if(write&&wrap.isConnected){x.steps=states;save()}
+ }
+ panels.forEach(p=>p.ontoggle=()=>sync(true))
+ next.onclick=()=>{let previous=panels.map(d=>d.open).lastIndexOf(true);let d=panels[previous+1]||panels.find(d=>!d.open);if(d){panels.forEach(p=>p.open=p===d);sync(true);d.scrollIntoView({block:'nearest'})}}
+ panels.forEach((d,n)=>{
+   if(n===panels.length-1)return
+   const nextStep=document.createElement('button')
+   nextStep.textContent='接着看下一步 →'
+   nextStep.onclick=()=>{panels.forEach((p,j)=>p.open=j===n+1);sync(true);panels[n+1].scrollIntoView({block:'nearest'})}
+   d.append(nextStep)
+ })
+ all.onclick=()=>{panels.forEach(d=>d.open=true);sync(true)}
+ close.onclick=()=>{panels.forEach(d=>d.open=false);sync(true)}
+ sync(false)
+ return wrap
+}
+function card(k){
+ const j=Math.floor(k/5),l=k%5,train=l<=2,[src,q]=G[j][l],x=db[k]??={}
+ const el=document.createElement('article')
+ const no=train?(flip.includes(j)?3-l:l):l-2
+ el.innerHTML=`<small>第 ${j+1} 类 · ${train?'训练':'测试'} ${no}　 /　${src}</small>${stem(k,q)}
+ ${train?'<b>读题翻译</b>　'+checks[k][0]:''}
+ <textarea aria-label="我的作答" placeholder="写下步骤，图可画在纸上…" ${x.done?'readonly':''}></textarea>
+ ${!train&&x.done?answer(k,'交卷解析 · 参考答案'):''}
+ <button class="on finish">${x.done?'重练':train?'完成并核对':'交卷看解析'}</button><button onclick="mark(${k},this)">${x.bad?'移出错题':'标为错题'}</button>`
+ const box=el.querySelector('textarea')
+ if(train)box.before(walk(k,x),drill(k,x))
+ box.value=x.text||'';box.oninput=()=>{x.text=box.value;save()}
+ el.querySelector('.finish').onclick=()=>{
+   if(x.done)db[k]={bad:x.bad}
+   else{x.done=true;if(train)x.steps=[...el.querySelectorAll('.guide details')].map(d=>d.open||d.querySelector('aside')!==null)}
+   save();const fresh=card(k);el.replaceWith(fresh)
+   ;(fresh.querySelector('aside')||fresh).scrollIntoView({block:'nearest'})
+ }
+ return el
+}
+function draw(){
+ menu()
+ const [n,r]=G[i][0]
+ S.innerHTML=filter?'<h2>错题重练</h2>重练会清空该题作答和勾选。':`<small>第 ${i+1} 类　/　${r}</small><h2>${n}</h2><button class="${m?'':'on'}" onclick="go(i,0)">训练 2</button><button class="${m?'on':''}" onclick="go(i,1)">测试 2</button>　${m?'逐题交卷，按步骤自评':lesson()}`
+ const keys=filter?Object.keys(db).filter(k=>db[k].bad).map(Number):(m?[3,4]:flip.includes(i)?[2,1]:[1,2]).map(l=>i*5+l)
+ for(const k of keys)S.append(card(k))
+ if(!keys.length)S.append(' 暂无错题。')
+ if(!filter&&m)S.insertAdjacentHTML('beforeend','<button onclick="go(i,0)">回本类训练复习</button>')
+ if(!filter&&!m)S.insertAdjacentHTML('beforeend','<button class=on onclick="go(i,1)">独立做本类测试 →</button>')
+ if(!filter&&!m&&route.indexOf(i)<12){
+ const j=route[route.indexOf(i)+1]
+ S.insertAdjacentHTML('beforeend','<button onclick="go('+j+',0)">零基础下一类 → '+G[j][0][0]+'</button>')
+ }
+}
+draw()
+</script></html>

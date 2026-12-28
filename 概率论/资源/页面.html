@@ -1,0 +1,51 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>概率论 · 考前练习</title>
+<style>
+*{box-sizing:border-box}body{background:#f4f5ef;color:#19363b;font:17px/1.8 system-ui;margin:0;overflow-wrap:anywhere}main{max-width:1050px;margin:auto;padding:24px 4%}header{background:#103f40;color:white;padding:26px;border-radius:18px}h1,h2,h3{line-height:1.45;margin:10px 0}small{font-size:14px;color:#586b70}header small{color:#b5e4d4}nav{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0}button,textarea{font:inherit;border:1px solid #cddbd4;border-radius:10px;background:white;color:inherit;padding:8px 14px}button{cursor:pointer}button:hover,button.on{background:#14685f;color:white}button:hover small{color:white}section{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,275px),1fr));gap:12px}section button{text-align:left;padding:17px;display:flex;flex-direction:column;gap:8px}section small{margin-bottom:auto}progress{width:100%;accent-color:#129984;height:8px}article,aside{background:white;border-radius:16px;padding:20px;margin:16px 0}aside{background:#deede5}article{max-width:810px;margin:18px auto}textarea{width:100%;min-height:105px}details{border-top:1px solid #dae4de;padding:12px 0}summary,label{cursor:pointer}label{display:block;padding:9px;background:#eff6ef;margin:6px 0}input{accent-color:#18665d}b{font-weight:650}.mark{color:#994514}a{color:inherit}
+.guide{border:1px solid #abd2c2;background:#f5faf6;padding:16px;border-radius:12px;margin:12px 0}.guide summary{font-weight:600;color:#11685b}.guide p{margin:8px 0}.guide button{font-size:15px}.guide details{padding:13px 0}.guide div{display:flex;align-items:center;justify-content:space-between;gap:8px}.guide strong{color:#11685b}
+table{width:100%;border-collapse:collapse;margin:12px 0}td,th{text-align:center;padding:6px;border:1px solid #9fb9b4}th{background:#d1eae4}figure{margin:8px auto;max-width:420px}svg{width:100%}figcaption{font-size:14px}section button{min-width:0}summary{font-weight:bold}</style><main id="app"></main><script>
+const data=DATA,app=document.querySelector('main'),key="probExamV2"
+let state={},warn='',mode=0,idx=-1,wrong=false
+try{state=JSON.parse(localStorage.getItem(key)||'{}')}catch{warn='存储不可用，本次进度仅在当前页面保留。'}
+function save(){try{localStorage.setItem(key,JSON.stringify(state))}catch{warn='进度仅在当前页面保留。'}}
+const btn=(s,f,c=false)=>'<button class="'+(c?'on':'')+'" onclick="'+f+'">'+s+'</button>',num=i=>String(i+1).padStart(2,'0')
+function go(i=-1,m=0,w=false){idx=i;mode=m;wrong=w;render();scrollTo(0,0)}
+function set(k,p,v){state[k][p]=v;save()}
+function change(k,p){
+const opened=[...app.querySelectorAll('details')].map(d=>d.open)
+set(k,p,!state[k][p]);render()
+if(!mode)app.querySelectorAll('details').forEach((d,i)=>d.open=opened[i])
+app.querySelectorAll('.guide').forEach(sync)
+}
+function reset(k){state[k]={bad:state[k].bad};save();render()}
+/*COURSE*/
+function render(){
+let done=Object.values(state).filter(s=>s.done).length,bad=Object.values(state).filter(s=>s.bad).length
+let out='<header><small>概率论与数理统计　/　离线题库</small><h1>'+(idx<0?(wrong?'错题本':'按优先级练习'):num(idx)+' '+data[idx][0][0])+'</h1>已完成 '+done+' / 75　错题 '+bad+'　'+warn+'</header><nav>'+btn('题型目录','go()',idx<0&&!wrong)+btn('错题本','go(-1,0,true)',wrong)
+if(idx<0&&!wrong){
+out+='<a href="全局总结.pdf">速记 PDF ↗</a></nav><p>综合 B 类课件和历年卷暂排。每类先练 3 题，再独立测 2 题。进度保存在本浏览器。</p><aside><b>零基础建议学习顺序</b><p>从事件与条件概率开始，再学分布、数字特征和统计推断。点击编号进入课程。</p><nav>'+route.map((n,r)=>btn((r+1)+' · '+num(n-1)+' '+data[n-1][0][0],'go('+(n-1)+')')).join('')+'</nav></aside><h2>按考试重要性排序</h2><section>'
+data.forEach(([[title,why],...qs],i)=>{let n=qs.filter((_,j)=>state[i+'-'+j]?.done).length;out+=btn('<b>'+num(i)+'　'+title+'</b><small>'+why+'</small><span>'+n+' / 5</span><progress value="'+n+'" max="5"></progress>','go('+i+')')})
+out+='</section>'
+}else if(wrong){
+out+='</nav>'+(bad?'选择题目回到对应练习。':'还没有标记错题。')
+data.forEach(([[title],...qs],i)=>qs.forEach((q,j)=>{if(state[i+'-'+j]?.bad)out+='<article>'+btn(num(i)+' '+title+' · '+(training(j)?'训练':'测试')+(j===4?3:i===0&&j<2?2-j:j%2+1),'go('+i+','+Number(!training(j))+');document.getElementById(\'q'+j+'\').scrollIntoView()')+'<p>'+q[1]+'</p></article>'}))
+}else{
+let [[title,why,a,b,c],...qs]=data[idx]
+out+=btn('训练','go(idx)',!mode)+btn('测试','go(idx,1)',mode)+'</nav>'+(mode?'<p>每题独立交卷，提交后按步骤自评。可在纸上作答。</p>':course(idx,a,b,c))
+const ids=mode?[2,3]:idx===0?[1,0,4]:[0,1,4]
+ids.forEach((j,pos)=>{
+const [src,q,h,t,u,v,guide,checks]=qs[j]
+if(Number(!training(j))!==mode)return
+let steps=[t,u,v]
+let k=idx+'-'+j,s=state[k]??={},id="'"+k+"'"
+out+='<article id="q'+j+'"><small>'+(mode?'测试':'训练')+' '+(pos+1)+'　'+src+'</small><h3>'+q+'</h3>'+(mode?figure(idx,j):walk(guide,idx,j))+'<textarea aria-label="作答" placeholder="写下推导或答案…" '+(s.done?'readonly':'')+' oninput="set('+id+',\'text\',this.value)"></textarea><nav>'+ (s.done?btn('重新练习','reset('+id+')'):btn(mode?'交卷':'标记完成','change('+id+',\'done\')',true))+btn(s.bad?'移出错题':'标记错题','change('+id+',\'bad\')',s.bad)+'</nav>'
+if(!mode||s.done)out+='<details class="answer" '+(mode?'open':'')+'><summary>考场标准作答 · 自行推导</summary>'+steps.map(x=>'<p>'+x+'</p>').join('')+'<strong>建议得分点 · 逐项自评</strong>'+checks.slice(0,3).map((t,r)=>'<label><input type="checkbox" '+(s[r]?'checked':'')+' onchange="set('+id+','+r+',this.checked)"> '+t+'</label>').join('')+'<b class="mark">本题避坑</b> '+checks[3]+'</details>'
+out+='</article>'
+})
+if(!mode)out+=btn('按入门顺序继续学习','go('+(route[(route.indexOf(idx+1)+1)%15]-1)+')')
+out+=btn(mode?'下一题型':'进入测试',mode?'go((idx+1)%15)':'go(idx,1)')
+}
+app.innerHTML=out
+app.querySelectorAll('textarea').forEach((el,j)=>el.value=state[idx+'-'+el.closest('article').id.slice(1)].text||'')
+}
+render()
+</script></html>
