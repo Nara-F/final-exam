@@ -11,14 +11,17 @@ from data.types_01_03 import TYPES_01_03
 from data.types_04_06 import TYPES_04_06
 from data.types_07_10 import TYPES_07_10
 from data.types_11_15 import TYPES_11_15
+from data.types_new_red import TYPES_NEW_RED
 
-ALL_TYPES = TYPES_01_03 + TYPES_04_06 + TYPES_07_10 + TYPES_11_15
+ALL_TYPES = TYPES_01_03 + TYPES_04_06 + TYPES_07_10 + TYPES_11_15 + TYPES_NEW_RED
 ALL_TYPES.sort(key=lambda x: x["rank"])
 
 # Strict structural gate checks before emitting HTML
-assert len(ALL_TYPES) == 15, f"Expected 15 types, got {len(ALL_TYPES)}"
+assert len(ALL_TYPES) == 17, f"Expected 17 types, got {len(ALL_TYPES)}"
+ranks = [t["rank"] for t in ALL_TYPES]
+assert ranks == list(range(1, 18)), f"ranks must be 1..17, got {ranks}"
 learn_orders = sorted(t["learn_order"] for t in ALL_TYPES)
-assert learn_orders == list(range(1, 16)), f"learn_order must be 1..15, got {learn_orders}"
+assert learn_orders == list(range(1, 18)), f"learn_order must be 1..17, got {learn_orders}"
 
 total_train, total_test = 0, 0
 seen_qids = set()
@@ -50,23 +53,23 @@ HTML_TEMPLATE = f"""<!DOCTYPE html>
 <title>计算机网络期末题型汇编（零基础概念课 + 手把手带做 + 闭卷自测）</title>
 <style>
 :root {{
-  --bg: #f8fafc;
+  --bg: #f4f6f5;
   --surface: #ffffff;
   --surface-alt: #f1f5f9;
-  --border: #e2e8f0;
-  --text: #0f172a;
-  --text-muted: #475569;
-  --primary: #2563eb;
-  --primary-soft: #eff6ff;
-  --primary-dark: #1d4ed8;
+  --border: #d5e1dc;
+  --text: #19363b;
+  --text-muted: #50666a;
+  --primary: #14685f;
+  --primary-soft: #edf5f0;
+  --primary-dark: #09584f;
   --green: #059669;
   --green-soft: #ecfdf5;
   --amber: #d97706;
   --amber-soft: #fffbeb;
   --red: #dc2626;
   --red-soft: #fef2f2;
-  --purple: #7c3aed;
-  --purple-soft: #f5f3ff;
+  --purple: #126a61;
+  --purple-soft: #edf5f0;
   --teal: #0f766e;
   --teal-soft: #f0fdfa;
   --radius: 12px;
@@ -84,7 +87,7 @@ body {{
 code {{
   font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
   background: #f1f5f9;
-  color: #0f172a;
+  color: #19363b;
   padding: 1px 5px;
   border-radius: 4px;
   font-size: 0.92em;
@@ -92,8 +95,8 @@ code {{
 }}
 pre.code-div {{
   font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-  background: #0f172a;
-  color: #e2e8f0;
+  background: #19363b;
+  color: #d5e1dc;
   padding: 12px 14px;
   border-radius: 8px;
   overflow-x: auto;
@@ -123,7 +126,7 @@ pre.code-div {{
   cursor: pointer;
 }}
 .brand-badge {{
-  background: linear-gradient(135deg, #2563eb, #4f46e5);
+  background: #103f40;
   color: #fff;
   font-weight: 800;
   font-size: 13px;
@@ -199,7 +202,7 @@ pre.code-div {{
   transition: background 0.12s;
 }}
 .toc-item:hover {{ background: var(--surface-alt); }}
-.toc-item.active {{ background: var(--primary-soft); border-color: #bfdbfe; }}
+.toc-item.active {{ background: var(--primary-soft); border-color: #bcd9ce; }}
 .toc-row {{ display: flex; align-items: baseline; gap: 6px; }}
 .rank-pill {{
   flex-shrink: 0;
@@ -207,7 +210,7 @@ pre.code-div {{
   font-weight: 800;
   padding: 1px 6px;
   border-radius: 99px;
-  background: #e2e8f0;
+  background: #d5e1dc;
   color: #334155;
 }}
 .rank-pill.top {{ background: #fee2e2; color: #b91c1c; }}
@@ -223,7 +226,7 @@ pre.code-div {{
 }}
 .toc-title {{ font-size: 12.5px; font-weight: 600; color: var(--text); line-height: 1.4; }}
 .toc-meta {{ display: flex; justify-content: space-between; margin-top: 4px; font-size: 11px; color: var(--text-muted); gap: 4px; }}
-.mini-bar {{ height: 4px; background: #e2e8f0; border-radius: 99px; overflow: hidden; margin-top: 4px; }}
+.mini-bar {{ height: 4px; background: #d5e1dc; border-radius: 99px; overflow: hidden; margin-top: 4px; }}
 .mini-bar > span {{ display: block; height: 100%; background: var(--green); transition: width 0.25s; }}
 
 /* Main content */
@@ -255,7 +258,7 @@ pre.code-div {{
 
 /* Zero-background Learning Path Panel */
 .path-card {{
-  background: linear-gradient(135deg, #f0fdfa, #eff6ff);
+  background: #edf5f0;
   border: 1px solid #99f6e4;
   border-radius: var(--radius);
   padding: 16px 18px;
@@ -323,7 +326,7 @@ pre.code-div {{
 
 /* Concept lesson + Warmups */
 .concept-card {{
-  background: linear-gradient(180deg, #f0fdfa 0%, #ffffff 36px);
+  background: #edf5f0;
   border: 1px solid #99f6e4;
   border-radius: var(--radius);
   padding: 16px 18px;
@@ -348,7 +351,7 @@ pre.code-div {{
 }}
 .warmup-sec h4 {{ margin: 0 0 8px; font-size: 14px; color: #0f766e; }}
 .warmup-item {{
-  background: #f8fafc;
+  background: #f4f6f5;
   border: 1px solid var(--border);
   border-radius: 8px;
   padding: 9px 12px;
@@ -375,14 +378,14 @@ pre.code-div {{
   border: 1px solid var(--border);
   border-radius: 10px;
   padding: 12px 14px;
-  background: #f8fafc;
+  background: #f4f6f5;
 }}
 .guide-box h4 {{ margin: 0 0 6px; font-size: 13.5px; display: flex; align-items: center; gap: 6px; }}
 .guide-box ul {{ margin: 0; padding-left: 18px; font-size: 13px; }}
 .guide-box li {{ margin-bottom: 4px; }}
 .guide-box.warn {{ background: var(--red-soft); border-color: #fecaca; }}
 .guide-box.warn h4 {{ color: #991b1b; }}
-.guide-box.blue {{ background: var(--primary-soft); border-color: #bfdbfe; }}
+.guide-box.blue {{ background: var(--primary-soft); border-color: #bcd9ce; }}
 .guide-box.blue h4 {{ color: #1e40af; }}
 
 /* Mode tabs */
@@ -443,7 +446,7 @@ pre.code-div {{
 .elem-label {{
   font-size: 13px;
   font-weight: 800;
-  color: #1e3a8a;
+  color: #103f40;
   margin: 12px 0 6px;
   display: flex;
   align-items: center;
@@ -458,7 +461,7 @@ pre.code-div {{
   align-items: center;
 }}
 .step-panel {{
-  border: 1px solid #bfdbfe;
+  border: 1px solid #bcd9ce;
   background: #f8fbff;
   border-radius: 9px;
   margin: 7px 0;
@@ -467,7 +470,7 @@ pre.code-div {{
 .step-toggle {{
   width: 100%;
   text-align: left;
-  background: #eff6ff;
+  background: #edf5f0;
   border: none;
   padding: 9px 13px;
   font-size: 13.5px;
@@ -479,11 +482,11 @@ pre.code-div {{
   align-items: center;
   gap: 8px;
 }}
-.step-toggle:hover {{ background: #dbeafe; }}
+.step-toggle:hover {{ background: #dcefe8; }}
 .step-body {{
   padding: 11px 14px;
   font-size: 13.5px;
-  border-top: 1px solid #dbeafe;
+  border-top: 1px solid #dcefe8;
   overflow-x: auto;
 }}
 
@@ -591,6 +594,68 @@ table.ans-tbl th {{ background: #f1f5f9; font-weight: 700; }}
   .guide-grid {{ grid-template-columns: 1fr; }}
   .path-stages {{ grid-template-columns: 1fr; }}
 }}
+/* S15 Red Exam & Drawing Badges + Filter Bar */
+.badge.red-exam {{ background: #fee2e2; color: #b91c1c; border: 1px solid #fca5a5; font-weight: 800; }}
+.badge.black-exam {{ background: #f1f5f9; color: #50666a; border: 1px solid #cbd5e1; font-weight: 700; }}
+.badge.draw-must {{ background: #fff7ed; color: #c2410c; border: 1.5px solid #fb923c; font-weight: 800; }}
+.badge.chart-topo {{ background: #eef2ff; color: #4338ca; border: 1px solid #c7d2fe; font-weight: 700; }}
+.type-card.is-draw-card {{ border-left: 4px solid #f97316; }}
+.filter-bar {{ display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }}
+.filter-pill {{
+  padding: 5px 12px; border-radius: 999px; border: 1px solid var(--border);
+  background: #fff; color: var(--text-muted); font-size: 12.5px; font-weight: 700;
+  cursor: pointer; transition: all 0.15s;
+}}
+.filter-pill:hover {{ border-color: var(--primary); color: var(--primary); }}
+.filter-pill.active {{ background: var(--primary); color: #fff; border-color: var(--primary); }}
+.filter-pill.draw-f.active {{ background: #ea580c; border-color: #ea580c; color: #fff; }}
+.filter-pill.red-f.active {{ background: #dc2626; border-color: #dc2626; color: #fff; }}
+.draw-alert {{
+  background: #fff7ed;
+  border: 1.5px solid #fb923c; border-radius: 10px;
+  padding: 10px 14px; margin-bottom: 12px; font-size: 13px; color: #9a3412;
+}}
+.vocab15-card {{
+  background: #fff7ed;
+  border: 1.5px solid #fcd34d; border-radius: var(--radius);
+  padding: 13px 16px; margin-bottom: 14px;
+}}
+.vocab15-grid {{
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(235px, 1fr));
+  gap: 6px; margin-top: 8px; font-size: 12.2px;
+}}
+.vocab15-item {{
+  background: #fff; border: 1px solid #fde68a; border-radius: 6px; padding: 5px 8px;
+}}
+
+body {{ font:16px/1.75 system-ui; overflow-wrap:anywhere }}
+:root {{ --shadow:none; --radius:10px }}
+.topbar {{ background:#123445; color:white; position:static }}
+.brand h1 {{ font-size:21px }}
+.brand small {{ color:#b5e4d4; font-size:13px }}
+.brand-badge {{ background:#14685f }}
+.btn,.nav-btn,.tab-btn,.mode-tab {{ font:inherit; font-size:15px; padding:7px 13px }}
+.btn.sm,.rank-reason,.type-card .reason {{ font-size:14px }}
+.type-card {{ padding:17px; box-shadow:none }}
+.type-card h3,.type-name {{ font-size:17px }}
+summary {{ cursor:pointer; font-weight:650; color:#11685b }}
+details[open]>summary {{ margin-bottom:12px }}
+@media(max-width:640px){{
+  .brand h1 {{font-size:17px}}
+  .type-card {{padding:13px}}
+}}
+
+.topbar {{ padding:20px max(24px,calc(50% - 566px)) }}
+.top-actions {{ color:var(--text) }}
+.layout {{ max-width:1180px; gap:24px }}
+.sidebar {{ top:12px; max-height:calc(100vh - 24px) }}
+.home-grid {{ grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr)) }}
+@media(min-width:961px){{
+  .layout {{ grid-template-columns:290px minmax(0,1fr); padding:24px }}
+}}
+@media(max-width:960px){{
+  .layout {{grid-template-columns:minmax(0,1fr)}}
+}}
 </style>
 </head>
 <body>
@@ -599,7 +664,7 @@ table.ans-tbl th {{ background: #f1f5f9; font-weight: 700; }}
     <div class="brand-badge">计网</div>
     <div>
       <h1>计算机网络期末题型汇编</h1>
-      <small>上海大学 08305095 · 15类排名题型 · 零基础概念课 + {total_train}道零跳步带做 + {total_test}道闭卷自测</small>
+      <small>上海大学 08305095 · 17类排名题型（14类🔴红字大题 · 3类🎨必考画图）· {total_train}带做 + {total_test}自测</small>
     </div>
   </div>
   <div class="top-actions">
@@ -614,7 +679,7 @@ table.ans-tbl th {{ background: #f1f5f9; font-weight: 700; }}
   <aside class="sidebar" id="sidebar">
     <div class="sidebar-header">
       <h2>按重要性排名目录</h2>
-      <span style="font-size:11px;color:#64748b;">No.1→15</span>
+      <span style="font-size:11px;color:#64748b;">No.1→17</span>
     </div>
     <div id="tocList"></div>
   </aside>
@@ -623,7 +688,7 @@ table.ans-tbl th {{ background: #f1f5f9; font-weight: 700; }}
 
 <script>
 const TYPES_DATA = {DATA_JSON};
-const STORAGE_KEY = "cn_final_exam_v2";
+const STORAGE_KEY = "cn_final_exam_v3";
 
 function loadState() {{
   try {{
@@ -634,6 +699,7 @@ function loadState() {{
         view: parsed.view || "home",
         typeId: parsed.typeId || "T01",
         mode: parsed.mode || "train",
+        homeFilter: parsed.homeFilter || "all",
         done: parsed.done || {{}},
         wrong: parsed.wrong || {{}},
         openSteps: parsed.openSteps || {{}},     // qid -> array of open step indices (0..len-1)
@@ -649,6 +715,7 @@ function loadState() {{
     view: "home",
     typeId: "T01",
     mode: "train",
+    homeFilter: "all",
     done: {{}},
     wrong: {{}},
     openSteps: {{}},
@@ -687,13 +754,24 @@ function isAllExpanded(q) {{
   return arr.length >= q.walkthrough.length && !!state.openAns[q.qid];
 }}
 
+function tagBadgesHtml(t) {{
+  const redHtml = t.is_red
+    ? `<span class="badge red-exam" title="${{t.s15_ref || ''}}">🔴 红字大题</span>`
+    : `<span class="badge black-exam" title="${{t.s15_ref || ''}}">⚪ 黑字客观/小题</span>`;
+  let drawHtml = "";
+  if (t.draw_tag === "draw") drawHtml = `<span class="badge draw-must">🎨 必考画图</span>`;
+  else if (t.draw_tag === "chart") drawHtml = `<span class="badge chart-topo">📊 图表/拓扑</span>`;
+  return redHtml + drawHtml;
+}}
+
 function renderSidebar() {{
   const list = document.getElementById("tocList");
   list.innerHTML = TYPES_DATA.map(t => {{
     const st = getTypeStats(t);
     const pct = Math.round((st.done / st.total) * 100);
-    const pillCls = t.rank <= 4 ? "top" : (t.rank <= 9 ? "mid" : "");
+    const pillCls = t.rank <= 4 ? "top" : (t.rank <= 14 ? "mid" : "");
     const isAct = state.view === "type" && state.typeId === t.id;
+    const iconTag = (t.draw_tag === "draw" ? "🎨 " : (t.draw_tag === "chart" ? "📊 " : "")) + (t.is_red ? "🔴" : "⚪");
     return `
       <button class="toc-item ${{isAct ? "active" : ""}}" data-tid="${{t.id}}">
         <div class="toc-row">
@@ -701,7 +779,7 @@ function renderSidebar() {{
           <span class="toc-title">${{t.title}}</span>
         </div>
         <div class="toc-meta">
-          <span>${{t.chapter}} · <b style="color:#0f766e">零基础第${{t.learn_order}}站</b></span>
+          <span>${{iconTag}} ${{t.chapter}} · <b style="color:#0f766e">第${{t.learn_order}}站</b></span>
           <span>${{st.done}}/${{st.total}}${{st.wrongCnt ? ` · <b style="color:#dc2626">错${{st.wrongCnt}}</b>` : ""}}</span>
         </div>
         <div class="mini-bar"><span style="width:${{pct}}%"></span></div>
@@ -732,7 +810,7 @@ function renderHome() {{
   const wrongCnt = allQ.filter(q => state.wrong[q.qid]).length;
   const totalPct = Math.round(((trDone + teDone) / allQ.length) * 100);
 
-  // Build 4-stage zero-background learning path sorted by learn_order 1..15
+  // Build 4-stage zero-background learning path sorted by learn_order 1..17
   const byLearn = [...TYPES_DATA].sort((a, b) => a.learn_order - b.learn_order);
   const stageMap = new Map();
   for (const t of byLearn) {{
@@ -747,29 +825,59 @@ function renderHome() {{
           const st = getTypeStats(t);
           const finished = st.trDone === st.trTotal;
           const shortName = t.title.split("，")[1] || t.title;
+          const drawMark = t.draw_tag === "draw" ? "🎨" : "";
           return `<button class="path-chip ${{finished ? "done" : ""}}" data-go-type="${{t.id}}" data-go-mode="train" title="${{t.title}}">
-            <span>${{t.learn_order}}.</span> <b>No.${{t.rank}}</b> <span>${{shortName.slice(0, 12)}}${{shortName.length > 12 ? "…" : ""}}</span>
+            <span>${{t.learn_order}}.</span> <b>No.${{t.rank}}</b>${{drawMark}} <span>${{shortName.slice(0, 11)}}${{shortName.length > 11 ? "…" : ""}}</span>
           </button>`;
         }}).join("")}}
       </div>
     </div>`).join("");
+
+  const redCount = TYPES_DATA.filter(t => t.is_red).length;
+  const drawOnlyCount = TYPES_DATA.filter(t => t.draw_tag === "draw").length;
+  const chartAllCount = TYPES_DATA.filter(t => t.draw_tag === "draw" || t.draw_tag === "chart").length;
+
+  const filteredTypes = TYPES_DATA.filter(t => {{
+    if (state.homeFilter === "red") return t.is_red;
+    if (state.homeFilter === "draw") return t.draw_tag === "draw";
+    if (state.homeFilter === "chart") return t.draw_tag === "draw" || t.draw_tag === "chart";
+    return true;
+  }});
+
+  const vocab15 = [
+    ["MAC", "Medium Access Control", "媒体接入控制"],
+    ["IP", "Internet Protocol", "网际协议"],
+    ["UDP", "User Datagram Protocol", "用户数据报协议"],
+    ["TCP", "Transmission Control Protocol", "传输控制协议"],
+    ["ICMP", "Internet Control Message Protocol", "网际控制报文协议"],
+    ["IGMP", "Internet Group Management Protocol", "网际组管理协议"],
+    ["ARP", "Address Resolution Protocol", "地址解析协议"],
+    ["CDMA", "Code Division Multiple Access", "码分多址"],
+    ["CSMA/CD", "Carrier Sense Multiple Access with Collision Detection", "载波监听多点接入/碰撞检测"],
+    ["RIP", "Routing Information Protocol", "路由信息协议"],
+    ["OSPF", "Open Shortest Path First", "开放最短路径优先"],
+    ["BGP", "Border Gateway Protocol", "边界网关协议"],
+    ["CIDR", "Classless Inter-Domain Routing", "无分类域间路由选择"],
+    ["DNS", "Domain Name System", "域名系统"],
+    ["HTTP", "HyperText Transfer Protocol", "超文本传送协议"],
+  ];
 
   const html = `
     <div class="stats-grid">
       <div class="stat-box">
         <div class="lbl">总体复习进度</div>
         <div class="val" style="color:var(--primary)">${{totalPct}}%</div>
-        <div class="sub">已完成 ${{trDone + teDone}} / ${{allQ.length}} 题（15 类题型）</div>
+        <div class="sub">已完成 ${{trDone + teDone}} / ${{allQ.length}} 题（17 类 · 14 红字大题）</div>
       </div>
       <div class="stat-box">
         <div class="lbl">训练集（概念课 + 零跳步带做）</div>
         <div class="val" style="color:var(--green)">${{trDone}} / ${{trAll.length}}</div>
-        <div class="sub">每类先讲概念与热身，每题含读题翻译</div>
+        <div class="sub">含 3 类🎨必考画图 + 4 类📊图表/拓扑</div>
       </div>
       <div class="stat-box">
         <div class="lbl">测试集（闭卷隐藏提示与答案）</div>
         <div class="val" style="color:var(--purple)">${{teDone}} / ${{teAll.length}}</div>
-        <div class="sub">交卷解锁解析与逐条得分点核对</div>
+        <div class="sub">交卷解锁解析、核对图与逐条得分点</div>
       </div>
       <div class="stat-box">
         <div class="lbl">已标记错题</div>
@@ -778,33 +886,51 @@ function renderHome() {{
       </div>
     </div>
 
-    <section class="path-card">
+    <details class="vocab15-card"><summary>考前默写 · 15 个必背概念与英文全称</summary>
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+        <h2 style="margin:0;font-size:15px;color:#92400e;">⭐ 老师锁定必背 15 个概念默写清单（中英文全称，名词解释考前必过）</h2>
+        <button class="btn sm amber" data-go-type="T15" data-go-mode="train">前往 No.15 默写自测 →</button>
+      </div>
+      <div class="vocab15-grid">
+        ${{vocab15.map(([abbr, en, zh], i) => `<div class="vocab15-item"><b>${{i+1}}. <code>${{abbr}}</code></b> · ${{zh}}<br><span style="color:#64748b;font-size:11px;">${{en}}</span></div>`).join("")}}
+      </div>
+    </details>
+
+    <details class="path-card"><summary>零基础建议学习顺序 · 4 个阶段，17 类题</summary>
       <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
         <div>
-          <h2 style="margin:0 0 2px;font-size:16px;color:#115e59;">🧭 零基础建议学习顺序（先打前置基础 → 后攻综合大题）</h2>
-          <p style="margin:0;font-size:12.5px;color:#334155;">下方总目录按<b>考试重要性 No.1→No.15</b> 排列；若你从零开始，建议按以下 4 阶段 15 站顺序点击学习，避免空降未学概念：</p>
+          
+          <p style="margin:0;font-size:12.5px;color:#334155;">下方总目录按<b>最新课堂划重点（No.1→14 全部为🔴红字大题，No.15→17 黑字客观/小题）</b>排列；零基础可按 4 阶段 17 站顺序学习（带 🎨 为必考亲手画图题）：</p>
         </div>
       </div>
       <div class="path-stages">${{stagesHtml}}</div>
-    </section>
+    </details>
 
     <div class="card">
-      <h2 style="margin:0 0 6px;font-size:17px;">按考试重要性排序的 15 类核心题型目录（No.1 最重要）</h2>
+      <h2 style="margin:0 0 6px;font-size:17px;">按考试重要性排序的 17 类核心题型目录（No.1–14 🔴红字大题优先）</h2>
       <p style="margin:0;font-size:13px;color:var(--text-muted);">
-        每类题型训练页内置「零基础概念课 + 热身自测 + 读题翻译 + 零跳步带做」；测试页彻底隐藏概念讲解、提示与答案，交卷后逐条核对得分点。
+        <b>🎨 必考画图（3 大核心）</b>：<b>No.3 TCP拥塞控制曲线</b>、<b>No.4 TCP建连/释放时序图</b>、<b>No.7 模拟与数字波形图</b>；另有 <b>4 类 📊 图表/拓扑题</b>（No.1 VLSM拓扑、No.5 交换机/网桥、No.8 RIP路由表、No.10 ARP多跳拓扑）。
       </p>
+      <div class="filter-bar">
+        <button class="filter-pill ${{state.homeFilter === "all" ? "active" : ""}}" data-home-filter="all">全部题型 (17)</button>
+        <button class="filter-pill red-f ${{state.homeFilter === "red" ? "active" : ""}}" data-home-filter="red">🔴 仅看红字大题 (${{redCount}})</button>
+        <button class="filter-pill draw-f ${{state.homeFilter === "draw" ? "active" : ""}}" data-home-filter="draw">🎨 仅看必考亲手画图题 (${{drawOnlyCount}})</button>
+        <button class="filter-pill ${{state.homeFilter === "chart" ? "active" : ""}}" data-home-filter="chart">📊 全部画图与图表/拓扑题 (${{chartAllCount}})</button>
+      </div>
     </div>
 
     <div class="home-grid">
-      ${{TYPES_DATA.map(t => {{
+      ${{filteredTypes.map(t => {{
         const st = getTypeStats(t);
-        const pillCls = t.rank <= 4 ? "top" : (t.rank <= 9 ? "mid" : "");
+        const pillCls = t.rank <= 4 ? "top" : (t.rank <= 14 ? "mid" : "");
+        const drawCardCls = t.draw_tag === "draw" ? "is-draw-card" : "";
         return `
-          <div class="type-card">
+          <div class="type-card ${{drawCardCls}}">
             <div>
               <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;">
-                <div style="display:flex;gap:5px;align-items:center;">
+                <div style="display:flex;gap:5px;align-items:center;flex-wrap:wrap;">
                   <span class="rank-pill ${{pillCls}}">重要性第 ${{t.rank}} 名</span>
+                  ${{tagBadgesHtml(t)}}
                   <span class="learn-pill">零基础第 ${{t.learn_order}} 站</span>
                 </div>
                 <span class="badge src">${{t.chapter}}</span>
@@ -827,6 +953,13 @@ function renderHome() {{
 
   const main = document.getElementById("mainArea");
   main.innerHTML = html;
+  main.querySelectorAll("[data-home-filter]").forEach(btn => {{
+    btn.addEventListener("click", () => {{
+      state.homeFilter = btn.dataset.homeFilter;
+      saveState();
+      renderHome();
+    }});
+  }});
   main.querySelectorAll("[data-go-type]").forEach(btn => {{
     btn.addEventListener("click", () => {{
       state.view = "type";
@@ -1011,7 +1144,12 @@ function renderTypeView() {{
       </div>`;
   }}).join("");
 
-  const trainPrependHtml = `
+  const drawAlertHtml = t.draw_tag === "draw" ? `
+    <div class="draw-alert">
+      🎨 <b>必考亲手画图题提醒（考场拿满分 3 要素）：</b>① 先用直尺打等宽虚线格/坐标轴或双竖时间轴；② 明确标出关键拐点数值、标志位或本课跳变约定（如“曼彻斯特下跳=1/上跳=0”、“相对 PM 遇 0 翻转/遇 1 不变”）；③ 画完逐位倒推复核一遍，避免连错一整串！
+    </div>` : "";
+
+  const trainPrependHtml = drawAlertHtml + `
     <section class="concept-card" id="conceptLessonPanel">
       <h3>📘 零基础基础概念课（先听懂概念与公式，再做训练题）</h3>
       <div class="concept-body">${{t.concept_lesson}}</div>
@@ -1056,6 +1194,7 @@ function renderTypeView() {{
       <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
         <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;">
           <span class="rank-pill ${{pillCls}}">重要性第 ${{t.rank}} 名</span>
+          ${{tagBadgesHtml(t)}}
           <span class="learn-pill">零基础第 ${{t.learn_order}} 站 · ${{t.learn_stage}}</span>
           <span class="badge src">${{t.chapter}}</span>
           <span class="badge done">本类进度 ${{st.done}} / ${{st.total}}</span>
@@ -1309,4 +1448,4 @@ with open(OUT_PATH, "w", encoding="utf-8") as f:
     f.write(HTML_TEMPLATE)
 
 print(f"SUCCESS: Wrote {OUT_PATH}")
-print(f"Stats: 15 types, {total_train} training, {total_test} test, {total_train+total_test} total, {len(HTML_TEMPLATE)/1024:.1f} KB")
+print(f"Stats: {len(ALL_TYPES)} types, {total_train} training, {total_test} test, {total_train+total_test} total, {len(HTML_TEMPLATE)/1024:.1f} KB")

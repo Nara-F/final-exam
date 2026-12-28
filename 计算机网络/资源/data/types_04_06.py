@@ -9,12 +9,15 @@ TYPES_04_06 = [
     # ===================== 题型 4 =====================
     {
         "rank": 4,
-        "learn_order": 14,
+        "learn_order": 16,
         "learn_stage": "阶段四 · 运输层压轴大题",
         "id": "T04",
-        "title": "给定 TCP 通信场景，推演连接建立/传送/释放字段（SYN/ACK/FIN/seq/ack）与滑动窗口/可靠传输计算",
+        "is_red": True,
+        "s15_ref": "第五章-3、5（红字大题）",
+        "draw_tag": "draw",
+        "title": "给定 TCP 通信场景，推演连接建立/传送/释放字段（SYN/ACK/FIN/seq/ack）与滑动窗口/流量控制",
         "chapter": "第 5 章 运输层",
-        "rank_reason": "【暂估高优先级】2022 考纲第 5 章篇幅最大（详列连接建立/数据传送/释放各标志位与 seq/ack 变化、序号与数据长度、可靠传输窗口与序号长短、滑动窗口与流量控制），作业 4 占 3 道大题。",
+        "rank_reason": "【红字大题实锤 · 🎨 必考画图】最新课堂划重点（S15）第五章-3“TCP 连接的建立和释放”与第五章-5“滑动窗口、流量控制（与 TCP 连接的结合）”双双标红，由原先暂估升为必考大题！",
         "concept_lesson": """
 <p><strong>零基础 3 分钟看懂 TCP 字节流编号与可靠传输：</strong>把 TCP 通信想象成给货物逐件贴上连续快递单号（按<b>字节</b>编号）：</p>
 <table class="ans-tbl">
@@ -224,68 +227,79 @@ TYPES_04_06 = [
         ]
     },
 
-    # ===================== 题型 5 =====================
+    # ===================== 题型 15（黑字客观保底，零基础第 1 站） =====================
     {
-        "rank": 5,
+        "rank": 15,
         "learn_order": 1,
         "learn_stage": "阶段一 · 物理层与基础概念打底",
-        "id": "T05",
-        "title": "给定网络协议机制、熟知端口、多播 MAC 映射与英文缩略词，完成综合客观辨析与速查",
+        "id": "T15",
+        "is_red": False,
+        "s15_ref": "第1–5章黑字高频全覆盖",
+        "draw_tag": "",
+        "title": "给定网络协议机制、PDU/SDU、T1/E1、协议字段值、熟知端口、多播 MAC 与缩略词，完成综合客观辨析",
         "chapter": "第 1–5 章综合",
-        "rank_reason": "2017-2018 卷判断/单选/填空/名词解释总计 50 分，扣除各专项后本模块仍覆盖约 34 分，紧扣 2022 考纲全 5 章核心概念、ARP/ICMP/多播 MAC/UDP 伪首部/端口与作业 1–4 缩略词，是零基础入门第一站与高性价比保底仓。",
+        "rank_reason": "【全卷客观保底 ~34 分（黑字全覆盖）】S15 标黑的客观/填空/名解考点总仓，覆盖 2017-2018 卷约 34 分小题；排于 14 类红字大题之后但稳居零基础学习第 1 站！（跨路由 ARP 已独立升格为 No.10 红字大题）",
         "concept_lesson": """
-<p><strong>零基础 3 分钟建立全书五层地图（所有后续题型的总基座）：</strong>计算机网络像寄国际快递一样分 5 层流水线，每层只管自己的事：<b>协议是水平的</b>（收发两端的同层对话，含<b>语法、语义、同步</b>三要素），<b>服务是垂直的</b>（下层向上层提供服务）。</p>
+<p><strong>零基础 3 分钟建立全书五层地图（所有后续题型的总基座）：</strong>计算机网络像寄国际快递一样分 5 层流水线：<b>协议是水平的</b>（对等层对话，含<b>语法、语义、同步</b>三要素），<b>服务是垂直的</b>（下层通过逻辑接口 <b>SAP 服务访问点</b>向上层提供服务）；<b>PDU（协议数据单元）</b>是对等层之间传送的数据单位，<b>SDU（服务数据单元）</b>是同一系统相邻两层之间交换的数据单位（多 SDU 可合并成 1 PDU，1 SDU 也可拆为多 PDU）。</p>
 <table class="ans-tbl">
-  <tr><th>五层模型</th><th>数据单元(PDU)</th><th>核心设备</th><th>必背代表协议与铁律</th></tr>
+  <tr><th>五层模型</th><th>数据单元(PDU)</th><th>核心设备</th><th>必背代表协议、参数与 S15 黑字高频点</th></tr>
   <tr><td><b>5. 应用层</b></td><td>报文</td><td>主机进程</td><td>HTTP(80/TCP)、HTTPS(443/TCP)、FTP(21控制/20数据,TCP)、TELNET(23/TCP)、SMTP(发邮件,25/TCP)、POP3(收邮件,110/TCP)、DNS(53/UDP主)、TFTP(69/UDP)、SNMP(161/UDP)。</td></tr>
-  <tr><td><b>4. 运输层</b></td><td>TCP报文段 / UDP数据报</td><td>端系统（端口）</td><td><b>Socket = (IP : 端口)</b>；UDP 首部 <b>8 B</b>（源端口/目的端口/总长/检验和各 2 B），检验和覆盖 <b>12 B 伪首部 + UDP首部 + 数据</b>；TCP 面向连接可靠字节流。</td></tr>
-  <tr><td><b>3. 网络层</b></td><td>IP 数据报 / 分组</td><td>路由器</td><td><b>IP</b>（无连接不可靠，首部 20~60B，4B 倍数不足添 <b>0</b>，仅校验首部）、<b>ARP</b>（IP→MAC，请求广播/响应单播，经 m 路由有 <b>m+1 次 ARP</b>）、<b>ICMP</b>（封于 IP；<code>ping</code> 询问、<code>tracert</code> 靠 TTL 触发时间超过）、RIP(UDP)/OSPF(IP)/BGP(TCP)。</td></tr>
-  <tr><td><b>2. 数据链路层</b></td><td>帧</td><td>网桥、交换机、VLAN</td><td>三基本问题：<b>封装成帧、透明传输、差错检测</b>；以太网 MAC 地址 <b>48 bit</b>；PPP、CSMA/CD、CRC、海明码。</td></tr>
-  <tr><td><b>1. 物理层</b></td><td>比特流</td><td>中继器、集线器</td><td>机械/电气/功能/过程四大特性；导引型（双绞线、同轴电缆、单模优于多模光纤）；PCM = <b>采样→量化→编码</b>。</td></tr>
+  <tr><td><b>4. 运输层</b></td><td>TCP报文段 / UDP数据报</td><td>端系统（端口）</td><td><b>Socket = (IP : 端口)</b>；UDP 首部 <b>8 B</b>（源口/目的口/总长/检验和各 2 B），检验和覆盖 <b>12 B 伪首部 + UDP首部 + 数据</b>；停等/GBN/SR 窗口上限。</td></tr>
+  <tr><td><b>3. 网络层</b></td><td>IP 数据报 / 分组</td><td>路由器</td><td>IP 首部 20~60B（4B 倍数不足添 <b>0</b>，仅校首部）；<b>协议字段值</b>：<code>1=ICMP, 2=IGMP, 6=TCP, 17=UDP, 89=OSPF</code>；ICMP（封于 IP；<code>ping</code> 询问、<code>tracert</code> TTL+时间超过）；多播 MAC 映射。</td></tr>
+  <tr><td><b>2. 数据链路层</b></td><td>帧</td><td>网桥、交换机、VLAN</td><td>三基本问题：<b>封装成帧、透明传输、差错检测</b>；以太网 MAC 帧长 <b>64~1518 B</b>（数据 <b>46~1500 B</b>，MAC 48 bit）；半双工<b>吉比特以太网</b>用<b>载波延伸（512 B）</b>与<b>分组突发（1500 B）</b>，全双工不用。</td></tr>
+  <tr><td><b>1. 物理层</b></td><td>比特流</td><td>中继器、集线器</td><td>机械/电气/功能/过程四特性；PCM = <b>采样→量化→编码</b>（话音 8kHz×8bit=64kb/s）；<b>T1（北美 24 路 = 1.544 Mb/s）</b>与 <b>E1（欧洲/中国 30 路 = 2.048 Mb/s）</b>；单模优于多模光纤。</td></tr>
 </table>
+<div class="decision-box">
+  <strong>⭐ 老师锁定必背 15 个概念默写清单（中英文全称，名词解释必考范围）：</strong><br>
+  <b>① 核心协议(4)</b>：<code>MAC</code>(Medium Access Control 媒体接入控制)、<code>IP</code>(Internet Protocol 网际协议)、<code>UDP</code>(User Datagram Protocol 用户数据报协议)、<code>TCP</code>(Transmission Control Protocol 传输控制协议)；<br>
+  <b>② 网络层辅助(3)</b>：<code>ICMP</code>(Internet Control Message Protocol 网际控制报文协议)、<code>IGMP</code>(Internet Group Management Protocol 网际组管理协议)、<code>ARP</code>(Address Resolution Protocol 地址解析协议)；<br>
+  <b>③ 接入与复用(2)</b>：<code>CDMA</code>(Code Division Multiple Access 码分多址)、<code>CSMA/CD</code>(Carrier Sense Multiple Access with Collision Detection 载波监听多点接入/碰撞检测)；<br>
+  <b>④ 路由协议(3)</b>：<code>RIP</code>(Routing Information Protocol 路由信息协议)、<code>OSPF</code>(Open Shortest Path First 开放最短路径优先)、<code>BGP</code>(Border Gateway Protocol 边界网关协议)；<br>
+  <b>⑤ 编址与应用(3)</b>：<code>CIDR</code>(Classless Inter-Domain Routing 无分类域间路由选择)、<code>DNS</code>(Domain Name System 域名系统)、<code>HTTP</code>(HyperText Transfer Protocol 超文本传送协议)。
+</div>
 <div class="decision-box">
   <strong>两项速算模板（零基础必记）：</strong><br>
   • <b>IP 多播 → 以太网多播 MAC</b>：D 类 IP(224~239) 取低 23 位接在 <code>01-00-5E</code> 后 → 第 2 字节<b>若 ≥128 则减 128</b>再转 2 位十六进制（必在 <code>00~7F</code>），第 3、4 字节直转 2 位十六进制；丢弃中间 5 位故 <code>2⁵ = 32</code> 个多播 IP 对应同一个多播 MAC！<br>
-  • <b>十六进制转十进制</b>：每 2 字节（4 位十六进制 <code>H₃H₂H₁H₀</code>）= <code>H₃×4096 + H₂×256 + H₁×16 + H₀</code>（记 <code>A=10,B=11,C=12,D=13,E=14,F=15</code>）；UDP 数据长 = <code>UDP 总长 - 8</code>！
+  • <b>十六进制转十进制</b>：每 2 字节（4 位十六进制 <code>H₃H₂H₁H₀</code>）= <code>H₃×4096 + H₂×256 + H₁×16 + H₀</code>；UDP 数据长 = <code>UDP 总长 - 8</code>！
 </div>
 """,
         "warmups": [
             {"q": "IP 地址 <code>224.130.16.10</code> 映射为多播 MAC 时，第 4 字节（对应 130）应写成十六进制 <code>82</code> 还是 <code>02</code>？", "a": "<b><code>02</code></b>！多播 MAC 第 4 字节最高位强制为 0（须 <code>130 - 128 = 2 = 0x02</code>），绝不能大于 <code>7F</code>。"},
-            {"q": "主机 A 经过 <b>2 台路由器</b>向主机 B 发 IP 数据报（ARP 缓存初始为空），一共发生几次 ARP 解析？", "a": "<b>3 次</b>（经 m 台路由器有 <code>m+1</code> 段链路：A→R1、R1→R2、R2→B，每段 1 次 ARP；逐跳源/目的 IP 不变，源/目的 MAC 每跳更新）。"},
-            {"q": "发送电子邮件与接收电子邮件分别使用什么协议？", "a": "发送用 <b>SMTP（端口 25）</b>，接收用 <b>POP3（端口 110）</b>（或 IMAP），均基于 TCP。"}
+            {"q": "我国数字传输系统采用 T1 还是 E1 标准？其速率是多少？IP 数据报首部“协议字段”为 <code>1、6、17、89</code> 分别代表什么协议？", "a": "我国采用欧洲 <b>E1（30 路，2.048 Mbit/s）</b>（北美 T1 为 24 路 1.544 Mbit/s）；IP 协议字段值：<code>1=ICMP、6=TCP、17=UDP、89=OSPF</code>。"},
+            {"q": "半双工吉比特以太网为维持 64 B 最短帧长和 100 m 缆长，引入哪两项机制？全双工方式下还使用吗？", "a": "引入<b>载波延伸（填充至 512 B）</b>和<b>分组突发（连发短帧至 1500 B）</b>；工作在<b>全双工</b>方式时无碰撞，<b>不使用</b>这两项机制！"}
         ],
         "signals": [
             "判断题、单选题、填空题、名词解释（写出英文全称和中文解释）。",
-            "考查协议三要素、五层/OSI/TCP-IP 模型、三种交换对比、ARP 跨路由解析次数与首部变化、ICMP(ping/tracert)、十六进制 UDP 首部解析、伪首部、Socket、熟知端口号。",
+            "考查 PDU/SDU、协议三要素、分层好处、T1/E1、以太网 MAC 帧长范围、吉比特以太网（载波延伸/分组突发）、IP 首部协议字段值、ICMP(ping/tracert)、十六进制 UDP 首部解析、伪首部、Socket、熟知端口号。",
             "给出 D 类 IP 多播地址，要求换算对应的以太网多播 MAC 地址并构造同构 IP。"
         ],
         "conditions": [
-            "网络协议三要素：语法、语义、同步；协议水平、服务垂直。",
-            "D 类 IP 低 23 位映射到 01-00-5E-00-00-00 ~ 01-00-5E-7F-FF-FF，32 个多播 IP 对应 1 个多播 MAC。",
-            "UDP 首部 8 B（4 个 2 B 字段），伪首部 12 B（源IP 4B + 目的IP 4B + 0 1B + 协议号17 1B + UDP总长 2B）。"
+            "协议水平（语法/语义/同步）、服务垂直（经 SAP）；对等层传 PDU，相邻层传 SDU。",
+            "T1 = 北美 24 路 1.544 Mb/s；E1 = 欧洲/中国 30 路 2.048 Mb/s；以太网 MAC 帧 64~1518 B；IP 协议号 1/2/6/17/89。",
+            "D 类 IP 低 23 位映射到 01-00-5E-00-00-00 ~ 01-00-5E-7F-FF-FF，32 个多播 IP 对应 1 个多播 MAC；UDP 伪首部 12 B。"
         ],
         "steps": [
-            "① 客观辨析先定层次（物理/链路/网络/运输/应用），专防“张冠李戴”与“0/1、收/发颠倒”。",
+            "① 客观辨析先定层次（物理/链路/网络/运输/应用），专防“张冠李戴”与“0/1、收/发、T1/E1 颠倒”。",
             "② 多播 MAC：检查 224~239 → 前缀 01-00-5E → 第 2 字节清最高位(mod 128)转十六进制 → 第 3、4 字节直转十六进制。",
             "③ UDP 十六进制首部：按 4 位十六进制切为源端口/目的端口/总长度/检验和，逐个转十进制，数据长 = 总长 - 8。",
-            "④ 跨 m 台路由：ARP 次数 = m+1；源/目的 IP 恒不变，源/目的 MAC 每跳更换。"
+            "④ 速查表校验：协议字段 1/2/6/17/89、载波延伸 512B/分组突发 1500B（仅半双工）、MAC 帧 64~1518B。"
         ],
         "pitfalls": [
             "IP 首部填充域添 0（不是 1！）；发送邮件 SMTP、接收 POP3（别写反）。",
-            "IP 检验和只校首部；UDP/TCP 检验和校伪首部 + 首部 + 数据。",
-            "多播 MAC 忘清第 2 字节最高位；十六进制 0x40=64 别当成 40。",
+            "T1(1.544 Mb/s, 24路) 与 E1(2.048 Mb/s, 30路) 数值张冠李戴；误以为全双工吉比特以太网也要用载波延伸。",
+            "多播 MAC 忘清第 2 字节最高位；十六进制 0x40=64 别当成 40；IP 协议字段值 6(TCP) 与 17(UDP) 混淆。",
             "缩写拼写：OSPF 尾词是 First（非 Fast），NAT 尾词是 Translation（非 Transaction）。"
         ],
         "train": [
             {
-                "qid": "P5-1",
+                "qid": "P15-1",
                 "source": "资料原题 [S2 2017-2018卷 判断/填空/名词解释精选]",
                 "ans_type": "资料原题 + 核验纠错（已修正 S3 存疑项）",
-                "stem": "完成以下 2017-2018 真题高频客观题与名词解释组：<br><b>【判断对错并说明理由】</b><br>（1）IP 协议是一种无连接、可靠的数据报传送服务协议。<br>（2）发送邮件通常使用 POP3 协议，而接收邮件通常使用 SMTP 协议。<br>（3）IP 数据报首部长度 20~60 B，必须是 4 B 整数倍，若不足由填充域添 1 补齐。<br>（4）单模光纤的性能优于多模光纤。<br>（5）传输层需要完成的三个基本任务是：封装成帧、透明传输、流量控制。<br><b>【填空与名词解释】</b><br>（6）ICMP 协议属于 TCP/IP 协议族中的（　）层协议，ICMP 报文封装在（　）数据单元中传送。<br>（7）脉冲编码调制（PCM）的过程可分为（　）、（　）和编码。<br>（8）写出以下 5 个缩略词的英文全称和中文解释：<code>ARQ</code>、<code>CSMA/CD</code>、<code>MAC</code>、<code>IP</code>、<code>UDP</code>。",
+                "stem": "完成以下 2017-2018 真题高频客观题与必背概念默写组（上篇 8 词）：<br><b>【判断对错并说明理由】</b><br>（1）IP 协议是一种无连接、可靠的数据报传送服务协议。<br>（2）发送邮件通常使用 POP3 协议，而接收邮件通常使用 SMTP 协议。<br>（3）IP 数据报首部长度 20~60 B，必须是 4 B 整数倍，若不足由填充域添 1 补齐。<br>（4）单模光纤的性能优于多模光纤。<br>（5）传输层需要完成的三个基本任务是：封装成帧、透明传输、流量控制。<br><b>【填空与必背概念默写（15 词之上篇 8 词）】</b><br>（6）ICMP 协议属于 TCP/IP 协议族中的（　）层协议，ICMP 报文封装在（　）数据单元中传送。<br>（7）脉冲编码调制（PCM）的过程可分为（　）、（　）和编码。<br>（8）写出以下 8 个老师划定必背缩略词的英文全称和中文解释：<code>MAC</code>、<code>IP</code>、<code>UDP</code>、<code>TCP</code>、<code>ICMP</code>、<code>IGMP</code>、<code>ARP</code>、<code>CDMA</code>。",
                 "reading_table": [
                     ["（1）~（5）判断题", "逐句查“层次/收发/0与1/可靠与不可靠”", "抓住被调包的关键词", "真题最常见的文字陷阱集合"],
                     ["（6）（7）填空题", "ICMP 层次与封装载体；PCM 三步", "网络层/IP数据报；采样/量化/编码", "注意 ICMP 封在 IP 里仍属网络层"],
-                    ["（8）5 个名词解释", "ARQ, CSMA/CD, MAC, IP, UDP", "必须同时写英文全称 + 中文解释", "2017 卷名词解释原题 5 分"]
+                    ["（8）8 个必背概念默写", "MAC/IP/UDP/TCP/ICMP/IGMP/ARP/CDMA", "必须同时写英文全称 + 中文解释", "精准锁定老师划定 15 词前半（后半 7 词见测试集）"]
                 ],
                 "walkthrough": [
                     {
@@ -293,20 +307,20 @@ TYPES_04_06 = [
                         "body": "• （1）<b>×</b>：IP 提供无连接、尽最大努力交付的<b>不可靠</b>服务（可靠交付由运输层 TCP 负责）；<br>• （2）<b>×</b>：收发写反！<b>发送</b>用 SMTP，<b>接收</b>用 POP3；<br>• （3）<b>×</b>：填充域添 <b>0</b> 补齐，不是添 1；<br>• （4）<b>✓</b>：单模光纤无模间色散、衰减小、带宽高、适合长距离传输，性能优于多模光纤（纠正 S3 问号存疑）；<br>• （5）<b>×</b>：“封装成帧、透明传输、差错检测”是<b>数据链路层</b>的三个基本问题，不是传输层。"
                     },
                     {
-                        "title": "第 2 步：核对（6）（7）填空与（8）5 个真题缩略词拼写",
-                        "body": "• （6）<b>网络层</b>；<b>IP（IP 数据报）</b>；<br>• （7）<b>采样（抽样）</b>、<b>量化</b>；<br>• （8）<code>ARQ</code> = Automatic Repeat reQuest（自动重传请求）；<code>CSMA/CD</code> = Carrier Sense Multiple Access with Collision Detection（载波监听多点接入/碰撞检测）；<code>MAC</code> = Medium Access Control（媒体接入控制）；<code>IP</code> = Internet Protocol（网际协议）；<code>UDP</code> = User Datagram Protocol（用户数据报协议）。"
+                        "title": "第 2 步：核对（6）（7）填空与（8）8 个必背缩略词拼写",
+                        "body": "• （6）<b>网络层</b>；<b>IP（IP 数据报）</b>；<br>• （7）<b>采样（抽样）</b>、<b>量化</b>；<br>• （8）<code>MAC</code> = Medium Access Control（媒体接入控制）；<code>IP</code> = Internet Protocol（网际协议）；<code>UDP</code> = User Datagram Protocol（用户数据报协议）；<code>TCP</code> = Transmission Control Protocol（传输控制协议）；<code>ICMP</code> = Internet Control Message Protocol（网际控制报文协议）；<code>IGMP</code> = Internet Group Management Protocol（网际组管理协议）；<code>ARP</code> = Address Resolution Protocol（地址解析协议）；<code>CDMA</code> = Code Division Multiple Access（码分多址）。"
                     }
                 ],
-                "answer": "（1）×（IP不可靠）；（2）×（SMTP发、POP3收）；（3）×（添0）；（4）✓；（5）×（链路层三基本问题）；<br>（6）网络层、IP 数据报；（7）采样（抽样）、量化；<br>（8）ARQ: Automatic Repeat reQuest（自动重传请求）；CSMA/CD: Carrier Sense Multiple Access with Collision Detection（载波监听多点接入/碰撞检测）；MAC: Medium Access Control（媒体接入控制）；IP: Internet Protocol（网际协议）；UDP: User Datagram Protocol（用户数据报协议）。",
+                "answer": "（1）×（IP不可靠）；（2）×（SMTP发、POP3收）；（3）×（添0）；（4）✓；（5）×（链路层三基本问题）；<br>（6）网络层、IP 数据报；（7）采样（抽样）、量化；<br>（8）MAC: Medium Access Control（媒体接入控制）；IP: Internet Protocol（网际协议）；UDP: User Datagram Protocol（用户数据报协议）；TCP: Transmission Control Protocol（传输控制协议）；ICMP: Internet Control Message Protocol（网际控制报文协议）；IGMP: Internet Group Management Protocol（网际组管理协议）；ARP: Address Resolution Protocol（地址解析协议）；CDMA: Code Division Multiple Access（码分多址）。",
                 "rubric": [
                     "（1）~（5）每判断对 1 题得 1 分（建议 5 分）",
                     "（6）~（7）每空 0.5 分（建议 2 分）",
-                    "（8）每个缩略词英文全称+中文解释全对得 1 分（建议 5 分）"
+                    "（8）8 个必背缩略词英文全称+中文解释每个 0.5 分（建议 4 分）"
                 ],
-                "pitfall": "缩写拼写最易丢词：CSMA/CD 中间的 with 和 Detection、ARQ 的 Repeat reQuest、MAC 的 Medium。"
+                "pitfall": "缩写拼写最易写错：IGMP 的 Group Management、ICMP 的 Control Message、ARP 的 Resolution、CDMA 的 Division Multiple Access。"
             },
             {
-                "qid": "P5-2",
+                "qid": "P15-2",
                 "source": "资料原题 [S7 作业4 熟知端口 + S8 PPT04 IP多播映射例题]",
                 "ans_type": "资料参考答案（已 Python 核验）",
                 "stem": "（1）写出 9 个常用协议的<b>熟知端口号</b>及运输层协议：<code>FTP（控制/数据）</code>、<code>TELNET</code>、<code>SMTP</code>、<code>DNS</code>、<code>TFTP</code>、<code>HTTP</code>、<code>POP3</code>、<code>SNMP</code>、<code>HTTPS</code>，并写出 <b>Socket</b> 组成。<br>（2）将 D 类 IP 多播地址 <code>224.128.64.32</code> 映射为以太网多播 MAC 地址，另写出 1 个映射到同一 MAC 的不同 D 类 IP，并说明为何 32 个 IP 对应 1 个多播 MAC。",
@@ -337,19 +351,19 @@ TYPES_04_06 = [
                 "pitfall": "十进制转十六进制除以 16 取商和余数：64→0x40、32→0x20，切忌直接抄写成 64 和 32。"
             },
             {
-                "qid": "P5-3",
-                "source": "资料原题组合 [S9 教材4-16/4-17/5-10/5-14 & S8 PPT04/05]",
-                "ans_type": "资料参考答案（已 Python 核验）",
-                "stem": "（1）【跨路由 ARP 与首部变化】主机 A 经 <b>2 台路由器</b>（R1、R2）向主机 B 发送 IP 数据报（ARP 缓存初始为空）。共需执行几次 ARP 解析？每跳中源/目的 IP 与源/目的 MAC 如何变化？简述单次 ARP 工作步骤。<br>（2）【ICMP 与 ping/tracert】写出 ICMP 两大类报文、<code>ping</code> 与 <code>tracert</code> 各自用到的报文/字段，以及 3 种以上不发 ICMP 差错报文的情况。<br>（3）【十六进制 UDP 首部解析与伪首部】截获一 UDP 首部十六进制为 <code>06 32 00 0D 00 1C E2 17</code>，求源端口、目的端口、UDP 总长度与数据长度，并写出 12 B UDP 伪首部包含的 5 个字段及检验和覆盖范围。",
+                "qid": "P15-3",
+                "source": "资料原题组合 + S15 黑字补齐 [S8 PPT01/02/03/04 & S9 教材5-10/5-14]",
+                "ans_type": "资料参考答案 + 对照 PPT 逐项核验",
+                "stem": "（1）【S15 黑字新增必背四连问】① 区分 <code>PDU</code> 与 <code>SDU</code>，并说出网络分层体系结构的 3 条主要好处；② 写出北美 <b>T1</b> 与欧洲/我国 <b>E1</b> 的话路数及速率；③ 半双工<b>吉比特以太网</b>的<b>载波延伸</b>与<b>分组突发</b>各如何工作、全双工时用不用？④ 写出 IPv4 首部<b>协议字段值</b> <code>1、2、6、17、89</code> 分别代表的上层协议。<br>（2）【ICMP 与 ping/tracert】写出 ICMP 两大类报文、<code>ping</code> 与 <code>tracert</code> 各自用到的报文/字段，以及 3 种以上不发 ICMP 差错报文的情况。<br>（3）【十六进制 UDP 首部解析与伪首部】截获一 UDP 首部十六进制为 <code>06 32 00 0D 00 1C E2 17</code>，求源端口、目的端口、UDP 总长度与数据长度，并写出 12 B UDP 伪首部包含的 5 个字段及检验和覆盖范围。",
                 "reading_table": [
-                    ["经 2 台路由器发 IP 报", "m = 2 台路由 → m+1 = 3 段链路", "共 3 次 ARP（A→R1, R1→R2, R2→B）", "IP 端到端不变，MAC 逐跳重封"],
+                    ["S15 新增黑字四连问", "PDU/SDU、T1/E1、载波延伸/分组突发、IP协议字段值", "1=ICMP,2=IGMP,6=TCP,17=UDP,89=OSPF", "全部为 S15 明确列出的高频小题"],
                     ["UDP 首部 0632 000D 001C E217", "每 2 B(4位十六进制) = 1 个字段", "源口 0x0632, 目的口 0x000D, 总长 0x001C", "数据长 = 总长 - 8"],
                     ["UDP 伪首部与检验和", "12 B 伪首部仅临时参与计算", "源IP(4)+目的IP(4)+0(1)+协议17(1)+UDP长(2)", "校验范围 = 伪首部 + UDP首部 + 数据"]
                 ],
                 "walkthrough": [
                     {
-                        "title": "第 1 步（解第1问）：算跨 2 路由 ARP 次数与每跳地址变化",
-                        "body": "• 经 2 台路由器有 <code>2 + 1 = <b>3 段链路</b></code>（LAN1: A→R1，LAN2: R1→R2，LAN3: R2→B），缓存均为空故需执行 <b>3 次</b> ARP 解析。<br>• 变化规律：<b>源 IP、目的 IP 全程不变</b>；<b>源 MAC、目的 MAC 每过一跳链路均重新封装改变</b>。<br>• 单次 ARP 4 步：查 ARP 缓存未命中 → 本网段广播 ARP 请求 → 目标单播回复 ARP 响应（含目标 MAC）→ 写入缓存并发送帧。"
+                        "title": "第 1 步（解第1问）：逐一核对 S15 四项新增黑字高频概念",
+                        "body": "• ① <b>PDU（协议数据单元）</b>= 对等层之间传送的数据单位；<b>SDU（服务数据单元）</b>= 同一系统相邻两层经接口（SAP）交换的数据单位。分层好处：各层独立、灵活性好、结构上可分割开、易于实现和维护、能促进标准化工作。<br>• ② <b>T1</b> = 北美 24 路 PCM，速率 <b><code>1.544 Mbit/s</code></b>；<b>E1</b> = 欧洲及我国 30 路 PCM，速率 <b><code>2.048 Mbit/s</code></b>。<br>• ③ 半双工吉比特以太网为维持 64 B 最短帧与 100 m 缆长，采用<b>载波延伸</b>（不足 512 B 的短帧用特殊字符填充至争用期长度 <b>512 B</b>）与<b>分组突发</b>（连续发多短帧时仅首帧载波延伸，后续短帧紧接发送直至约 <b>1500 B</b>）；<b>全双工</b>下无碰撞，<b>均不使用</b>。<br>• ④ IPv4 首部协议字段：<code>1 = ICMP</code>、<code>2 = IGMP</code>、<code>6 = TCP</code>、<code>17 = UDP</code>、<code>89 = OSPF</code>。"
                     },
                     {
                         "title": "第 2 步（解第2问）：梳理 ICMP 分类、ping/tracert 与“不发差错”清单",
@@ -360,36 +374,35 @@ TYPES_04_06 = [
                         "body": "切分 <code>0632 | 000D | 001C | E217</code>：<br>• <b>源端口</b>：<code>0x0632 = 6×256 + 3×16 + 2 = 1536 + 48 + 2 = <b>1586</b></code>；<br>• <b>目的端口</b>：<code>0x000D = <b>13</b></code>（Daytime 协议）；<br>• <b>UDP 总长度</b>：<code>0x001C = 1×16 + 12 = <b>28 B</b></code>；<br>• <b>UDP 数据长度</b>：<code>28 - 8 = <b>20 B</b></code>（第 4 字段 <code>E217</code> 为检验和）。<br>• <b>12 B 伪首部 5 字段</b>：源 IP(4B)、目的 IP(4B)、全 0(1B)、协议号 <code>17</code>(1B)、UDP 总长度(2B)；UDP 检验和覆盖<b>伪首部 + UDP 首部 + UDP 数据</b>（区别于 IP 仅校验 IP 首部）。"
                     }
                 ],
-                "answer": "（1）共 <b>3 次</b> ARP 解析；源/目的 IP 全程不变，源/目的 MAC 逐跳改变；ARP 流程：查缓存未命中 → 广播请求 → 目标单播响应 → 写缓存发帧。<br>（2）ICMP 分差错报告（终点不可达/时间超过/参数问题/重定向）与询问（回送/时间戳）；<code>ping</code> 用回送请求/回答，<code>tracert</code> 用 TTL 递增 + 时间超过 + 终点不可达；对 ICMP 差错自身、后续分片、多播、127/0.0.0.0 不发差错报文。<br>（3）源端口 <b>1586</b>，目的端口 <b>13</b>，UDP 总长 <b>28 B</b>，数据长 <b>20 B</b>；12 B 伪首部含源 IP(4B)、目的 IP(4B)、0(1B)、协议号 17(1B)、UDP 长度(2B)，校验范围 = 伪首部 + UDP 首部 + UDP 数据。",
+                "answer": "（1）① PDU 为对等层数据单位、SDU 为相邻层交换数据单位；分层好处：各层独立/灵活性好/结构可分割/易实现维护/促标准化；② T1=24路 <code>1.544 Mb/s</code>，E1=30路 <code>2.048 Mb/s</code>（我国采用 E1）；③ 载波延伸将不足 512 B 帧填至 512 B，分组突发将连续短帧连发至 1500 B（全双工均不用）；④ IP 协议字段：<code>1=ICMP, 2=IGMP, 6=TCP, 17=UDP, 89=OSPF</code>。<br>（2）ICMP 分差错报告（终点不可达/时间超过/参数问题/重定向）与询问（回送/时间戳）；<code>ping</code> 用回送请求/回答，<code>tracert</code> 用 TTL 递增 + 时间超过 + 终点不可达；对 ICMP 差错自身、后续分片、多播、127/0.0.0.0 不发差错报文。<br>（3）源端口 <b>1586</b>，目的端口 <b>13</b>，UDP 总长 <b>28 B</b>，数据长 <b>20 B</b>；12 B 伪首部含源 IP(4B)、目的 IP(4B)、0(1B)、协议号 17(1B)、UDP 长度(2B)，校验范围 = 伪首部 + UDP 首部 + UDP 数据。",
                 "rubric": [
-                    "正确答出 3 次 ARP、IP 不变/MAC 逐跳变及 ARP 流程（建议 2 分）",
+                    "PDU/SDU、T1/E1、载波延伸/分组突发与 IP 协议字段 1/2/6/17/89 准确（建议 2.5 分）",
                     "ICMP 分类、ping/tracert 机制与不发差错情形准确（建议 2 分）",
                     "十六进制 UDP 首部 1586/13/28B/20B 与伪首部 5 字段全对（建议 2 分）"
                 ],
-                "pitfall": "十六进制 <code>0x001C = 28 B</code> 是包含 8 B 首部的 UDP 总长度，求数据长度必须减 8 得 20 B！"
+                "pitfall": "十六进制 <code>0x001C = 28 B</code> 是包含 8 B 首部的 UDP 总长度，求数据长度必须减 8 得 20 B；T1 与 E1 速率切忌写反！"
             }
         ],
         "test": [
             {
-                "qid": "T5-1",
-                "source": "改编题 [结合 S9 教材4-17 & S8 PPT04 多播映射]",
+                "qid": "T15-1",
+                "source": "改编题 [结合 S15 黑字新增点 & S8 PPT02/03/04 多播映射]",
                 "ans_type": "自行推导并 Python 核验",
-                "stem": "（1）把 IP 多播地址 <code>228.135.42.19</code> 映射为对应的以太网多播 MAC 地址，并写出另一个能映射到同一多播 MAC 的不同 D 类 IP 地址。<br>（2）主机 A 经过 <b>3 台路由器</b>（共 4 段局域网）向主机 B 发送一个 IP 数据报，假定所有主机和路由器的 ARP 高速缓存初始均为空。整个转发过程中一共需要执行几次完整的 ARP 解析？在每一跳转发中，数据报的源/目的 IP 地址与帧的源/目的 MAC 地址分别如何变化？",
-                "answer": "（1）第 2 字节 <code>135 = 10000111₂</code>，清零最高位得 <code>00000111₂ = 7 = 07₁₆</code>；<code>42 = 2A₁₆</code>；<code>19 = 13₁₆</code>。故以太网多播 MAC 为 <b><code>01-00-5E-07-2A-13</code></b>。任意改动前 9 位中那 5 个被丢弃位即可得另一同构 IP，例如 <code>228.7.42.19</code> 或 <code>224.135.42.19</code>。<br>（2）共需执行 <b>4 次</b> ARP 解析（A 解析 R1、R1 解析 R2、R2 解析 R3、R3 解析 B）。每跳变化规律：<b>源 IP 与目的 IP 始终保持不变</b>（不计 NAT）；<b>源 MAC 与目的 MAC 在每一跳链路均重新封装改变</b>（源 MAC 改为本跳发出接口 MAC，目的 MAC 改为下一跳接口或目的主机 B 的 MAC）。",
+                "stem": "（1）把 IP 多播地址 <code>228.135.42.19</code> 映射为对应的以太网多播 MAC 地址，并写出另一个能映射到同一多播 MAC 的不同 D 类 IP 地址。<br>（2）【S15 黑字速查】填空与简答：① 我国采用的 PCM 数字传输标准是（　），速率为（　）Mbit/s；北美标准是（　），速率为（　）Mbit/s；② 以太网 V2 MAC 帧的总长度范围是（　）~（　）字节（对应数据字段 46~1500 B）；③ IPv4 数据报首部中，“协议”字段值为 <code>6</code>、<code>17</code>、<code>89</code> 分别表示数据部分封装的是什么协议？④ 半双工吉比特以太网中“载波延伸”将争用期扩展至多少字节？全双工工作方式下是否需要载波延伸和分组突发？",
+                "answer": "（1）第 2 字节 <code>135 = 10000111₂</code>，清零最高位得 <code>00000111₂ = 7 = 07₁₆</code>；<code>42 = 2A₁₆</code>；<code>19 = 13₁₆</code>。故以太网多播 MAC 为 <b><code>01-00-5E-07-2A-13</code></b>。任意改动前 9 位中那 5 个被丢弃位即可得另一同构 IP，例如 <code>228.7.42.19</code> 或 <code>224.135.42.19</code>。<br>（2）① 我国采用 <b>E1</b>（<b>2.048</b> Mbit/s，30 路），北美采用 <b>T1</b>（<b>1.544</b> Mbit/s，24 路）；② 以太网 V2 MAC 帧长度范围为 <b>64 ~ 1518</b> 字节；③ <code>6 = TCP</code>、<code>17 = UDP</code>、<code>89 = OSPF</code>；④ 载波延伸将争用期扩展至 <b>512 字节</b>；全双工方式下无碰撞，<b>不需要</b>使用载波延伸和分组突发。",
                 "steps": [
                     "135 - 128 = 7 → 0x07；42 = 2×16+10 → 0x2A；19 = 1×16+3 → 0x13，拼接 01-00-5E-07-2A-13。",
-                    "经过 m 台路由器有 m+1 段链路，每段链路需 1 次 ARP，故 3+1 = 4 次。",
-                    "IP 管端到端（不变），MAC 管逐跳链路（每跳更新）。"
+                    "核对 E1(2.048 Mb/s)/T1(1.544 Mb/s)、MAC 帧长 64~1518 B、IP 协议号 6/17/89 及吉比特以太网载波延伸 512 B（仅半双工）。"
                 ],
                 "rubric": [
                     "多播 MAC 01-00-5E-07-2A-13 计算准确并给出合法同构 IP（建议 2.5 分）",
-                    "正确答出 4 次 ARP（建议 1 分）",
-                    "准确区分源/目的 IP 不变与源/目的 MAC 逐跳改变（建议 1.5 分）"
+                    "E1/T1 标准与速率、MAC 帧长 64~1518 B 准确（建议 1.5 分）",
+                    "IP 协议字段 6/17/89 与载波延伸 512 B / 全双工不用全部准确（建议 2 分）"
                 ],
-                "pitfall": "极易错算 ARP 次数为 3 次（忘记最后一台路由器到主机 B 还要解析 1 次）；以及把 135 错转成 87 没清最高位。"
+                "pitfall": "把 135 错转成 87 没清最高位；或把 64~1518 B（含 18 B 首尾）与 46~1500 B（纯数据字段）混写！"
             },
             {
-                "qid": "T5-2",
+                "qid": "T15-2",
                 "source": "改编题 [基于 S9 教材5-49 & S1 第4、5章]",
                 "ans_type": "自行推导并 Python 核验",
                 "stem": "（1）截获一个 UDP 用户数据报的首部十六进制内容为 <code>CB 84 00 35 00 1C 00 1C</code>，试求：源端口号、目的端口号、该报文最可能服务于哪个应用层协议、UDP 用户数据报总长度及所携带的数据长度（单位：字节）。<br>（2）简述 <code>ping</code> 与 <code>tracert</code>（traceroute）命令分别利用了哪些 ICMP 报文及 IP 首部字段。",
@@ -407,33 +420,36 @@ TYPES_04_06 = [
                 "pitfall": "误把第 3 个字段 001C（28 B）当成纯数据长度而忘记减去 8 B 首部；或把 0x35 错当十进制 35。"
             },
             {
-                "qid": "T5-3",
-                "source": "自拟题 [覆盖 S1 2022大纲全5章易混概念与作业缩略词]",
+                "qid": "T15-3",
+                "source": "自拟题 [覆盖 S15 全5章黑字易混概念 + 15 个必背默写词下篇 7 词]",
                 "ans_type": "自行推导并对照 S8/S11 核验",
-                "stem": "<b>【一、判断对错并简述理由】</b><br>（1）在电路交换、报文交换和分组交换中，最适合突发式数据通信且能共享链路、流水线减小传输时延的是报文交换。<br>（2）在计算机网络体系结构中，协议是水平的，服务是垂直的。<br>（3）RIP 报文封装在 UDP 中，OSPF 直接封装在 IP 数据报中，BGP 报文封装在 TCP 中。<br>（4）IP 地址 <code>201.18.164.255</code> 到达某路由器时，该路由器会将其广播给 <code>201.18.0.0</code> 网络上的所有主机。<br>（5）IPv6 地址长度为 128 位，传统以太网 MAC 地址长度为 48 位。<br>（6）物理层接口的四大特性是机械特性、电气特性、功能特性和过程特性。<br><b>【二、写出下列 6 个高频缩略词的英文全称与中文含义】</b><br><code>CIDR</code>、<code>ICMP</code>、<code>OSPF</code>、<code>BGP</code>、<code>NAT</code>、<code>MSS</code>。",
-                "answer": "<b>一、判断</b>：（1）×（应为<b>分组交换</b>）；（2）✓；（3）✓；（4）×（201 为 C 类地址，该地址为 201.18.164.0 网段直接广播，且默认路由器不转发广播分组，更不会发给 201.18.0.0）；（5）✓；（6）✓。<br><b>二、缩略词</b>：<br>• <code>CIDR</code>：Classless Inter-Domain Routing（无分类域间路由选择）<br>• <code>ICMP</code>：Internet Control Message Protocol（网际控制报文协议）<br>• <code>OSPF</code>：Open Shortest Path First（开放最短路径优先）<br>• <code>BGP</code>：Border Gateway Protocol（边界网关协议）<br>• <code>NAT</code>：Network Address Translation（网络地址转换）<br>• <code>MSS</code>：Maximum Segment Size（最大报文段长度）",
+                "stem": "<b>【一、判断对错并简述理由】</b><br>（1）在电路交换、报文交换和分组交换中，最适合突发式数据通信且能共享链路、流水线减小传输时延的是报文交换。<br>（2）在计算机网络体系结构中，协议是水平的，服务是垂直的；对等层交换的是 PDU，相邻层经接口交换的是 SDU。<br>（3）RIP 报文封装在 UDP 中，OSPF 直接封装在 IP 数据报中，BGP 报文封装在 TCP 中。<br>（4）IP 地址 <code>201.18.164.255</code> 到达某路由器时，该路由器会将其广播给 <code>201.18.0.0</code> 网络上的所有主机。<br>（5）IPv6 地址长度为 128 位，传统以太网 MAC 地址长度为 48 位。<br>（6）物理层接口的四大特性是机械特性、电气特性、功能特性和过程特性。<br><b>【二、写出下列 7 个老师划定必背概念的英文全称与中文含义（15 词之下篇）】</b><br><code>CSMA/CD</code>、<code>RIP</code>、<code>OSPF</code>、<code>BGP</code>、<code>CIDR</code>、<code>DNS</code>、<code>HTTP</code>。",
+                "answer": "<b>一、判断</b>：（1）×（应为<b>分组交换</b>）；（2）✓；（3）✓；（4）×（201 为 C 类地址，该地址为 201.18.164.0 网段直接广播，且默认路由器不转发广播分组，更不会发给 201.18.0.0）；（5）✓；（6）✓。<br><b>二、必背概念默写（下篇 7 词）</b>：<br>• <code>CSMA/CD</code>：Carrier Sense Multiple Access with Collision Detection（载波监听多点接入/碰撞检测）<br>• <code>RIP</code>：Routing Information Protocol（路由信息协议）<br>• <code>OSPF</code>：Open Shortest Path First（开放最短路径优先）<br>• <code>BGP</code>：Border Gateway Protocol（边界网关协议）<br>• <code>CIDR</code>：Classless Inter-Domain Routing（无分类域间路由选择）<br>• <code>DNS</code>：Domain Name System（域名系统）<br>• <code>HTTP</code>：HyperText Transfer Protocol（超文本传送协议）",
                 "steps": [
-                    "核对三种交换、分层模型（水平协议/垂直服务）、路由协议承载层（RIP-UDP / OSPF-IP / BGP-TCP）、路由器隔离广播、物理层四特性。",
-                    "准确拼写 6 个高频缩略词全称与中文（全部取自作业 3、4 必考清单）。"
+                    "核对三种交换、分层模型（水平协议/垂直服务、PDU/SDU）、路由协议承载层（RIP-UDP / OSPF-IP / BGP-TCP）、路由器隔离广播、物理层四特性。",
+                    "准确拼写老师锁定 15 词下篇的 7 个缩略词英文全称与中文含义（与训练集上篇 8 词合起来 100% 覆盖全部 15 个必背默写词）。"
                 ],
                 "rubric": [
                     "6 道判断每题 0.5 分（建议 3 分）",
-                    "6 个缩略词英文全称+中文每题 0.5 分（建议 3 分）"
+                    "7 个必背缩略词英文全称+中文每题 0.5 分（建议 3.5 分）"
                 ],
-                "pitfall": "注意 OSPF 最后一个词是 First（不是 Fast！作业 3 中常被错写成 Fast）；NAT 最后一个词是 Translation（不是 Transaction！）。"
+                "pitfall": "注意 OSPF 最后一个词是 First（不是 Fast！）；CSMA/CD 不要漏掉中间的 with 和 Collision Detection；HTTP 的 Transfer 不要写成 Transport！"
             }
         ]
     },
 
-    # ===================== 题型 6 =====================
+    # ===================== 题型 5（原题型 6，红字大题前移） =====================
     {
-        "rank": 6,
-        "learn_order": 9,
+        "rank": 5,
+        "learn_order": 10,
         "learn_stage": "阶段二 · 链路层传输与局域网",
-        "id": "T06",
-        "title": "给定多站拓扑与帧发送序列，推演透明网桥/交换机自学习转发表与转发/丢弃动作（含 VLAN 域隔离）",
+        "id": "T05",
+        "is_red": True,
+        "s15_ref": "第三章-6（红字大题）",
+        "draw_tag": "chart",
+        "title": "给定多站拓扑与帧发送序列，推演以太网交换机/透明网桥自学习转发表与转发/丢弃动作（含 VLAN 工作原理）",
         "chapter": "第 3 章 数据链路层",
-        "rank_reason": "2017-2018 卷图表大题 5 分 + 客观题 3 分 = 8 分，2022 考纲明确要求集线器/交换机特点、网桥工作过程及 VLAN 冲突域广播域。",
+        "rank_reason": "【红字大题 · 图表/拓扑】最新课堂划重点（S15）第三章-6 明确将“以太网交换机（VLAN）的工作原理”标红，2017-2018 卷图表大题 5 分 + 客观题 3 分 = 8 分，前移至 No.5。",
         "concept_lesson": """
 <p><strong>零基础 3 分钟看懂透明网桥、交换机与 VLAN：</strong>透明网桥与多端口以太网交换机都工作在<b>数据链路层</b>，它们像“会自己记花名册的门卫”——每收到一个数据帧，严格执行<b>先登记源地址、再查目的地址</b>两步！</p>
 <table class="ans-tbl">
@@ -478,7 +494,7 @@ TYPES_04_06 = [
         ],
         "train": [
             {
-                "qid": "P6-1",
+                "qid": "P5-1",
                 "source": "资料原题 [S2 2017-2018卷 六-4]",
                 "ans_type": "资料原题 + 逐帧核验（含原卷序差勘误）",
                 "stem": "现有 5 个站分别连接在 3 个局域网上，用两个透明网桥 B1、B2 连接起来，如下图所示。每个网桥都有接口 1 和 2，初始转发表均为空。按表格行顺序依次发送以下数据帧：<code>H1→H5</code>、<code>H4→H3</code>、<code>H3→H2</code>、<code>H2→H1</code>。请填写每步 B1、B2 转发表的新增表项及处理动作（登记？转发？丢弃？未收到？）。<br><small>（勘误注：S2 原卷文字把第2、3帧写作 H3→H2 在前，但表格行序为 H4→H3 在前；本题按表格行序详解，文末附注文字序差异。）</small>",
@@ -514,7 +530,7 @@ TYPES_04_06 = [
                 "pitfall": "第 3 帧中间段 H3 同时到两桥；第 4 帧被 B1 丢弃后 B2 绝不能登记 MAC2！"
             },
             {
-                "qid": "P6-2",
+                "qid": "P5-2",
                 "source": "资料原题 [S9 教材3-33 / S5 作业2]",
                 "ans_type": "资料参考答案（已核验）",
                 "stem": "一台 6 端口以太网交换机的端口 1~5 分别连接主机 A~E，端口 6 连接路由器。初始时交换表为空，依次发生以下通信：<code>A→D</code>、<code>D→A</code>、<code>E→A</code>、<code>A→E</code>。请写出每一步完成后交换表的内容、该帧被转发到哪些端口及原因。",
@@ -544,7 +560,7 @@ TYPES_04_06 = [
                 "pitfall": "第 1 步泛洪极易漏写接路由器的端口 6。"
             },
             {
-                "qid": "P6-3",
+                "qid": "P5-3",
                 "source": "改编综合题 [结合 S2 判断5/9 & S9 教材3-27/3-29/3-30，补齐 VLAN 与吞吐量训练]",
                 "ans_type": "自行推导并对照教材核验",
                 "stem": "有 <code>10</code> 台主机需接入 <code>100 Mbit/s</code> 以太网，对比以下三种组网方案（见下图）：<br>• <b>方案 ①</b>：全部 10 台主机连接到 1 台 100 Mbit/s <b>集线器（Hub）</b>；<br>• <b>方案 ②</b>：全部 10 台主机直连到 1 台 100 Mbit/s <b>普通以太网交换机</b>；<br>• <b>方案 ③</b>：全部 10 台主机直连到 1 台 100 Mbit/s <b>802.1Q 交换机</b>，并平均划分为 <b>2 个 VLAN</b>（VLAN 10 与 VLAN 20 各 5 台）。<br>请列表求出三种方案的：① 冲突域个数；② 广播域个数；③ 单台主机可用带宽；④ 系统理论最大总吞吐量（区分全双工与半双工）。",
@@ -575,7 +591,7 @@ TYPES_04_06 = [
         ],
         "test": [
             {
-                "qid": "T6-1",
+                "qid": "T5-1",
                 "source": "改编题 [基于 S2 六-4 拓展至 6 站新序列，专考同段丢弃与单向过滤]",
                 "ans_type": "自行推导并逐帧核验",
                 "stem": "三个局域网经两台透明网桥 B1(接口1,2)、B2(接口1,2) 串联：LAN1 接 <code>H1、H2</code>，LAN2 接 <code>H3、H4</code>，LAN3 接 <code>H5、H6</code>。初始转发表均为空，依次发送 4 帧：<code>H3→H6</code>、<code>H6→H1</code>、<code>H4→H3</code>、<code>H1→H4</code>。请列表写出每步 B1、B2 的新增表项及处理动作（登记/转发/丢弃/未收到）。",
@@ -595,7 +611,7 @@ TYPES_04_06 = [
                 "pitfall": "第 4 帧极易误以为 H4 在 LAN2 收到后帧就消失了！实际上总线型 LAN2 上所有设备（包括 B2 口 1）都会听到该帧，因此 B2 会学到 M1 再丢弃！"
             },
             {
-                "qid": "T6-2",
+                "qid": "T5-2",
                 "source": "资料原题综合 [S9 教材3-27 / 3-29 / 3-30 / 3-31]",
                 "ans_type": "资料参考答案（已核验）",
                 "stem": "某企业有 12 台主机（每个部门 4 台，共 3 个部门），连接在带宽均为 <code>100 Mbit/s</code> 的以太网设备上，考虑以下 3 种组网方案：<br>• <b>方案 A</b>：全部 12 台主机直连 1 台集线器（Hub）；<br>• <b>方案 B</b>：每个部门 4 台主机接 1 台集线器，3 台集线器再汇聚到 1 台以太网交换机（未划 VLAN）；<br>• <b>方案 C</b>：全部 12 台主机直连 1 台支持 802.1Q 的全双工交换机，并按部门划分为 <b>3 个 VLAN</b>。<br>试分别求 3 种方案下的：① 冲突域个数；② 广播域个数；③ 单台主机独享/共享带宽；④ 系统理论最大总吞吐量（按半双工/单向转发或全双工分别说明）。",

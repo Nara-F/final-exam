@@ -7,15 +7,15 @@
   <link rel="stylesheet" href="./资源/katex/katex.min.css" />
   <style>
     :root {
-      --bg: #f4f6fb;
+      --bg: #f4f6f5;
       --surface: #ffffff;
-      --surface-soft: #f8fafc;
-      --ink: #0f172a;
-      --muted: #475569;
-      --border: #e2e8f0;
-      --primary: #1d4ed8;
-      --primary-dark: #1e3a8a;
-      --primary-soft: #eff6ff;
+      --surface-soft: #f4f6f5;
+      --ink: #19363b;
+      --muted: #50666a;
+      --border: #d5e1dc;
+      --primary: #09584f;
+      --primary-dark: #103f40;
+      --primary-soft: #edf5f0;
       --accent: #0f766e;
       --accent-soft: #f0fdfa;
       --warn: #b45309;
@@ -24,8 +24,8 @@
       --danger-soft: #fef2f2;
       --success: #15803d;
       --success-soft: #f0fdf4;
-      --purple: #6d28d9;
-      --purple-soft: #f5f3ff;
+      --purple: #126a61;
+      --purple-soft: #edf5f0;
       --shadow: 0 4px 18px rgba(15, 23, 42, 0.06);
       --radius: 14px;
     }
@@ -46,7 +46,7 @@
       top: 0;
       z-index: 60;
       background: rgba(15, 23, 42, 0.96);
-      color: #f8fafc;
+      color: #f4f6f5;
       backdrop-filter: blur(8px);
       border-bottom: 1px solid rgba(255,255,255,0.08);
     }
@@ -67,7 +67,7 @@
       cursor: pointer;
     }
     .brand-badge {
-      background: linear-gradient(135deg, #2563eb, #0d9488);
+      background: #103f40;
       color: #fff;
       font-weight: 800;
       padding: 4px 10px;
@@ -89,7 +89,7 @@
       appearance: none;
       border: 1px solid rgba(255,255,255,0.22);
       background: rgba(255,255,255,0.08);
-      color: #f8fafc;
+      color: #f4f6f5;
       padding: 6px 12px;
       border-radius: 8px;
       font-size: 13px;
@@ -98,7 +98,7 @@
       transition: background 0.15s;
     }
     .nav-btn:hover { background: rgba(255,255,255,0.18); }
-    .nav-btn.active { background: #2563eb; border-color: #3b82f6; }
+    .nav-btn.active { background: #14685f; border-color: #178778; }
     .nav-pill-count {
       display: inline-block;
       margin-left: 4px;
@@ -126,7 +126,7 @@
 
     /* Hero / Summary */
     .hero {
-      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 60%, #0f766e 100%);
+      background: #103f40;
       color: #fff;
       border: none;
       padding: 22px 24px;
@@ -162,14 +162,14 @@
       background: rgba(15,23,42,0.34);
       border: 1px solid rgba(255,255,255,0.16);
       font-size: 13px;
-      color: #e2e8f0;
+      color: #d5e1dc;
     }
     .convention-strip div + div { margin-top: 4px; }
 
     /* Zero-Basis Study Roadmap */
     .roadmap-card {
       border-left: 5px solid var(--accent);
-      background: linear-gradient(to right, #f0fdfa, #ffffff 30%);
+      background: #edf5f0;
     }
     .roadmap-header {
       display: flex;
@@ -195,7 +195,7 @@
     .stage-title {
       font-size: 13px;
       font-weight: 700;
-      color: #1e3a8a;
+      color: #103f40;
       margin-bottom: 4px;
     }
     .stage-desc {
@@ -253,7 +253,7 @@
       gap: 12px;
       transition: transform 0.14s, border-color 0.14s;
     }
-    .type-card:hover { transform: translateY(-2px); border-color: #93c5fd; }
+    .type-card:hover { transform: translateY(-2px); border-color: #83b8ae; }
     .type-card.big5 { border-top: 4px solid var(--primary); }
     .type-card.obj4 { border-top: 4px solid var(--accent); }
     .type-head {
@@ -315,14 +315,14 @@
     }
     .prog-bar {
       height: 7px;
-      background: #e2e8f0;
+      background: #d5e1dc;
       border-radius: 999px;
       overflow: hidden;
       margin-bottom: 10px;
     }
     .prog-fill {
       height: 100%;
-      background: linear-gradient(90deg, #2563eb, #0d9488);
+      background: #103f40;
       border-radius: 999px;
       transition: width 0.25s;
     }
@@ -355,8 +355,8 @@
     .btn-primary:hover { background: #1e40af; border-color: #1e40af; }
     .btn-accent { background: var(--accent); color: #fff; border-color: var(--accent); }
     .btn-accent:hover { background: #115e59; border-color: #115e59; }
-    .btn-soft { background: var(--primary-soft); color: var(--primary-dark); border-color: #bfdbfe; }
-    .btn-soft:hover { background: #dbeafe; }
+    .btn-soft { background: var(--primary-soft); color: var(--primary-dark); border-color: #bcd9ce; }
+    .btn-soft:hover { background: #dcefe8; }
     .btn-warn { background: var(--warn-soft); color: var(--warn); border-color: #fde68a; }
     .btn-danger-active { background: var(--danger); color: #fff; border-color: var(--danger); }
     .btn-danger-active:hover { background: #991b1b; }
@@ -382,7 +382,7 @@
       font-weight: 600;
       cursor: pointer;
     }
-    .sw-chip.active { background: #0f172a; color: #fff; border-color: #0f172a; }
+    .sw-chip.active { background: #19363b; color: #fff; border-color: #19363b; }
     .type-banner {
       display: flex;
       flex-wrap: wrap;
@@ -394,7 +394,7 @@
     .type-banner h2 { margin: 6px 0 6px; font-size: 19px; line-height: 1.4; }
     .mode-tabs {
       display: inline-flex;
-      background: #e2e8f0;
+      background: #d5e1dc;
       padding: 4px;
       border-radius: 10px;
       gap: 4px;
@@ -450,23 +450,23 @@
     }
     .concept-table th, .mini-table th, .trans-table th {
       background: #f1f5f9;
-      color: #0f172a;
+      color: #19363b;
       font-weight: 700;
       text-align: left;
       padding: 9px 11px;
       border-bottom: 1.5px solid #cbd5e1;
-      border-right: 1px solid #e2e8f0;
+      border-right: 1px solid #d5e1dc;
     }
     .concept-table td, .mini-table td, .trans-table td {
       padding: 8px 11px;
-      border-bottom: 1px solid #e2e8f0;
+      border-bottom: 1px solid #d5e1dc;
       border-right: 1px solid #f1f5f9;
       vertical-align: top;
     }
     .mini-table tr.hl-ok td { background: #f0fdf4; }
     .ascii-box {
-      background: #0f172a;
-      color: #e2e8f0;
+      background: #19363b;
+      color: #d5e1dc;
       font-family: "JetBrains Mono", "Fira Code", "Noto Sans Mono CJK SC", monospace;
       font-size: 12.8px;
       line-height: 1.55;
@@ -477,13 +477,13 @@
       margin: 12px 0;
     }
     .decision-box {
-      background: #f8fafc;
+      background: #f4f6f5;
       border: 1px solid #cbd5e1;
       border-radius: 10px;
       padding: 12px 15px;
       margin-top: 12px;
     }
-    .decision-box h4 { margin: 0 0 6px; font-size: 14px; color: #1e3a8a; }
+    .decision-box h4 { margin: 0 0 6px; font-size: 14px; color: #103f40; }
     .decision-box ul { margin: 0; padding-left: 19px; font-size: 13.5px; }
     .decision-box li { margin: 4px 0; }
 
@@ -497,14 +497,14 @@
     .warmup-item {
       border: 1px solid #cbd5e1;
       border-radius: 10px;
-      background: #f8fafc;
+      background: #f4f6f5;
       padding: 12px 14px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
       gap: 10px;
     }
-    .warmup-q { font-size: 13.5px; font-weight: 600; color: #0f172a; }
+    .warmup-q { font-size: 13.5px; font-weight: 600; color: #19363b; }
     .warmup-a {
       margin-top: 8px;
       padding: 9px 11px;
@@ -529,7 +529,7 @@
       border-radius: 10px;
       padding: 13px 15px;
     }
-    .guide-box h4 { margin: 0 0 7px; font-size: 14px; color: #0f172a; }
+    .guide-box h4 { margin: 0 0 7px; font-size: 14px; color: #19363b; }
     .guide-box ul, .guide-box ol { margin: 0; padding-left: 19px; font-size: 13.3px; }
     .guide-box li { margin: 4px 0; }
     .guide-box.pitfall-box { background: var(--warn-soft); border-color: #fde68a; }
@@ -557,7 +557,7 @@
     .prob-target {
       margin: 0 0 12px;
       padding: 8px 12px;
-      background: #f5f3ff;
+      background: #edf5f0;
       border: 1px solid #ddd6fe;
       border-radius: 8px;
       font-size: 13px;
@@ -566,8 +566,8 @@
     .prob-actions { display: flex; flex-wrap: wrap; gap: 7px; flex-shrink: 0; }
     .prob-stem {
       font-size: 14.5px;
-      background: #f8fafc;
-      border: 1px solid #e2e8f0;
+      background: #f4f6f5;
+      border: 1px solid #d5e1dc;
       border-radius: 10px;
       padding: 14px 16px;
       margin-bottom: 14px;
@@ -587,7 +587,7 @@
       width: 340px;
       height: auto;
       background: #fff;
-      border: 1px solid #e2e8f0;
+      border: 1px solid #d5e1dc;
       border-radius: 10px;
       padding: 6px;
     }
@@ -602,7 +602,7 @@
       margin: 14px 0 8px;
       font-size: 14px;
       font-weight: 800;
-      color: #1e3a8a;
+      color: #103f40;
     }
     .step-toolbar {
       display: flex;
@@ -621,7 +621,7 @@
     }
     .step-list { display: flex; flex-direction: column; gap: 10px; }
     .step-item {
-      border: 1px solid #bfdbfe;
+      border: 1px solid #bcd9ce;
       border-left: 4px solid var(--primary);
       border-radius: 10px;
       background: #ffffff;
@@ -632,7 +632,7 @@
     .step-item-title {
       font-size: 14.2px;
       font-weight: 700;
-      color: #1e3a8a;
+      color: #103f40;
       margin-bottom: 5px;
     }
     .step-why {
@@ -645,7 +645,7 @@
     }
     .step-detail {
       font-size: 13.8px;
-      color: #0f172a;
+      color: #19363b;
       overflow-x: auto;
       overflow-y: hidden;
     }
@@ -668,7 +668,7 @@
     }
     .exam-answer-body {
       font-size: 13.8px;
-      color: #0f172a;
+      color: #19363b;
       background: #fff;
       border: 1px solid #dcfce7;
       border-radius: 8px;
@@ -685,7 +685,7 @@
       border-radius: 9px;
       padding: 11px 14px;
     }
-    .rubric-box h5 { margin: 0 0 7px; font-size: 13.5px; color: #0f172a; }
+    .rubric-box h5 { margin: 0 0 7px; font-size: 13.5px; color: #19363b; }
     .rubric-item {
       display: flex;
       align-items: flex-start;
@@ -716,7 +716,7 @@
 
     /* Test Mode Inputs & Solution */
     .test-banner {
-      background: linear-gradient(135deg, #0f766e, #115e59);
+      background: #103f40;
       color: #fff;
       border: none;
       padding: 15px 18px;
@@ -735,7 +735,7 @@
       cursor: pointer;
       font-size: 14px;
     }
-    .opt-label:hover { background: #f8fafc; border-color: #93c5fd; }
+    .opt-label:hover { background: #f4f6f5; border-color: #83b8ae; }
     .subitem-row {
       padding: 9px 12px;
       border: 1px solid var(--border);
@@ -812,7 +812,31 @@
       .hero h2 { font-size: 18px; }
       .brand h1 { font-size: 14.5px; }
     }
-  </style>
+  
+body { font:16px/1.75 system-ui; overflow-wrap:anywhere }
+:root { --shadow:none; --radius:10px }
+.topbar { background:#123445; color:white; position:static }
+.brand h1 { font-size:21px }
+.brand small { color:#b5e4d4; font-size:13px }
+.brand-badge { background:#14685f }
+.btn,.nav-btn,.tab-btn,.mode-tab { font:inherit; font-size:15px; padding:7px 13px }
+.btn.sm,.rank-reason,.type-card .reason { font-size:14px }
+.type-card { padding:17px; box-shadow:none }
+.type-card h3,.type-name { font-size:17px }
+summary { cursor:pointer; font-weight:650; color:#11685b }
+details[open]>summary { margin-bottom:12px }
+@media(max-width:640px){
+  .brand h1 {font-size:17px}
+  .type-card {padding:13px}
+}
+
+.topbar-inner,.container { max-width:1050px; padding:20px 4% }
+.hero { background:#103f40; border-radius:18px; padding:24px }
+.hero p,.stage-desc { font-size:15px }
+.type-grid { grid-template-columns:repeat(auto-fit,minmax(min(100%,275px),1fr)) }
+.type-card.big5,.type-card.obj4 {border-top:1px solid var(--border)}
+@media(max-width:640px){.hero {padding:16px}}
+</style>
 </head>
 <body>
   <header class="topbar">
@@ -1001,13 +1025,13 @@
           </div>
         </section>
 
-        <section class="card roadmap-card" id="zeroRoadmap">
+        <details class="card roadmap-card" id="zeroRoadmap"><summary>零基础建议学习顺序 · 4 个阶段，9 类题</summary>
           <div class="roadmap-header">
-            <h3>🧭 零基础建议学习顺序（先打地基、再攻综合大题）</h3>
+            
             <span class="roadmap-sub">目录仍按考试重要性升序排列；若基础薄弱，建议按下方 1→9 步依次点击进入训练</span>
           </div>
           <div class="stages-grid">${stageHtml}</div>
-        </section>
+        </details>
 
         <div class="section-title">
           <h3>📋 考试重要性排名目录（第 1 名 → 第 9 名）</h3>

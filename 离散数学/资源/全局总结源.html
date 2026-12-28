@@ -13,7 +13,7 @@
     body {
       margin: 0;
       font-family: "Noto Sans CJK SC", "Microsoft YaHei", sans-serif;
-      color: #0f172a;
+      color: #19363b;
       font-size: 9.2pt;
       line-height: 1.42;
       background: #fff;
@@ -23,7 +23,7 @@
 
     /* Header Banner */
     .doc-header {
-      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
+      background: #103f40;
       color: #fff;
       padding: 10px 14px;
       border-radius: 8px;
@@ -48,18 +48,18 @@
     h2 {
       margin: 8px 0 5px;
       font-size: 11pt;
-      color: #1e3a8a;
-      border-bottom: 1.6px solid #1d4ed8;
+      color: #103f40;
+      border-bottom: 1.6px solid #09584f;
       padding-bottom: 2px;
       display: flex;
       justify-content: space-between;
       align-items: baseline;
     }
-    h2 .h2-tag { font-size: 8pt; font-weight: 600; color: #475569; }
+    h2 .h2-tag { font-size: 8pt; font-weight: 600; color: #50666a; }
     h3 {
       margin: 5px 0 3px;
       font-size: 9.6pt;
-      color: #0f172a;
+      color: #19363b;
     }
 
     .grid-2 {
@@ -71,7 +71,7 @@
       border: 1px solid #cbd5e1;
       border-radius: 6px;
       padding: 6px 8px;
-      background: #f8fafc;
+      background: #f4f6f5;
       margin-bottom: 6px;
     }
     .box-red {
@@ -83,9 +83,9 @@
       margin-bottom: 7px;
     }
     .box-blue {
-      border: 1px solid #bfdbfe;
-      border-left: 3.5px solid #1d4ed8;
-      background: #eff6ff;
+      border: 1px solid #bcd9ce;
+      border-left: 3.5px solid #09584f;
+      background: #edf5f0;
       border-radius: 6px;
       padding: 6px 9px;
       margin-bottom: 7px;
@@ -115,11 +115,11 @@
       vertical-align: top;
     }
     th {
-      background: #e2e8f0;
-      color: #0f172a;
+      background: #d5e1dc;
+      color: #19363b;
       font-weight: 700;
     }
-    tr:nth-child(even) td { background: #f8fafc; }
+    tr:nth-child(even) td { background: #f4f6f5; }
 
     /* Type Method Cards */
     .type-block {
@@ -129,7 +129,7 @@
       margin-bottom: 7px;
       background: #fff;
     }
-    .type-block.big5 { border-left: 4px solid #1d4ed8; }
+    .type-block.big5 { border-left: 4px solid #09584f; }
     .type-block.obj4 { border-left: 4px solid #0f766e; }
     .tb-head {
       display: flex;
@@ -137,13 +137,13 @@
       align-items: baseline;
       gap: 6px;
       margin-bottom: 3px;
-      border-bottom: 1px dashed #e2e8f0;
+      border-bottom: 1px dashed #d5e1dc;
       padding-bottom: 2px;
     }
-    .tb-title { font-size: 9.8pt; font-weight: 800; color: #0f172a; }
+    .tb-title { font-size: 9.8pt; font-weight: 800; color: #19363b; }
     .tb-rank {
       display: inline-block;
-      background: #1d4ed8;
+      background: #09584f;
       color: #fff;
       font-size: 7.8pt;
       font-weight: 700;
@@ -154,7 +154,7 @@
     .type-block.obj4 .tb-rank { background: #0f766e; }
     .tb-meta { font-size: 7.8pt; color: #64748b; white-space: nowrap; }
     .tb-row { margin: 2px 0; font-size: 8.8pt; }
-    .tb-row strong { color: #1e3a8a; }
+    .tb-row strong { color: #103f40; }
     .tb-row.pit strong { color: #b91c1c; }
 
     .katex { font-size: 0.98em; }
@@ -164,10 +164,26 @@
       font-size: 8pt;
       color: #64748b;
       text-align: center;
-      border-top: 1px solid #e2e8f0;
+      border-top: 1px solid #d5e1dc;
       padding-top: 4px;
     }
-  </style>
+  
+@page {
+  margin:12mm 11mm 9mm;
+  @top-left { content:"离散数学　/　考前速记"; color:#087568; font:bold 10pt "Noto Sans CJK SC" }
+  @top-right { content:counter(page) " / " counter(pages); color:#087568; font:10pt "Noto Sans CJK SC" }
+}
+.banner,.doc-header {background:#113d42;border-radius:0}
+h2,.sec-h {color:#11685b;border-bottom:1px solid #a1bcb6;background:white}
+th {background:#edf5f0;color:#11685b}
+.tb-title,.t-title,h3 {color:#11685b}
+
+h2 {font-size:12pt}
+h2 + .type-block .tb-row, h2 + .type-block + .type-block .tb-row {font-size:8.9pt;line-height:1.42}
+.tb-row {font-size:9.7pt;line-height:1.55}
+.tb-title {font-size:11pt}
+.type-block {border-radius:0;border:0;border-top:1px solid #a1bcb6;padding:8px 0}
+</style>
 </head>
 <body>
 

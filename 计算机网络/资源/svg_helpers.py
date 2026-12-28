@@ -2,11 +2,15 @@
 """Offline inline SVG generators for Computer Networks review workbook & summary PDF."""
 
 
+import math
+
+
 def svg_waveform(bits, modes=("NRZ", "MAN", "DIFF"), title="", init_high=True):
     """
-    Generate crisp inline SVG baseband waveforms matching Prof. Liu Tong's PPT02 conventions:
-    - NRZ: 1 = High (+V), 0 = Low (-V)
-    - RZ:  1 = High first half then 0, 0 = Low first half then 0
+    Generate crisp inline SVG baseband waveforms matching Prof. Liu Tong's PPT02 & HW1 conventions:
+    - NRZ:  1 = High (+V), 0 = Low (-V)
+    - NRZI: 1 = toggle level at bit start, 0 = keep previous level (HW1 Q7)
+    - RZ:   1 = High first half then 0, 0 = Low first half then 0
     - MAN (Manchester, PPT02): 0 = Low->High (upward mid-bit transition), 1 = High->Low (downward mid-bit transition)
     - DIFF (Differential Manchester, PPT02): always mid-bit transition; bit-start transition = 0, no start transition = 1
     """
@@ -20,12 +24,14 @@ def svg_waveform(bits, modes=("NRZ", "MAN", "DIFF"), title="", init_high=True):
 
     labels = {
         "NRZ": "不归零 (NRZ)",
+        "NRZI": "不归零反转(NRZI)",
         "RZ": "归零码 (RZ)",
         "MAN": "曼彻斯特",
         "DIFF": "差分曼彻斯特",
     }
     colors = {
         "NRZ": "#2563eb",
+        "NRZI": "#7c3aed",
         "RZ": "#0891b2",
         "MAN": "#059669",
         "DIFF": "#d97706",
@@ -55,6 +61,14 @@ def svg_waveform(bits, modes=("NRZ", "MAN", "DIFF"), title="", init_high=True):
             for i, b in enumerate(bits):
                 x0, x1 = left + i * bw, left + (i + 1) * bw
                 y = y_hi if b == "1" else y_lo
+                pts.extend([(x0, y), (x1, y)])
+        elif mode == "NRZI":
+            cur_hi = init_high
+            for i, b in enumerate(bits):
+                x0, x1 = left + i * bw, left + (i + 1) * bw
+                if b == "1":
+                    cur_hi = not cur_hi
+                y = y_hi if cur_hi else y_lo
                 pts.extend([(x0, y), (x1, y)])
         elif mode == "RZ":
             for i, b in enumerate(bits):
@@ -402,4 +416,183 @@ def svg_vlan_compare():
 <text x="521" y="99" text-anchor="middle" font-size="9.5" font-weight="700" fill="#7c3aed">VLAN 20</text>
 <text x="521" y="112" text-anchor="middle" font-size="8.5" fill="#475569">5 台主机</text>
 <text x="479" y="131" text-anchor="middle" font-size="9.5" fill="#065f46">10冲突域 · 2广播域 · 逻辑隔离</text>
+</svg>'''
+
+
+def svg_analog_modulation(bits, modes=("AM", "FM", "APM", "RPM"), title="", rpm_init_phase=0):
+    """
+    Generate smooth offline SVG waveforms for analog bandpass modulation (matching HW1 Q6):
+    - AM (ASK):  1 = 2-cycle sine carrier, 0 = zero amplitude flat line
+    - FM (FSK):  1 = high freq (2 cycles/bit), 0 = low freq (1 cycle/bit)
+    - APM (Absolute PM/PSK): 1 = phase 0 deg (starts upward), 0 = phase 180 deg (starts downward)
+    - RPM (Relative PM/DPSK, HW1 Q6 convention): 0 = invert phase by 180 deg, 1 = keep previous phase
+    """
+    n = len(bits)
+    left = 92
+    bw = 54
+    w = left + n * bw + 20
+    row_h = 64
+    top = 38 if title else 28
+    h = top + len(modes) * row_h + 14
+
+    labels = {
+        "AM": "调幅 (AM/ASK)",
+        "FM": "调频 (FM/FSK)",
+        "APM": "绝对调相(PM)",
+        "RPM": "相对调相(DPSK)",
+    }
+    colors = {
+        "AM": "#2563eb",
+        "FM": "#0891b2",
+        "APM": "#059669",
+        "RPM": "#d97706",
+    }
+
+    parts = [
+        f'<svg viewBox="0 0 {w} {h}" class="cn-svg" role="img" aria-label="{title or bits} 模拟调制波形图" xmlns="http://www.w3.org/2000/svg">',
+        f'<rect x="0" y="0" width="{w}" height="{h}" rx="8" fill="#ffffff" stroke="#e2e8f0"/>',
+    ]
+    if title:
+        parts.append(f'<text x="{w/2}" y="17" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0f172a">{title}</text>')
+
+    y_bit = top - 8
+    for i, b in enumerate(bits):
+        x = left + i * bw
+        parts.append(f'<line x1="{x}" y1="{top-2}" x2="{x}" y2="{h-10}" stroke="#fca5a5" stroke-dasharray="3,2" stroke-width="1"/>')
+        parts.append(f'<text x="{x + bw/2}" y="{y_bit}" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">{b}</text>')
+    parts.append(f'<line x1="{left + n*bw}" y1="{top-2}" x2="{left + n*bw}" y2="{h-10}" stroke="#fca5a5" stroke-dasharray="3,2" stroke-width="1"/>')
+
+    amp = 19.0
+    samples = 28
+    for r_idx, mode in enumerate(modes):
+        y_mid = top + r_idx * row_h + row_h / 2
+        parts.append(f'<text x="8" y="{y_mid+4}" font-size="11" font-weight="600" fill="#334155">{labels[mode]}</text>')
+        parts.append(f'<line x1="{left}" y1="{y_mid}" x2="{left + n*bw}" y2="{y_mid}" stroke="#e2e8f0" stroke-width="1"/>')
+
+        pts = []
+        cur_phase = rpm_init_phase  # 0 or 1 (meaning 0 deg or 180 deg)
+        for i, b in enumerate(bits):
+            x0 = left + i * bw
+            if mode == "RPM":
+                if i == 0:
+                    # First bit: 1 -> 0 deg (up), 0 -> 180 deg (down) relative to ref 0 deg if init=0
+                    cur_phase = rpm_init_phase if b == "1" else (1 - rpm_init_phase)
+                else:
+                    if b == "0":
+                        cur_phase = 1 - cur_phase
+            for s in range(samples + 1):
+                t = s / samples
+                x = x0 + t * bw
+                if mode == "AM":
+                    val = math.sin(2 * math.pi * 2 * t) if b == "1" else 0.0
+                elif mode == "FM":
+                    cycles = 2.0 if b == "1" else 1.0
+                    val = math.sin(2 * math.pi * cycles * t)
+                elif mode == "APM":
+                    sign = 1.0 if b == "1" else -1.0
+                    val = sign * math.sin(2 * math.pi * 2 * t)
+                elif mode == "RPM":
+                    sign = 1.0 if cur_phase == 0 else -1.0
+                    val = sign * math.sin(2 * math.pi * 2 * t)
+                y = y_mid - amp * val
+                pts.append((x, y))
+        d = "M " + " L ".join(f"{x:.1f},{y:.1f}" for x, y in pts)
+        parts.append(f'<path d="{d}" fill="none" stroke="{colors[mode]}" stroke-width="2.1" stroke-linejoin="round"/>')
+
+    parts.append("</svg>")
+    return "".join(parts)
+
+
+def svg_arp_topo(variant="one_router", title="跨路由器通信与 ARP 逐跳拓扑图"):
+    """Draw clean multi-hop IP/MAC network topologies for ARP & IP/MAC address tracking questions."""
+    if variant == "one_router":
+        w, h = 620, 142
+        return f'''<svg viewBox="0 0 {w} {h}" class="cn-svg" role="img" aria-label="{title}" xmlns="http://www.w3.org/2000/svg">
+<rect x="0" y="0" width="{w}" height="{h}" rx="8" fill="#ffffff" stroke="#e2e8f0"/>
+<text x="{w/2}" y="18" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0f172a">{title}</text>
+<rect x="16" y="34" width="250" height="96" rx="6" fill="#eff6ff" stroke="#93c5fd" stroke-dasharray="4,2"/>
+<text x="141" y="49" text-anchor="middle" font-size="10" font-weight="700" fill="#1d4ed8">LAN1：192.168.1.0/24（广播域 1）</text>
+<rect x="354" y="34" width="250" height="96" rx="6" fill="#ecfdf5" stroke="#6ee7b7" stroke-dasharray="4,2"/>
+<text x="479" y="49" text-anchor="middle" font-size="10" font-weight="700" fill="#047857">LAN2：192.168.2.0/24（广播域 2）</text>
+<line x1="126" y1="84" x2="270" y2="84" stroke="#2563eb" stroke-width="2.5"/>
+<line x1="350" y1="84" x2="494" y2="84" stroke="#059669" stroke-width="2.5"/>
+<rect x="26" y="60" width="102" height="54" rx="6" fill="#ffffff" stroke="#2563eb" stroke-width="1.6"/>
+<text x="77" y="76" text-anchor="middle" font-size="11" font-weight="700" fill="#1e3a8a">主机 A</text>
+<text x="77" y="91" text-anchor="middle" font-size="9" fill="#334155">IP: 192.168.1.10</text>
+<text x="77" y="104" text-anchor="middle" font-size="9" font-weight="700" fill="#dc2626">MAC: M1</text>
+<rect x="268" y="54" width="84" height="66" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="1.8"/>
+<text x="310" y="73" text-anchor="middle" font-size="11" font-weight="700" fill="#92400e">路由器 R1</text>
+<text x="310" y="88" text-anchor="middle" font-size="8.5" fill="#475569">左口(E0) | 右口(E1)</text>
+<text x="310" y="101" text-anchor="middle" font-size="8.5" fill="#334155">.1.1(M2) | .2.1(M3)</text>
+<text x="310" y="114" text-anchor="middle" font-size="8" fill="#b45309">隔离广播 · 换MAC不换IP</text>
+<rect x="492" y="60" width="102" height="54" rx="6" fill="#ffffff" stroke="#059669" stroke-width="1.6"/>
+<text x="543" y="76" text-anchor="middle" font-size="11" font-weight="700" fill="#065f46">主机 B</text>
+<text x="543" y="91" text-anchor="middle" font-size="9" fill="#334155">IP: 192.168.2.20</text>
+<text x="543" y="104" text-anchor="middle" font-size="9" font-weight="700" fill="#dc2626">MAC: M4</text>
+<text x="198" y="77" text-anchor="middle" font-size="9" font-weight="700" fill="#1d4ed8">第 1 跳链路</text>
+<text x="422" y="77" text-anchor="middle" font-size="9" font-weight="700" fill="#047857">第 2 跳链路</text>
+</svg>'''
+    elif variant == "two_routers":
+        w, h = 640, 146
+        return f'''<svg viewBox="0 0 {w} {h}" class="cn-svg" role="img" aria-label="{title}" xmlns="http://www.w3.org/2000/svg">
+<rect x="0" y="0" width="{w}" height="{h}" rx="8" fill="#ffffff" stroke="#e2e8f0"/>
+<text x="{w/2}" y="18" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0f172a">{title}</text>
+<line x1="108" y1="84" x2="188" y2="84" stroke="#2563eb" stroke-width="2.4"/>
+<line x1="274" y1="84" x2="366" y2="84" stroke="#7c3aed" stroke-width="2.4"/>
+<line x1="452" y1="84" x2="532" y2="84" stroke="#059669" stroke-width="2.4"/>
+<rect x="14" y="56" width="96" height="58" rx="6" fill="#eff6ff" stroke="#2563eb" stroke-width="1.6"/>
+<text x="62" y="72" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1e3a8a">主机 H1</text>
+<text x="62" y="87" text-anchor="middle" font-size="8.8" fill="#334155">10.0.1.2</text>
+<text x="62" y="102" text-anchor="middle" font-size="8.8" font-weight="700" fill="#dc2626">MAC: A1</text>
+<rect x="188" y="52" width="86" height="66" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="1.6"/>
+<text x="231" y="70" text-anchor="middle" font-size="10.5" font-weight="700" fill="#92400e">路由器 R1</text>
+<text x="231" y="85" text-anchor="middle" font-size="8.2" fill="#334155">左:10.0.1.1(B1)</text>
+<text x="231" y="99" text-anchor="middle" font-size="8.2" fill="#334155">右:10.0.2.1(B2)</text>
+<text x="231" y="112" text-anchor="middle" font-size="7.8" fill="#b45309">LAN1 ↔ LAN2</text>
+<rect x="366" y="52" width="86" height="66" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="1.6"/>
+<text x="409" y="70" text-anchor="middle" font-size="10.5" font-weight="700" fill="#92400e">路由器 R2</text>
+<text x="409" y="85" text-anchor="middle" font-size="8.2" fill="#334155">左:10.0.2.2(C1)</text>
+<text x="409" y="99" text-anchor="middle" font-size="8.2" fill="#334155">右:10.0.3.1(C2)</text>
+<text x="409" y="112" text-anchor="middle" font-size="7.8" fill="#b45309">LAN2 ↔ LAN3</text>
+<rect x="530" y="56" width="96" height="58" rx="6" fill="#ecfdf5" stroke="#059669" stroke-width="1.6"/>
+<text x="578" y="72" text-anchor="middle" font-size="10.5" font-weight="700" fill="#065f46">主机 H2</text>
+<text x="578" y="87" text-anchor="middle" font-size="8.8" fill="#334155">10.0.3.9</text>
+<text x="578" y="102" text-anchor="middle" font-size="8.8" font-weight="700" fill="#dc2626">MAC: D1</text>
+<text x="148" y="76" text-anchor="middle" font-size="8.8" font-weight="700" fill="#1d4ed8">链1 (LAN1)</text>
+<text x="320" y="76" text-anchor="middle" font-size="8.8" font-weight="700" fill="#6d28d9">链2 (LAN2)</text>
+<text x="492" y="76" text-anchor="middle" font-size="8.8" font-weight="700" fill="#047857">链3 (LAN3)</text>
+<text x="320" y="135" text-anchor="middle" font-size="9.2" fill="#475569">铁律：经 m=2 台路由器 → m+1=3 段链路（3次ARP），源/目的IP全程不变，源/目的MAC逐跳重写</text>
+</svg>'''
+    else:  # switch_and_router
+        w, h = 640, 148
+        return f'''<svg viewBox="0 0 {w} {h}" class="cn-svg" role="img" aria-label="{title}" xmlns="http://www.w3.org/2000/svg">
+<rect x="0" y="0" width="{w}" height="{h}" rx="8" fill="#ffffff" stroke="#e2e8f0"/>
+<text x="{w/2}" y="18" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0f172a">{title}</text>
+<rect x="12" y="32" width="332" height="96" rx="6" fill="#eff6ff" stroke="#93c5fd" stroke-dasharray="4,2"/>
+<text x="178" y="47" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1d4ed8">同一广播域 LAN1（172.16.1.0/24）：ARP 广播可穿过交换机 S1</text>
+<rect x="434" y="32" width="194" height="96" rx="6" fill="#ecfdf5" stroke="#6ee7b7" stroke-dasharray="4,2"/>
+<text x="531" y="47" text-anchor="middle" font-size="9.5" font-weight="700" fill="#047857">广播域 LAN2（172.16.2.0/24）</text>
+<line x1="112" y1="86" x2="180" y2="86" stroke="#2563eb" stroke-width="2.4"/>
+<line x1="258" y1="86" x2="348" y2="86" stroke="#2563eb" stroke-width="2.4"/>
+<line x1="432" y1="86" x2="518" y2="86" stroke="#059669" stroke-width="2.4"/>
+<rect x="20" y="60" width="94" height="54" rx="6" fill="#ffffff" stroke="#2563eb" stroke-width="1.6"/>
+<text x="67" y="75" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1e3a8a">主机 H1</text>
+<text x="67" y="90" text-anchor="middle" font-size="8.6" fill="#334155">172.16.1.11</text>
+<text x="67" y="103" text-anchor="middle" font-size="8.6" font-weight="700" fill="#dc2626">MAC: AA</text>
+<rect x="180" y="64" width="78" height="44" rx="6" fill="#dbeafe" stroke="#2563eb" stroke-width="1.6"/>
+<text x="219" y="83" text-anchor="middle" font-size="10" font-weight="700" fill="#1e40af">交换机 S1</text>
+<text x="219" y="98" text-anchor="middle" font-size="8.2" fill="#1d4ed8">不改IP/不改MAC</text>
+<rect x="348" y="54" width="84" height="64" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="1.8"/>
+<text x="390" y="72" text-anchor="middle" font-size="10.5" font-weight="700" fill="#92400e">路由器 R1</text>
+<text x="390" y="87" text-anchor="middle" font-size="8.2" fill="#334155">左:.1.1 (BB)</text>
+<text x="390" y="100" text-anchor="middle" font-size="8.2" fill="#334155">右:.2.1 (CC)</text>
+<text x="390" y="112" text-anchor="middle" font-size="7.8" fill="#b45309">隔离广播·改MAC</text>
+<rect x="518" y="60" width="100" height="54" rx="6" fill="#ffffff" stroke="#059669" stroke-width="1.6"/>
+<text x="568" y="75" text-anchor="middle" font-size="10.5" font-weight="700" fill="#065f46">主机 H2</text>
+<text x="568" y="90" text-anchor="middle" font-size="8.6" fill="#334155">172.16.2.22</text>
+<text x="568" y="103" text-anchor="middle" font-size="8.6" font-weight="700" fill="#dc2626">MAC: DD</text>
+<text x="146" y="79" text-anchor="middle" font-size="8.5" font-weight="700" fill="#1d4ed8">段①</text>
+<text x="302" y="79" text-anchor="middle" font-size="8.5" font-weight="700" fill="#1d4ed8">段②(同帧!)</text>
+<text x="475" y="79" text-anchor="middle" font-size="8.5" font-weight="700" fill="#047857">段③(新MAC!)</text>
+<text x="320" y="140" text-anchor="middle" font-size="9" fill="#475569">关键辨析：经过交换机 S1 前后（段①与段②）帧的源/目的 MAC 完全不变；只有穿过路由器 R1 后（段③）MAC 才重封！</text>
 </svg>'''
