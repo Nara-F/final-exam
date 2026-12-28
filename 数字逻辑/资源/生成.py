@@ -54,7 +54,7 @@ for k,row in review.items():
     assert len(row) in (4,5)
     review[k]=row[:4]+[cells(row[4] if len(row)>4 else '')]
 data=dict(intro=intro,tryone=tryone,review=review,lessons=lessons,extra=extra,figs=figs,checks=checks)
-Path('../题型汇编.html').write_text(Path('模板.html').read_text().replace('LESSONS',json.dumps(data,ensure_ascii=False)).replace('GUIDES',json.dumps(guides,ensure_ascii=False)).replace('DATASET',json.dumps(groups,ensure_ascii=False)))
+Path('../题型汇编.html').write_text(Path('模板.html').read_text().replace('/*实验样式*/',Path('演示.css').read_text()).replace('/*实验脚本*/',Path('演示.js').read_text()).replace('LESSONS',json.dumps(data,ensure_ascii=False)).replace('GUIDES',json.dumps(guides,ensure_ascii=False)).replace('DATASET',json.dumps(groups,ensure_ascii=False)))
 idx='''# 数字逻辑 ｜ 2026.12
 A、B 指资料目录的两张课堂照片。以 B 印刷分值为准，选择 20、判断 10、简答 20、设计 30、不完全状态表 10、时序分析 10。简答每题约 5、设计每题约 10 取自红笔估计。A 补足真值表、三种码、D/JK、译码器、状态图、时序和自启动。判断具体范围未写，仅取两图的交集或明列内容。
 
@@ -80,6 +80,7 @@ for j,g in enumerate(groups):
         r=review[5*j+l]
         idx+=f'- 测 {l-2}　{r[0]} → {r[2]}\n'
     idx+='\n'
+idx+='\n## 器件图核对\n第 05、10 类外形图按 TI 的 16 脚直插封装顶视方向绘制。仅用于说明课内器件，不新增型号记忆要求。[74HC153 双四选一](https://www.ti.com/lit/ds/symlink/sn74hc153.pdf) 只演示第一组。[74LS138 译码器](https://www.ti.com/lit/ds/symlink/sn74ls138.pdf) 用逻辑值模拟，图中的输出编号与物理脚号分别标注。\n'
 Path('../资料索引.md').write_text(idx)
 s='''<!doctype html><meta charset=utf-8><style>@page{size:A4;margin:0}body{margin:0;font:11.6pt/1.65 "Noto Sans CJK SC";color:#152c42}section{height:296mm;padding:15mm 17mm;box-sizing:border-box;break-after:page;position:relative}header,footer{color:#087568;font-weight:bold;letter-spacing:1px;display:flex;justify-content:space-between;border-bottom:2px solid;padding-bottom:8px}footer{position:absolute;bottom:12mm;left:17mm;right:17mm;border:0;border-top:1px solid;padding-top:8px;font-size:10pt}h1{font-size:24pt;margin:12px 0}h2{font-size:16pt;margin:16px 0 4px;color:#07675f}p{margin:5px 0}aside{background:#edf6f4;padding:7px 12px;border-left:3px solid #178778}b{color:#994510}article{margin-top:24px;background:#f3f5fa;padding:14px}</style>'''
 for j,(a,b,title,extra) in enumerate([(0,3,'时序大题的三条解题路径',''),(3,6,'从真值表到接线与圈图',''),(6,9,'补码计算、化简与证明',''),(9,11,'译码、标准式与码制','三变量速查｜ABC 从高到低。<p>编号　0　　1　　2　　3　　4　　5　　6　　7</p><p>地址　000　001　010　011　100　101　110　111</p><p>例如 010 对应 m₂=A′BC′，M₂=A+B′+C。若仅该行输出 0，直接写 F=M₂，低有效译码器可直接取 L₂。</p><p>从真值表写标准式时，缺少的变量用 X+X′ 补齐乘积项。变量的书写顺序决定编号。</p>'),(11,13,'器件辨析与考场检查','整卷核对 ｜ 100 分<p>选择 20　判断 10　简答 20　设计 30　状态表 10　时序分析 10</p><p>简答逐项核对字长、等号依据、真值行数和圈图覆盖。设计逐项标注变量顺序、使能、取反、时钟及输出端。</p><p>状态化简交隐含表、相容类、闭覆盖和化简表。时序分析交激励、次态、输出、表、图及功能说明，按题意补波形与自启动检查。</p><p>符号约定 ｜ + 为或，连写为与，′ 为非，⊕ 为异或，Q⁺ 为次态。</p>')],1):
