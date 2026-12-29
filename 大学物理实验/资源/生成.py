@@ -19,7 +19,49 @@ for g in G:
   assert all(q) and len(points)>=2 and all(len(s)==2 for s in steps) and stem not in seen,(g['id'],src)
   seen.add(stem)
 stats=f'24 类　·　训练 {len(seen)-48} 题　·　测试 48 题'
-html=read('模板.html').replace('__LAB__',read('演示.js')).replace('__STATS__',stats).replace('__PATH__',str(route)).replace('__NOTES__',read('补遗.html')).replace('__SOURCE__',str(source.relative_to(root))).replace('__DATA__',json.dumps(G,ensure_ascii=False).replace('</script','<\\/script'))
+def reader():
+    """直接排入正文。脚本禁用、被剥离或初始化失败时，保留原生折叠阅读。"""
+    links = ''.join(f'<a href="#read{j}">{j:02}　{g["name"]}</a>' for j,g in enumerate(G,1))
+    order = ' → '.join(f'<a href="#read{k+1}">{k+1:02}</a>' for k in route)
+    yield f'''<div id="reader"><article id="contents"><b>手机阅读模式</b>
+    <p>当前预览未启动脚本。点题型跳转，点题下的文字展开步骤和答案。此模式不保存进度或错题。</p>
+    <strong>零基础从第 09 类开始</strong><div class="order">{order}</div>
+    <h3>按考试优先级</h3><div class="links">{links}<a href="#extra">选做题补遗</a></div></article>'''
+    for j,g in enumerate(G,1):
+        yield f'<h2 id="read{j}">{j:02}　{g["name"]}</h2><small>{g["why"]}</small>'
+        yield f'<p><a href="#test{j}">直接去测试 ↓</a>　<a href="#contents">回目录 ↑</a></p>'
+        yield '<article class="lesson"><h3>概念课</h3>'
+        for k,part in enumerate(g['lesson'],1):
+            yield f'<div class="part"><span class="step">{k}</span>{part}</div>'
+        yield '<h3>热身自测</h3>'
+        for title,answer in g['warm']:
+            yield f'<details><summary>{title}</summary>{answer}</details>'
+        yield '</article>'
+        n=len(g['qs'])-2
+        for k,(src,stem,trans,steps,ans,points,trap) in enumerate(g['qs']):
+            if k==n:
+                yield f'<h3 id="test{j}">独立测试</h3>请先在纸上作答，再展开解析。'
+            label=f'训练 {k+1}' if k<n else f'测试 {k-n+1}'
+            yield f'<article class="exercise"><small>{j:02} · {label}　/　{src}</small><div class="stem">{stem}</div>'
+            if k>=n:
+                yield '<details><summary>完成作答，展开解析与得分点</summary>'
+            yield f'<b>读题翻译</b>　{trans}'
+            for h,body in steps:
+                if k<n:
+                    yield f'<details><summary>{h}</summary>{body}</details>'
+                else:
+                    yield f'<h4>{h}</h4>{body}'
+            if k<n:
+                yield '<details><summary>考场作答与得分点</summary>'
+            yield f'<h4>参考作答（自行推导）</h4>{ans}<h4>建议得分点</h4><ul>'
+            yield ''.join(f'<li>{x}</li>' for x in points)
+            yield f'</ul><aside>本题易错　{trap}</aside></details></article>'
+        pos=route.index(j-1)
+        nxt=f'read{route[pos+1]+1}' if pos+1<len(route) else 'extra'
+        yield f'<p><a href="#{nxt}">零基础下一站 →</a>　<a href="#contents">回目录 ↑</a></p>'
+    yield '<div id="extra">'+re.sub(r'<button.*?</button>','',read('补遗.html'))+'</div><a href="#contents">回目录 ↑</a></div>'
+
+html=read('模板.html').replace('__READER__','\n'.join(reader())).replace('__LAB__',read('演示.js')).replace('__STATS__',stats).replace('__PATH__',str(route)).replace('__NOTES__',read('补遗.html')).replace('__SOURCE__',str(source.relative_to(root))).replace('__DATA__',json.dumps(G,ensure_ascii=False).replace('</script','<\\/script'))
 (root/'题型汇编.html').write_text(html)
 idx=f'''# 大学物理实验｜{stats}
 

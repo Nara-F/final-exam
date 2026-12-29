@@ -5,6 +5,23 @@ const file=name=>require('node:url').pathToFileURL(__dirname+'/'+name).href
  try{
   const p=await b.newPage({offline:true}),errors=[]
   p.on('pageerror',e=>errors.push(String(e)))
+  const preview=await b.newPage({javaScriptEnabled:false,offline:true,viewport:{width:390,height:844},hasTouch:true,isMobile:true})
+  preview.setDefaultTimeout(3000)
+  await preview.goto(file('../题型汇编.html'))
+  const reader=preview.locator('#reader')
+  assert(await reader.isVisible())
+  assert.equal(await reader.locator('.exercise').count(),102)
+  assert.equal(await reader.locator('.lesson').count(),24)
+  assert.equal(await reader.locator('.exercise>details[open]').count(),0)
+  await reader.locator('.links a').first().tap()
+  await reader.locator('a[href="#test1"]').tap()
+  const answer=reader.locator('#test1 + article details').first()
+  await answer.locator('summary').tap()
+  assert(await answer.locator('aside').isVisible())
+  assert(await preview.evaluate(()=>document.documentElement.scrollWidth<=innerWidth))
+  console.log('无脚本预览：24类、102题，触摸跳转及解析通过')
+  await preview.close()
+  if(!process.argv.includes('--html-only')){
   await p.goto(file('速记.html'))
   await p.emulateMedia({media:'print'})
   const gaps=await p.locator('section').evaluateAll(ss=>ss.map(s=>Math.round(s.getBoundingClientRect().bottom-s.lastElementChild.getBoundingClientRect().bottom)))
@@ -12,6 +29,7 @@ const file=name=>require('node:url').pathToFileURL(__dirname+'/'+name).href
   assert(gaps.every(g=>g>=20))
   await p.pdf({path:__dirname+'/../全局总结.pdf',preferCSSPageSize:true,printBackground:true})
   await p.emulateMedia({media:'screen'})
+  }
   p.setDefaultTimeout(3000)
   for(const width of [1366,375]){
    await p.setViewportSize({width,height:840})

@@ -28,9 +28,15 @@ input{accent-color:#09695e}input:checked+span{color:#09695e;text-decoration:line
 @media(max-width:800px){nav.expanded{max-height:none}nav.expanded .path{display:block}nav.expanded .path button{display:inline-block;width:auto}nav{padding:0}header{padding:18px}header a{font-size:14px}.stem,.lesson>div{font-size:16px}}
 .lesson .bar{display:flex;flex-wrap:wrap;gap:5px;align-items:center;background:#eff6f3;padding:8px;border-radius:8px}.bar button{font-size:14px;margin:0}.bar small{margin-right:auto}.lesson [hidden]{display:none}
 .lesson .part{padding-bottom:6px}.lesson .part+.part{border-top:1px dashed #b3d2ca;padding-top:12px}
+main{display:none}html.ready main{display:grid}
+#reader{max-width:820px;margin:auto;padding:14px}#reader .links a{display:block;padding:8px 0;border-bottom:1px solid #dce7e3}
+#reader a{color:#09695e}#reader .order a{display:inline-block;padding:6px}
+#reader h2{margin-top:32px}#reader article{overflow-x:auto}#reader details{padding:12px}
+@media(max-width:800px){html.ready main{display:block}}
 </style>
 <header><a href="全局总结.pdf">速记 PDF ↗</a><small>实验技能　/　八套模拟卷</small><h1>大学物理实验</h1>__STATS__　·　按模拟卷暂排</header>
 <main><nav></nav><section></section></main>
+__READER__
 <script>
 const G=__DATA__, route=__PATH__, nav=document.querySelector('nav'), area=document.querySelector('section')
 const num=i=>String(i+1).padStart(2,'0'), key=(i,j)=>G[i].id+'-'+j
@@ -54,7 +60,7 @@ function menu(){
 }
 function go(id,mode){
  i=id;m=mode;expanded=false;draw()
- history.replaceState(null,'','#'+(i+1)+'-'+m)
+ try{history.replaceState(null,'','#'+(i+1)+'-'+m)}catch{}
  if(innerWidth<=800)nav.scrollIntoView()
  else area.scrollIntoView()
 }
@@ -147,4 +153,6 @@ function draw(){
 const hash=location.hash.match(/^#(\d+)(?:-([0-3]))?$/)
 if(hash&&G[hash[1]-1]){i=hash[1]-1;m=Number(hash[2]||0);expanded=false}
 draw()
+document.documentElement.classList.add('ready')
+document.getElementById('reader').remove()
 </script></html>
