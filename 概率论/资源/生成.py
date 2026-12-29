@@ -20,6 +20,7 @@ for rank,(line,warm) in enumerate(zip(Path('入门课.txt').read_text().splitlin
  code,*parts=line.split('|')
  assert int(code)==rank and len(parts)==7 and len(warm)==2
  assert all(q.count('~')==1 for q in warm)
+ assert len(parts[-1].split('／'))>=3 and all(pair.count('~')==1 for pair in parts[-1].split('／'))
  grid=parts[3].split(';')
  assert all(row.count(',')==grid[0].count(',') for row in grid)
  courses.append([html.escape(t) for t in (*parts,*warm)])
@@ -48,7 +49,7 @@ index='''# 概率论与数理统计 · 资料索引
 
 [零基础带做稿](资源/带做.txt) 按排名编号，a、b 对应每类前两道训练。第 01 类按 b、a 展示，先练矩形再练三角形。每题从读题到检查分五步，可逐步展开或一次看完。
 
-[入门课](资源/入门课.txt) 按题型编号排列，[训练起笔](资源/起笔.txt)按题库 a、b、衔接题排列。例子与热身均为自拟，不计入题量。默认会高数、二进制和基本计算机概念。先预测，再核对推导，最后看条件变化如何影响训练题。第 03 类先用单次记录引入期望与方差，第 09 类再推广到两个变量。
+[入门课](资源/入门课.txt) 按题型编号排列，[训练起笔](资源/起笔.txt)按题库 a、b、衔接题排列。例子与热身均为自拟，不计入题量。默认会高数、二进制和基本计算机概念。正文完整展示示例与推导，再用分步小例说明条件变化。热身题点击后核对，考场速查可单独展开。第 03 类先用单次记录引入期望与方差，第 09 类再推广到两个变量。
 
 每类先训练三题再测试两题。第 3 题为同类衔接训练，详见[衔接题](资源/衔接.txt)。[概念课](资源/概念课.txt)和[演算](资源/演算.txt)按排名对应。建议从 10 → 06 → 03 → 07 → 04 → 09 → 01 → 13 → 12 → 11 → 14 → 02 → 08 → 05 → 15 学习。重复出现的 17A17、17B16、强一16 只选一次。18A七与 17A19 属参数平移，同卷不同独立小问可分列。每类 3+2，合计 45+30。
 

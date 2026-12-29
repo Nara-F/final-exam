@@ -52,7 +52,7 @@ if(document.querySelector('aside,details,.guide,.intro'))throw Error('leak')
 for(let j=2;j<4;j++)change(i+'-'+j,'done')
 if(document.querySelectorAll('.answer input').length!==6)throw Error('test')
 }else{
-if(document.querySelectorAll('.intro details').length!==4||document.querySelectorAll('.intro table').length!==1)throw Error('course '+i)
+if(document.querySelectorAll('.intro details').length!==3||document.querySelectorAll('.follow h4').length<3||!document.querySelector('.predict')||/[¶~]/.test(document.querySelector('.intro').textContent)||document.querySelectorAll('.intro table').length!==1)throw Error('course '+i)
 if(!Array.from(document.querySelectorAll('.guide')).every(g=>g.innerText.includes('落笔前')))throw Error('start '+i)
 if(!i&&!document.querySelector('.intro').textContent.includes('0<y<x<1'))throw Error('math text')
 if(document.querySelectorAll('.guide details').length!==12||document.querySelectorAll('.answer input').length!==9)throw Error('train')

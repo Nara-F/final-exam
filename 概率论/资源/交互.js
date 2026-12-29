@@ -2,14 +2,23 @@ const lessons=LESSONS,route=[10,6,3,7,4,9,1,13,12,11,14,2,8,5,15]
 const training=j=>j<2||j===4
 function course(i,a,b,c){
  const [title,task,reason,rows,question,answer,bridge,...warm]=lessons[i]
- const quiz=warm.map((w,n)=>{const [q,r]=w.split('~');return '<details><summary>'+(n+1)+'　'+q+'</summary><p>'+r+'</p></details>'}).join('')
- return `<div class="intro"><small>零基础路线 · 第 ${route.indexOf(i+1)} 站　/　自拟示例</small>
- <h2>${title}</h2><p>${task}</p>${[1,7].includes(i+1)?examplePlot(i+1):''}
- <p>${reason}</p><div class="scroll">${tab(rows)}</div>
- <details class="try"><summary>先自己试一步　${question}</summary><p>${answer}</p></details>
- <p class="transfer"><b>换到考题</b>　${bridge.split('／').join('</p><p class="transfer">')}</p>${[1,7].includes(i+1)?'':examplePlot(i+1)}
+ const paragraphs=s=>s.split('¶').map(t=>'<p>'+t+'</p>').join('')
+ const n=i+1
+ const table='<div class="scroll">'+tab(rows)+'</div>'
+ const readFirst=[4,9,10,14].includes(n)
+ const follow=bridge.split('／').map((pair,j)=>{
+   const [heading,body]=pair.split('~')
+   return '<div class="follow"><h4>'+heading+'</h4>'+paragraphs(body)+(n===11&&j===1?examplePlot(n):'')+'</div>'
+ }).join('')
+ const quiz=warm.map((w,j)=>{const [q,r]=w.split('~');return '<details><summary>'+(j+1)+'　'+q+'</summary><p>'+r+'</p></details>'}).join('')
+ return `<div class="intro"><small>零基础路线 · 第 ${route.indexOf(n)+1} 站　/　自拟示例</small>
+ <h2>${title}</h2>${paragraphs(task)}${[1,7].includes(n)?examplePlot(n):''}
+ ${readFirst?table:''}${paragraphs(reason)}${readFirst?'':table}
+ <div class="predict"><b>先想一步</b><p>${question}</p></div>
+ ${paragraphs(answer)}${[5,8,15].includes(n)?examplePlot(n):''}
+ ${follow}
  <details><summary>考场速查 · 识别、列式与易错点</summary><p>${a}</p><p>${b}</p><p>${c}</p></details>
- <h2>热身自测</h2>${quiz}</div>`
+ <h2>热身自测</h2><small>先自己作答，再点题目核对。</small>${quiz}</div>`
 }
 function examplePlot(n){
  const line='<path d="M30 12V122H299" fill="none" stroke="#23494a" stroke-width="2"/>'
@@ -40,5 +49,11 @@ return ''
 function sync(g){g.querySelector('button').textContent=g.querySelector('details:not([open])')?'全部展开':'全部收起'}
 app.addEventListener('toggle',e=>{const g=e.target.closest('.guide');if(g)sync(g)},true)
 function walk(lines,i,j){
-return '<div class="guide"><div><strong>读题翻译</strong><button onclick="let g=this.closest(\'.guide\'),v=!!g.querySelector(\'details:not([open])\');g.querySelectorAll(\'details\').forEach(d=>d.open=v);sync(g)">全部展开</button></div><p>'+lines[0]+'</p>'+figure(i,j)+'<p><b>落笔前</b>　'+lines[1]+'</p>'+lines.slice(2).map(([name,reason,result],r)=>'<details><summary>'+(r+1)+'　'+name+'</summary><p>'+reason+'</p><b>'+result+'</b>'+(r<3?'<p><button onclick="this.closest(\'details\').nextElementSibling.open=true">继续下一步 ↓</button></p>':'')+'</details>').join('')+'</div>'
+// 题面给出的数据先展示，推导出的表格和拒绝域跟随对应步骤。
+const key=(i+1)+'-'+j
+const stage={'4-0':2,'6-0':2,'9-4':0,'10-1':1,'5-0':3,'5-1':3,'5-4':3,'15-0':3,'15-1':3,'15-4':1}[key]
+const diagram=figure(i,j)
+const given=key==='4-0'?tab('X／Y,0,1,行和;0,?,?,?;1,?,?,1/4;列和,?,?,1'):stage===undefined?diagram:''
+
+return '<div class="guide"><div><strong>读题翻译</strong><button onclick="let g=this.closest(\'.guide\'),v=!!g.querySelector(\'details:not([open])\');g.querySelectorAll(\'details\').forEach(d=>d.open=v);sync(g)">全部展开</button></div><p>'+lines[0]+'</p>'+given+'<p><b>落笔前</b>　'+lines[1]+'</p>'+lines.slice(2).map(([name,reason,result],r)=>'<details><summary>'+(r+1)+'　'+name+'</summary><p>'+reason+'</p><b>'+result+'</b>'+(stage===r?diagram:'')+(r<3?'<p><button onclick="this.closest(\'details\').nextElementSibling.open=true">继续下一步 ↓</button></p>':'')+'</details>').join('')+'</div>'
 }
