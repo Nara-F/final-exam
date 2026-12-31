@@ -836,19 +836,32 @@ details[open]>summary { margin-bottom:12px }
 .type-grid { grid-template-columns:repeat(auto-fit,minmax(min(100%,275px),1fr)) }
 .type-card.big5,.type-card.obj4 {border-top:1px solid var(--border)}
 @media(max-width:640px){.hero {padding:16px}}
+
+body{background:#f4f5ef;font:17px/1.8 system-ui}
+.topbar{max-width:966px;width:92%;margin:24px auto 0;background:#103f40;border-radius:18px}
+.topbar-inner{padding:22px 26px}.brand{display:block}.brand h1{font-size:29px}.nav-btn{text-decoration:none}
+.card,.type-card{border-radius:16px;min-width:0}
+.roadmap-card,.starter{background:#deede5;padding:14px 18px;border:0;border-radius:12px}
+.starter{margin-top:12px}
+.lesson-intro,.step-detail,.step-why,.prob-stem,.exam-answer-body,.test-steps,.warmup-q,.warmup-a,.guide-box li,.concept-table td,.trans-table td{font-size:16px;line-height:1.8}
+.prob-card{max-width:810px;margin:18px auto}
+.type-head,.type-switcher,.mode-tabs{flex-wrap:wrap}
+.prob-head>div,.guide-box,.step-item,.type-banner>div{min-width:0!important}
+.katex:not(.katex-display .katex){max-width:100%;overflow-x:auto;display:inline-block;vertical-align:middle}
+@media(max-width:640px){.topbar-inner{padding:16px}.nav-actions{gap:6px}.nav-btn{font-size:14px;padding:6px 9px}.guide-grid,.warmup-grid{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
   <header class="topbar">
     <div class="topbar-inner">
       <div class="brand" id="brandHome">
-        <span class="brand-badge">离散数学</span>
-        <h1>期末题型汇编 · 零基础带做与独立测试</h1>
+        <small>离散数学　/　离线题库</small>
+        <h1 id="pageTitle">按优先级练习</h1><div id="totals"></div>
       </div>
       <div class="nav-actions">
         <button class="nav-btn active" id="navHome">题型目录</button>
         <button class="nav-btn" id="navWrong">错题本 <span class="nav-pill-count" id="wrongBadge">0</span></button>
-        <button class="nav-btn" id="navReset">重置进度</button>
+        <a class="nav-btn" href="全局总结.pdf">速记 PDF ↗</a><button class="nav-btn" id="navReset">重置进度</button>
       </div>
     </div>
   </header>
@@ -857,6 +870,7 @@ details[open]>summary { margin-bottom:12px }
 
   <script src="./资源/katex/katex.min.js"></script>
   <script src="./资源/katex/contrib/auto-render.min.js"></script>
+  <script src="./资源/起步.js"></script>
   <script src="./资源/data.js"></script>
   <script>
   (function () {
@@ -940,6 +954,8 @@ details[open]>summary { margin-bottom:12px }
 
     function updateNavBadges() {
       const s = countStats();
+      document.getElementById("pageTitle").textContent = route.view==="type" ? route.typeId+" · "+(route.mode==="train"?"训练":"测试") : route.view==="wrong"?"错题本":"按优先级练习";
+      document.getElementById("totals").textContent = "已完成 "+(s.doneTrain+s.doneTest)+" / "+(s.totalTrain+s.totalTest);
       $wrongBadge.textContent = String(s.wrongCount);
       $navHome.classList.toggle("active", route.view === "home");
       $navWrong.classList.toggle("active", route.view === "wrong");
@@ -967,7 +983,7 @@ details[open]>summary { margin-bottom:12px }
           const isDone = ts.trDone === ts.trTotal && ts.trTotal > 0;
           return `${idx > 0 ? '<span class="z-arrow">→</span>' : ''}
             <button class="z-pill ${isDone ? 'done-pill' : ''}" data-go-type="${tid}" data-go-mode="train" title="点击进入 ${tid} 零基础训练">
-              第${t.zeroOrder}步 · ${tid}（排#${t.rank}）${isDone ? ' ✓' : ''}
+              ${tid}${isDone ? ' ✓' : ''}
             </button>`;
         }).join("");
         return `<div class="stage-box">
@@ -984,11 +1000,11 @@ details[open]>summary { margin-bottom:12px }
         return `<article class="type-card ${cls}">
           <div>
             <div class="type-head">
-              <span class="rank-badge">重要性第 ${t.rank} 名 · ${t.id}</span>
+              <span class="rank-badge">${t.id}</span>
               <span class="zero-badge">零基础第 ${t.zeroOrder} 步</span>
             </div>
             <h4 class="type-name">${t.name}</h4>
-            <div class="tag-row">${tags}</div>
+
             <p class="rank-reason"><strong>排序依据：</strong>${t.rankReason}</p>
           </div>
           <div>
@@ -998,34 +1014,16 @@ details[open]>summary { margin-bottom:12px }
             </div>
             <div class="prog-bar"><div class="prog-fill" style="width:${ts.pct}%"></div></div>
             <div class="card-actions">
-              <button class="btn btn-primary" data-go-type="${t.id}" data-go-mode="train">零基础训练 (${t.train.length}题)</button>
-              <button class="btn btn-accent" data-go-type="${t.id}" data-go-mode="test">独立测试 (${t.test.length}题)</button>
+              <button class="btn btn-primary" data-go-type="${t.id}" data-go-mode="train">训练 ${t.train.length}</button>
+              <button class="btn btn-accent" data-go-type="${t.id}" data-go-mode="test">测试 ${t.test.length}</button>
             </div>
           </div>
         </article>`;
       }).join("");
 
       $app.innerHTML = `
-        <section class="card hero">
-          <div class="hero-top">
-            <div>
-              <h2>《离散数学》期末冲刺题型汇编（离线版）</h2>
-              <p>${escapeHtml(DATA.meta.course)}</p>
-              <p><strong>试卷结构：</strong>${escapeHtml(DATA.meta.examFormat)}</p>
-            </div>
-            <div class="hero-stats">
-              <div class="stat-box"><div class="stat-num">${doneAll}/${totalAll}</div><div class="stat-label">总完成进度 (${pctAll}%)</div></div>
-              <div class="stat-box"><div class="stat-num">${s.doneTrain}/${s.totalTrain}</div><div class="stat-label">训练已掌握</div></div>
-              <div class="stat-box"><div class="stat-num">${s.doneTest}/${s.totalTest}</div><div class="stat-label">测试已交卷</div></div>
-              <div class="stat-box"><div class="stat-num">${s.wrongCount}</div><div class="stat-label">已标错题</div></div>
-            </div>
-          </div>
-          <div class="convention-strip">
-            ${DATA.meta.conventions.map(c => `<div>📌 ${escapeHtml(c)}</div>`).join("")}
-          </div>
-        </section>
-
-        <details class="card roadmap-card" id="zeroRoadmap"><summary>零基础建议学习顺序 · 4 个阶段，9 类题</summary>
+        <small>${escapeHtml(DATA.meta.examFormat)}。进度保存在本浏览器。</small>
+        <details class="card roadmap-card" id="zeroRoadmap"><summary>零基础建议学习顺序　T7 → T1 → T2 → T6 → T4 → T8 → T3 → T9 → T5</summary>
           <div class="roadmap-header">
             
             <span class="roadmap-sub">目录仍按考试重要性升序排列；若基础薄弱，建议按下方 1→9 步依次点击进入训练</span>
@@ -1034,7 +1032,7 @@ details[open]>summary { margin-bottom:12px }
         </details>
 
         <div class="section-title">
-          <h3>📋 考试重要性排名目录（第 1 名 → 第 9 名）</h3>
+          <h3>题型目录</h3>
           <span style="font-size:13px;color:#475569">T1–T5 对应黑板必考五大解答/证明题（约 50 分）；T6–T9 对应客观题四大板块（50 分）</span>
         </div>
         <section class="type-grid">${cardsHtml}</section>
@@ -1057,7 +1055,7 @@ details[open]>summary { margin-bottom:12px }
 
       const switcherHtml = DATA.types.map(item => `
         <button class="sw-chip ${item.id === t.id ? 'active' : ''}" data-switch-type="${item.id}">
-          #${item.rank} ${item.id}
+          ${item.id}
         </button>`).join("");
 
       let bodyHtml = "";
@@ -1073,15 +1071,15 @@ details[open]>summary { margin-bottom:12px }
           <div class="type-banner">
             <div style="flex:1;min-width:260px">
               <div class="type-head" style="justify-content:flex-start;gap:8px">
-                <span class="rank-badge">重要性第 ${t.rank} 名 · ${t.id}</span>
+                <span class="rank-badge">${t.id}</span>
                 <span class="zero-badge">零基础第 ${t.zeroOrder} 步 · ${escapeHtml(t.zeroStage)}</span>
               </div>
               <h2>${t.name}</h2>
               <p class="rank-reason"><strong>排名依据：</strong>${t.rankReason}</p>
             </div>
             <div class="mode-tabs" role="tablist">
-              <button class="mode-tab ${isTrain ? 'active-train' : ''}" id="tabTrain">零基础训练 (${t.train.length}题)</button>
-              <button class="mode-tab ${!isTrain ? 'active-test' : ''}" id="tabTest">独立测试 (${t.test.length}题)</button>
+              <button class="mode-tab ${isTrain ? 'active-train' : ''}" id="tabTrain">训练 ${t.train.length}</button>
+              <button class="mode-tab ${!isTrain ? 'active-test' : ''}" id="tabTest">测试 ${t.test.length}</button>
             </div>
           </div>
         </section>
@@ -1110,6 +1108,9 @@ details[open]>summary { margin-bottom:12px }
 
     function renderConceptAndGuide(t) {
       const cl = t.conceptLesson;
+      const [lesson,question,result] = window.starts[t.rank-1];
+      const prior = [7,7,8,6,9,7,0,0,6][t.rank-1];
+      const topic = ['联结词和真值表','蕴含与否定','点、边与连通','关系与函数','单位元和逆元','量词','','','关系复合'][t.rank-1];
       const ths = cl.table.headers.map(h => `<th>${h}</th>`).join("");
       const trs = cl.table.rows.map(row => `<tr>${row.map(cell => `<td>${cell}</td>`).join("")}</tr>`).join("");
       const dtItems = cl.decisionTree.map(d => `<li>${d}</li>`).join("");
@@ -1129,22 +1130,27 @@ details[open]>summary { margin-bottom:12px }
       return `
         <section class="card lesson-card" id="conceptLessonSection">
           <span class="lesson-kicker">① 零基础前置概念课（先看懂再做题）</span>
-          <p class="lesson-intro">${cl.intro}</p>
+          ${prior ? `<p>直接进入时若不熟悉${topic}，先读 <button class="btn btn-sm" data-switch-type="T${prior}">T${prior} 概念课</button></p>` : ''}
+          <div class="lesson-intro">${cl.intro}</div>
+          ${t.rank===7?`<div class="table-wrap">${cl.visual}</div>`:''}
+          <p>${lesson}</p>
+          <b>换一步试试</b>　${question}
+          <details class="starter"><summary>核对预测</summary>${result}</details>
           <div class="table-wrap">
             <table class="concept-table">
               <thead><tr>${ths}</tr></thead>
               <tbody>${trs}</tbody>
             </table>
           </div>
-          ${cl.visual ? `<div class="table-wrap" style="border:none">${cl.visual}</div>` : ""}
+          ${cl.visual && t.rank!==7 ? `<div class="table-wrap" style="border:none">${cl.visual}</div>` : ""}
           <div class="decision-box">
-            <h4>⚡ 3 秒选法决策树</h4>
+            <h4>怎样选方法</h4>
             <ul>${dtItems}</ul>
           </div>
         </section>
 
         <section class="card" id="warmupSection">
-          <span class="lesson-kicker" style="background:#f0fdfa;color:#0f766e">② 10 秒热身自测（先自己口答，再点开核对）</span>
+          <span class="lesson-kicker" style="background:#f0fdfa;color:#0f766e">② 热身自测（先自己口答，再点开核对）</span>
           <div class="warmup-grid">${warmupsHtml}</div>
         </section>
 
@@ -1152,19 +1158,19 @@ details[open]>summary { margin-bottom:12px }
           <span class="lesson-kicker" style="background:#f5f3ff;color:#6d28d9">③ 考场速查卡（识别 · 条件 · 步骤 · 陷阱）</span>
           <div class="guide-grid">
             <div class="guide-box">
-              <h4>🔍 识别信号</h4>
+              <h4>识别信号</h4>
               <ul>${t.signals.map(s => `<li>${s}</li>`).join("")}</ul>
             </div>
             <div class="guide-box">
-              <h4>📐 适用条件与考场口径</h4>
+              <h4>适用条件与考场口径</h4>
               <p style="margin:0;font-size:13.3px">${t.conditions}</p>
             </div>
             <div class="guide-box">
-              <h4>🧭 标准解题步骤</h4>
+              <h4>标准解题步骤</h4>
               <ol>${t.template.map(s => `<li>${s}</li>`).join("")}</ol>
             </div>
             <div class="guide-box pitfall-box">
-              <h4>⚠️ 本题型高频陷阱</h4>
+              <h4>本题型高频陷阱</h4>
               <ul>${t.pitfalls.map(s => `<li>${s}</li>`).join("")}</ul>
             </div>
           </div>
@@ -1203,7 +1209,7 @@ details[open]>summary { margin-bottom:12px }
         const stepsHtml = q.walkthrough.map((st, sIdx) => `
           <div class="step-item ${sIdx < rev ? 'revealed' : ''}" data-step-item="${q.id}" data-step-idx="${sIdx}">
             <div class="step-item-title">${st.title}</div>
-            <div class="step-why">💡 <strong>为什么这样做：</strong>${st.why}</div>
+            <div class="step-why"><strong>为什么这样做：</strong>${st.why}</div>
             <div class="step-detail">${st.detail}</div>
           </div>`).join("");
 
@@ -1212,8 +1218,8 @@ details[open]>summary { margin-bottom:12px }
             <div>
               <h3 class="prob-title">${q.title}</h3>
               <div class="prob-meta">
-                <span>📚 ${escapeHtml(q.source)}</span>
-                <span>✅ ${escapeHtml(q.answerOrigin)}</span>
+                <span>${escapeHtml(q.source)}</span>
+                <span>${escapeHtml(q.answerOrigin)}</span>
               </div>
             </div>
             <div class="prob-actions">
@@ -1230,6 +1236,7 @@ details[open]>summary { margin-bottom:12px }
           ${q.svg ? `<div class="svg-wrap">${q.svg}</div>` : ""}
           <div class="prob-stem">${q.stem}</div>
 
+          <p class="starter"><strong>动笔预测</strong>　${window.predict[t.rank-1][qIdx]} 写下判断，再逐步核对。</p>
           <div class="elem-label"><span>① 读题翻译（把中文条件拆成数学符号与审题线索）</span></div>
           <div class="table-wrap">
             <table class="trans-table">
@@ -1239,9 +1246,10 @@ details[open]>summary { margin-bottom:12px }
           </div>
 
           <div class="elem-label">
-            <span>② 按题定制分步带做（零跳步演算）</span>
+            <span>② 分步带做</span>
             <span class="step-progress-pill" data-step-pill="${q.id}">已展开 ${rev} / ${totalSteps} 步</span>
           </div>
+
           <div class="step-toolbar">
             <button class="btn btn-primary btn-sm" data-next-step="${q.id}" ${rev >= totalSteps ? 'disabled' : ''}>
               显示下一步 (${Math.min(rev + 1, totalSteps)}/${totalSteps})
@@ -1256,14 +1264,14 @@ details[open]>summary { margin-bottom:12px }
           <div class="step-list">${stepsHtml}</div>
 
           <div class="exam-answer-box ${examOpen ? 'open' : ''}" data-exam-panel="${q.id}">
-            <div class="exam-answer-title">③ 考场标准作答（直接可抄卷的完整规范格式）</div>
+            <div class="exam-answer-title">③ 考场标准作答</div>
             <div class="exam-answer-body">${q.examAnswer}</div>
             <div class="rubric-box">
               <h5>④ 逐条核对建议得分点（点击勾选自检）</h5>
               ${renderRubricList(q.id, q.rubric)}
             </div>
             <div class="pitfall-mini">
-              <strong>⚠️ 本题专属避坑：</strong>
+              <strong>本题专属避坑：</strong>
               <ul>${q.pitfalls.map(p => `<li>${p}</li>`).join("")}</ul>
             </div>
           </div>
@@ -1425,7 +1433,7 @@ details[open]>summary { margin-bottom:12px }
     }
 
     function renderTestBody(t) {
-      const probsHtml = t.test.map(q => {
+      const probsHtml = t.test.map((q, index) => {
         const isSub = !!state.submitted[q.id];
         const isWrong = !!state.wrong[q.id];
         const fb = isSub ? evaluateObjective(q) : null;
@@ -1433,18 +1441,18 @@ details[open]>summary { margin-bottom:12px }
         const solHtml = isSub ? `
           <div class="test-solution" data-test-solution="${q.id}">
             ${fb ? `<div class="auto-feedback ${fb.cls}">${fb.text}</div>` : ""}
-            <div class="exam-answer-title">✅ 参考答案与解析</div>
+            <div class="exam-answer-title">参考答案与解析</div>
             <div class="exam-answer-body"><strong>参考答案：</strong>${q.answer}</div>
             <div class="test-steps">
               <strong>关键步骤：</strong>
               <ol>${q.steps.map(st => `<li>${st}</li>`).join("")}</ol>
             </div>
             <div class="rubric-box">
-              <h5>逐条核对得分点（点击勾选自检）</h5>
+              <h5>逐条核对建议得分点（点击勾选自检）</h5>
               ${renderRubricList(q.id, q.rubric)}
             </div>
             <div class="pitfall-mini">
-              <strong>⚠️ 易错提醒：</strong>
+              <strong>易错提醒：</strong>
               <ul>${q.pitfalls.map(p => `<li>${p}</li>`).join("")}</ul>
             </div>
           </div>` : "";
@@ -1452,10 +1460,10 @@ details[open]>summary { margin-bottom:12px }
         return `<article class="card prob-card test-card" id="prob-${q.id}" data-prob-card="${q.id}">
           <div class="prob-head">
             <div>
-              <h3 class="prob-title">${q.title}</h3>
+              <h3 class="prob-title">${isSub ? q.title : '测试 ' + (index+1)}</h3>
               <div class="prob-meta">
-                <span>📚 ${escapeHtml(q.source)}</span>
-                <span>✅ ${escapeHtml(q.answerOrigin)}</span>
+                <span>${escapeHtml(q.source)}</span>
+                ${isSub ? escapeHtml(q.answerOrigin) : ''}
               </div>
             </div>
             <div class="prob-actions">
@@ -1478,7 +1486,7 @@ details[open]>summary { margin-bottom:12px }
 
       return `
         <section class="card test-banner" id="testIsolationBanner">
-          <h3>📝 独立测试模式（无提示闭卷自测）</h3>
+          <h3>独立测试模式（无提示闭卷自测）</h3>
           <p>为检验真实掌握度，概念课、热身自测、考场速查卡及所有解析均已完全隐藏。请独立作答后点击「交卷核对」逐条检查得分点。</p>
         </section>
         ${probsHtml}
@@ -1600,7 +1608,7 @@ details[open]>summary { margin-bottom:12px }
 
       if (items.length === 0) {
         $app.innerHTML = `<section class="card" style="text-align:center;padding:38px 20px">
-          <h3 style="margin:0 0 8px">🎉 错题本目前为空</h3>
+          <h3 style="margin:0 0 8px">错题本目前为空</h3>
           <p style="color:#475569;margin:0 0 16px">在训练题或测试题右上角点击「☆ 标记错题」，即可在此集中复盘。</p>
           <button class="btn btn-primary" id="backHomeEmpty">返回题型目录</button>
         </section>`;
@@ -1610,7 +1618,7 @@ details[open]>summary { margin-bottom:12px }
 
       $app.innerHTML = `
         <section class="card">
-          <h2 style="margin:0 0 6px">📕 我的错题本（共 ${items.length} 题）</h2>
+          <h2 style="margin:0 0 6px">我的错题本（共 ${items.length} 题）</h2>
           <p style="margin:0;font-size:13.5px;color:#475569">点击题目右侧按钮可直接跳回原题（训练题保留零基础带做，测试题可重做核对）。</p>
         </section>
         ${items.map(({ t, q, mode }) => `
@@ -1622,7 +1630,7 @@ details[open]>summary { margin-bottom:12px }
                   <span class="tag">${mode === 'train' ? '训练集' : '测试集'}</span>
                 </div>
                 <h4 class="prob-title">${q.title}</h4>
-                <div class="prob-meta"><span>📚 ${escapeHtml(q.source)}</span></div>
+                <div class="prob-meta"><span>${escapeHtml(q.source)}</span></div>
               </div>
               <div class="prob-actions">
                 <button class="btn btn-primary btn-sm" data-jump-type="${t.id}" data-jump-mode="${mode}" data-jump-prob="${q.id}">跳回重练</button>

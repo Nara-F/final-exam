@@ -1,4 +1,4 @@
-const lessons=LESSONS,route=[10,6,3,7,4,9,1,13,12,11,14,2,8,5,15]
+const lessons=LESSONS,route=[10,6,3,7,4,9,1,13,12,11,14,2,8,5,15,16,17]
 const training=j=>j<2||j===4
 function course(i,a,b,c){
  const [title,task,reason,rows,question,answer,bridge,...warm]=lessons[i]
@@ -34,6 +34,9 @@ function tab(s){return '<table>'+s.split(';').map((row,i)=>'<tr>'+row.split(',')
 function svg(body,label){return '<figure><svg viewBox="0 0 320 155" role="img" aria-label="'+label+'">'+body+'</svg><figcaption>'+label+'</figcaption></figure>'}
 function figure(i,j){
 let k=(i+1)+'-'+j
+if(k==='7-5')return tab('区间,F(x);x&lt;−1,0;−1≤x&lt;0,a+x/2;0≤x≤1,b+cx²;x&gt;1,1')
+if(k==='17-1')return svg('<path d="M95 130V10M80 120H230M95 120L205 10" fill="none" stroke="#11685b" stroke-width="2"/><text x="105" y="58">x＜y</text><text x="165" y="100">x＞y</text><text x="210" y="25">x=y</text>','沿对角线交换坐标，观察两侧区域如何对应。')
+if(k==='16-1')return tab('等尾区间,左侧,中央,右侧;面积,?,0.90,?')
 const tables={'4-0':'X／Y,0,1,行和;0,5/8,1/8,3/4;1,1/8,1/8,1/4;列和,3/4,1/4,1','4-1':'Y／X,0,1;0,1/3,b;1,a,1/6','4-4':'X／Y,0,1;0,0.3,0.2;1,0.1,0.4','4-2':'X／Y,−1,0,1;−1,0,0.2,0.2;1,0.3,0.2,0.1','9-1':'X／Y,−1,0,1;0,0.1,0.2,0.1;1,0.1,0.2,0.3','9-4':'X／Y,−1,0,1;−1,1/8,0,1/8;0,0,1/2,0;1,1/8,0,1/8','6-0':'人群,患病,健康;男,200,3800;女,10,3990','10-1':'A／B,发生,不发生;发生,0,0.3;不发生,0.4,0.3'}
 if(tables[k])return tab(tables[k])+(k==='4-4'?tab('独立硬币,反面,正面;反面,1/4,1/4;正面,1/4,1/4'):'')
 if(!training(j))return ''

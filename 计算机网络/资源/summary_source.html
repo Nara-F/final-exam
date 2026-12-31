@@ -213,6 +213,9 @@ th {background:#edf5f0;color:#11685b}
 .t-card {padding:8px;margin-bottom:8px}
 table {font-size:7.35pt}
 .svg-mini svg {max-height:195px}
+.t-card,.t-card.is-draw {border:0;border-top:1px solid #a1bcb6;border-radius:0;background:white}
+.t-body p>b:first-child,.t-card .t-title {color:#11685b}
+.pill.top,.pill.mid,.pill.blk {background:#113d42;border-radius:0}
 </style>
 </head>
 <body>
@@ -221,28 +224,28 @@ table {font-size:7.35pt}
 <div class="page">
   <div class="banner">
     <div>
-      <h1>计算机网络 · 期末全局总结（考前速记）</h1>
-      <div style="font-size:7.4pt;margin-top:1.5px;">上海大学 08305095 · 对齐最新课堂划重点（S15 红字=大题）· 3类🎨必考画图 · 15词必背默写</div>
+      <h1>计算机网络　考前速记</h1>
+      <div style="font-size:7.4pt;margin-top:1.5px;">上海大学 08305095 · 对齐最新课堂划重点（S15 红字=大题）· 3类必考画图 · 15词必背默写</div>
     </div>
     <div class="meta">
-      与题型汇编 HTML No.1~No.17 全一致<br>
+      第 2 页查协议与默写，第 3–6 页查解法<br>
       No.1–14 红字大题 | No.15–17 黑字客观/小题
     </div>
   </div>
 
-  <div class="sec-h">一、17 类核心题型优先级速览（No.1–14 全部为 S15 红字大题，醒目标注 🎨必考画图 / 📊图表拓扑）</div>
+  <div class="sec-h">01–17　复习顺序与画图要求</div>
   <table>
-    <tr><th style="width:32px;">排名</th><th>题型名称（与题型汇编 HTML 完全一致）</th><th style="width:88px;">考情 / 画图标记</th><th style="width:118px;">S15 划重点与真题证据</th></tr>
-    <tr><td><b>No.1</b></td><td>子网划分、CIDR 变长前缀分配（VLSM）与路由聚合</td><td><span class="tag-red">红字大题</span><span class="tag-chart">📊拓扑</span></td><td>第4章-3红；2017卷14分</td></tr>
+    <tr><th style="width:32px;">排名</th><th>题型与任务</th><th style="width:88px;">考情 / 画图标记</th><th style="width:118px;">S15 划重点与真题证据</th></tr>
+    <tr><td><b>No.1</b></td><td>子网划分、CIDR 变长前缀分配（VLSM）与路由聚合</td><td><span class="tag-red">红字大题</span><span class="tag-chart">拓扑</span></td><td>第4章-3红；2017卷14分</td></tr>
     <tr><td><b>No.2</b></td><td>IP 数据报分片操作（含协议字段值、TCP/UDP 封装与二次分片）</td><td><span class="tag-red">红字大题</span></td><td>第4章-4红；大纲3行详述</td></tr>
-    <tr><td><b>No.3</b></td><td>TCP 拥塞控制曲线绘制、cwnd/ssthresh 与阶段判定</td><td><span class="tag-red">红字大题</span><span class="tag-draw">🎨画图</span></td><td>第5章-6红；2017卷6分图</td></tr>
-    <tr><td><b>No.4</b></td><td>TCP 连接建立/传送/释放时序（SYN/ACK/FIN/seq/ack）与滑动窗口</td><td><span class="tag-red">红字大题</span><span class="tag-draw">🎨画图</span></td><td>第5章-3、5红；作业4×3</td></tr>
-    <tr><td><b>No.5</b></td><td>以太网交换机（VLAN）与透明网桥自学习转发表、转发/丢弃</td><td><span class="tag-red">红字大题</span><span class="tag-chart">📊图表</span></td><td>第3章-6红；2017卷8分</td></tr>
+    <tr><td><b>No.3</b></td><td>TCP 拥塞控制曲线绘制、cwnd/ssthresh 与阶段判定</td><td><span class="tag-red">红字大题</span><span class="tag-draw">画图</span></td><td>第5章-6红；2017卷6分图</td></tr>
+    <tr><td><b>No.4</b></td><td>TCP 连接建立/传送/释放时序（SYN/ACK/FIN/seq/ack）与滑动窗口</td><td><span class="tag-red">红字大题</span><span class="tag-draw">画图</span></td><td>第5章-3、5红；作业4×3</td></tr>
+    <tr><td><b>No.5</b></td><td>以太网交换机（VLAN）与透明网桥自学习转发表、转发/丢弃</td><td><span class="tag-red">红字大题</span><span class="tag-chart">图表</span></td><td>第3章-6红；2017卷8分</td></tr>
     <tr><td><b>No.6</b></td><td>CRC 循环冗余校验码计算与传输差错判定</td><td><span class="tag-red">红字大题</span></td><td>第3章-2红；2017卷6分</td></tr>
-    <tr><td><b>No.7</b></td><td>模拟带通调制（AM/FM/绝对PM/相对PM）与数字基带编码波形图</td><td><span class="tag-red">红字大题</span><span class="tag-draw">🎨画图</span></td><td>第2章-5红；2017卷6分图</td></tr>
-    <tr><td><b>No.8</b></td><td>RIP 距离向量路由表更新算法（含 RIP/OSPF/BGP 对比）</td><td><span class="tag-red">红字大题</span><span class="tag-chart">📊图表</span></td><td>第4章-6红；2017卷5分</td></tr>
+    <tr><td><b>No.7</b></td><td>模拟带通调制（AM/FM/绝对PM/相对PM）与数字基带编码波形图</td><td><span class="tag-red">红字大题</span><span class="tag-draw">画图</span></td><td>第2章-5红；2017卷6分图</td></tr>
+    <tr><td><b>No.8</b></td><td>RIP 距离向量路由表更新算法（含 RIP/OSPF/BGP 对比）</td><td><span class="tag-red">红字大题</span><span class="tag-chart">图表</span></td><td>第4章-6红；2017卷5分</td></tr>
     <tr><td><b>No.9</b></td><td>路由器转发过程（按位与及最长前缀匹配确定下一跳）</td><td><span class="tag-red">红字大题</span></td><td>第4章-2红；2017卷4分</td></tr>
-    <tr><td><b>No.10</b></td><td>ARP 协议与跨路由转发（IP 地址与 MAC 地址逐跳变化及缓存）</td><td><span class="tag-red">红字大题</span><span class="tag-chart">📊拓扑</span></td><td>第4章-5红；新增独立专项</td></tr>
+    <tr><td><b>No.10</b></td><td>ARP 协议与跨路由转发（IP 地址与 MAC 地址逐跳变化及缓存）</td><td><span class="tag-red">红字大题</span><span class="tag-chart">拓扑</span></td><td>第4章-5红；新增独立专项</td></tr>
     <tr><td><b>No.11</b></td><td>CDMA 码片内积运算解码发送站与发送比特（含分组/合成）</td><td><span class="tag-red">红字大题</span></td><td>第2章-6红(板书)；2017卷4分</td></tr>
     <tr><td><b>No.12</b></td><td>发送/传播时延计算及 CSMA/CD 争用期、有效帧长与退避时间</td><td><span class="tag-red">红字大题</span></td><td>第2章-4 &amp; 第3章-4双红</td></tr>
     <tr><td><b>No.13</b></td><td>码元速率、数据速率、奈奎斯特定理与香农公式极限计算</td><td><span class="tag-red">红字大题</span></td><td>第2章-1红；2017卷2.5分</td></tr>
@@ -279,7 +282,7 @@ table {font-size:7.35pt}
       <ul class="compact">
         <li><b>协议三要素</b>：<b>语法</b>（格式）、<b>语义</b>（动作含义）、<b>同步</b>（时序）。<b>协议水平</b>（对等层），<b>服务垂直</b>（下层经逻辑接口 <b>SAP</b> 向上提供）。</li>
         <li><b>PDU vs SDU</b>：<b>PDU（协议数据单元）</b>= 对等层传送单位；<b>SDU（服务数据单元）</b>= 相邻层经接口交换单位（可多 SDU 合 1 PDU 或 1 拆多）。</li>
-        <li><b>五层栈</b>：物理(比特)→链路(帧)→网络(分组/IP报)→运输(TCP段/UDP报)→应用(报文)；OSI多会话层/表示层。分层好处：各层独立、灵活、可分割、易维护、促标准化。</li>
+        <li><b>五层栈</b>：物理(比特)→链路(帧)→网络(分组/IP报)→运输(TCP段/UDP报)→应用(报文)；OSI 上三层应用、表示、会话合为五层栈的应用层；TCP/IP 四层再合并底两层为网络接口层。</li>
         <li><b>三种交换</b>：电路(独占时延稳)、报文(整报转发延迟大)、<b>分组交换</b>(流水线共享带宽，最适突发)。</li>
       </ul>
     </div>
@@ -296,12 +299,12 @@ table {font-size:7.35pt}
 
   <div class="grid2">
     <div class="box" style="padding:3px 5px;">
-      <b>🎨 数字编码波形约定速查（示例 0110，PPT02/作业1）</b>
+      <b> 数字编码波形约定速查（示例 0110，PPT02/作业1）</b>
       <div class="svg-mini"><svg viewBox="0 0 284 296" class="cn-svg" role="img" aria-label="0110 编码波形图" xmlns="http://www.w3.org/2000/svg"><rect x="0" y="0" width="284" height="296" rx="8" fill="#ffffff" stroke="#e2e8f0"/><line x1="88" y1="22" x2="88" y2="286" stroke="#cbd5e1" stroke-dasharray="3,3" stroke-width="1"/><line x1="110.0" y1="28" x2="110.0" y2="286" stroke="#f1f5f9" stroke-width="1"/><text x="110.0" y="20" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">0</text><line x1="132" y1="22" x2="132" y2="286" stroke="#cbd5e1" stroke-dasharray="3,3" stroke-width="1"/><line x1="154.0" y1="28" x2="154.0" y2="286" stroke="#f1f5f9" stroke-width="1"/><text x="154.0" y="20" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">1</text><line x1="176" y1="22" x2="176" y2="286" stroke="#cbd5e1" stroke-dasharray="3,3" stroke-width="1"/><line x1="198.0" y1="28" x2="198.0" y2="286" stroke="#f1f5f9" stroke-width="1"/><text x="198.0" y="20" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">1</text><line x1="220" y1="22" x2="220" y2="286" stroke="#cbd5e1" stroke-dasharray="3,3" stroke-width="1"/><line x1="242.0" y1="28" x2="242.0" y2="286" stroke="#f1f5f9" stroke-width="1"/><text x="242.0" y="20" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">0</text><line x1="264" y1="22" x2="264" y2="286" stroke="#cbd5e1" stroke-dasharray="3,3" stroke-width="1"/><text x="8" y="67" font-size="11.5" font-weight="600" fill="#334155">不归零 (NRZ)</text><line x1="88" y1="63" x2="264" y2="63" stroke="#e2e8f0" stroke-width="1"/><path d="M 88.0,80.0 L 132.0,80.0 L 132.0,46.0 L 176.0,46.0 L 176.0,46.0 L 220.0,46.0 L 220.0,80.0 L 264.0,80.0" fill="none" stroke="#2563eb" stroke-width="2.4" stroke-linejoin="miter"/><text x="8" y="129" font-size="11.5" font-weight="600" fill="#334155">不归零反转(NRZI)</text><line x1="88" y1="125" x2="264" y2="125" stroke="#e2e8f0" stroke-width="1"/><path d="M 88.0,108.0 L 132.0,108.0 L 132.0,142.0 L 176.0,142.0 L 176.0,108.0 L 220.0,108.0 L 220.0,108.0 L 264.0,108.0" fill="none" stroke="#7c3aed" stroke-width="2.4" stroke-linejoin="miter"/><text x="8" y="191" font-size="11.5" font-weight="600" fill="#334155">曼彻斯特</text><line x1="88" y1="187" x2="264" y2="187" stroke="#e2e8f0" stroke-width="1"/><path d="M 88.0,204.0 L 110.0,204.0 L 110.0,170.0 L 132.0,170.0 L 132.0,170.0 L 154.0,170.0 L 154.0,204.0 L 176.0,204.0 L 176.0,170.0 L 198.0,170.0 L 198.0,204.0 L 220.0,204.0 L 220.0,204.0 L 242.0,204.0 L 242.0,170.0 L 264.0,170.0" fill="none" stroke="#059669" stroke-width="2.4" stroke-linejoin="miter"/><text x="8" y="253" font-size="11.5" font-weight="600" fill="#334155">差分曼彻斯特</text><line x1="88" y1="249" x2="264" y2="249" stroke="#e2e8f0" stroke-width="1"/><path d="M 88.0,232.0 L 88.0,266.0 L 110.0,266.0 L 110.0,232.0 L 132.0,232.0 L 132.0,232.0 L 154.0,232.0 L 154.0,266.0 L 176.0,266.0 L 176.0,266.0 L 198.0,266.0 L 198.0,232.0 L 220.0,232.0 L 220.0,266.0 L 242.0,266.0 L 242.0,232.0 L 264.0,232.0" fill="none" stroke="#d97706" stroke-width="2.4" stroke-linejoin="miter"/></svg></div>
       <div style="font-size:6.8pt;color:#334155;">NRZ 1高0低；NRZI 1翻0稳；曼彻斯特 <b>0上跳/1下跳</b>；差分 <b>0边界跳/1不跳，中心必跳</b>。</div>
     </div>
     <div class="box" style="padding:3px 5px;">
-      <b>🎨 模拟调制波形约定速查（示例 1010，作业1第6题）</b>
+      <b> 模拟调制波形约定速查（示例 1010，作业1第6题）</b>
       <div class="svg-mini"><svg viewBox="0 0 328 298" class="cn-svg" role="img" aria-label="1010 模拟调制波形图" xmlns="http://www.w3.org/2000/svg"><rect x="0" y="0" width="328" height="298" rx="8" fill="#ffffff" stroke="#e2e8f0"/><line x1="92" y1="26" x2="92" y2="288" stroke="#fca5a5" stroke-dasharray="3,2" stroke-width="1"/><text x="119.0" y="20" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">1</text><line x1="146" y1="26" x2="146" y2="288" stroke="#fca5a5" stroke-dasharray="3,2" stroke-width="1"/><text x="173.0" y="20" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">0</text><line x1="200" y1="26" x2="200" y2="288" stroke="#fca5a5" stroke-dasharray="3,2" stroke-width="1"/><text x="227.0" y="20" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">1</text><line x1="254" y1="26" x2="254" y2="288" stroke="#fca5a5" stroke-dasharray="3,2" stroke-width="1"/><text x="281.0" y="20" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">0</text><line x1="308" y1="26" x2="308" y2="288" stroke="#fca5a5" stroke-dasharray="3,2" stroke-width="1"/><text x="8" y="64.0" font-size="11" font-weight="600" fill="#334155">调幅 (AM/ASK)</text><line x1="92" y1="60.0" x2="308" y2="60.0" stroke="#e2e8f0" stroke-width="1"/><path d="M 92.0,60.0 L 93.9,51.8 L 95.9,45.1 L 97.8,41.5 L 99.7,41.5 L 101.6,45.1 L 103.6,51.8 L 105.5,60.0 L 107.4,68.2 L 109.4,74.9 L 111.3,78.5 L 113.2,78.5 L 115.1,74.9 L 117.1,68.2 L 119.0,60.0 L 120.9,51.8 L 122.9,45.1 L 124.8,41.5 L 126.7,41.5 L 128.6,45.1 L 130.6,51.8 L 132.5,60.0 L 134.4,68.2 L 136.4,74.9 L 138.3,78.5 L 140.2,78.5 L 142.1,74.9 L 144.1,68.2 L 146.0,60.0 L 146.0,60.0 L 147.9,60.0 L 149.9,60.0 L 151.8,60.0 L 153.7,60.0 L 155.6,60.0 L 157.6,60.0 L 159.5,60.0 L 161.4,60.0 L 163.4,60.0 L 165.3,60.0 L 167.2,60.0 L 169.1,60.0 L 171.1,60.0 L 173.0,60.0 L 174.9,60.0 L 176.9,60.0 L 178.8,60.0 L 180.7,60.0 L 182.6,60.0 L 184.6,60.0 L 186.5,60.0 L 188.4,60.0 L 190.4,60.0 L 192.3,60.0 L 194.2,60.0 L 196.1,60.0 L 198.1,60.0 L 200.0,60.0 L 200.0,60.0 L 201.9,51.8 L 203.9,45.1 L 205.8,41.5 L 207.7,41.5 L 209.6,45.1 L 211.6,51.8 L 213.5,60.0 L 215.4,68.2 L 217.4,74.9 L 219.3,78.5 L 221.2,78.5 L 223.1,74.9 L 225.1,68.2 L 227.0,60.0 L 228.9,51.8 L 230.9,45.1 L 232.8,41.5 L 234.7,41.5 L 236.6,45.1 L 238.6,51.8 L 240.5,60.0 L 242.4,68.2 L 244.4,74.9 L 246.3,78.5 L 248.2,78.5 L 250.1,74.9 L 252.1,68.2 L 254.0,60.0 L 254.0,60.0 L 255.9,60.0 L 257.9,60.0 L 259.8,60.0 L 261.7,60.0 L 263.6,60.0 L 265.6,60.0 L 267.5,60.0 L 269.4,60.0 L 271.4,60.0 L 273.3,60.0 L 275.2,60.0 L 277.1,60.0 L 279.1,60.0 L 281.0,60.0 L 282.9,60.0 L 284.9,60.0 L 286.8,60.0 L 288.7,60.0 L 290.6,60.0 L 292.6,60.0 L 294.5,60.0 L 296.4,60.0 L 298.4,60.0 L 300.3,60.0 L 302.2,60.0 L 304.1,60.0 L 306.1,60.0 L 308.0,60.0" fill="none" stroke="#2563eb" stroke-width="2.1" stroke-linejoin="round"/><text x="8" y="128.0" font-size="11" font-weight="600" fill="#334155">调频 (FM/FSK)</text><line x1="92" y1="124.0" x2="308" y2="124.0" stroke="#e2e8f0" stroke-width="1"/><path d="M 92.0,124.0 L 93.9,115.8 L 95.9,109.1 L 97.8,105.5 L 99.7,105.5 L 101.6,109.1 L 103.6,115.8 L 105.5,124.0 L 107.4,132.2 L 109.4,138.9 L 111.3,142.5 L 113.2,142.5 L 115.1,138.9 L 117.1,132.2 L 119.0,124.0 L 120.9,115.8 L 122.9,109.1 L 124.8,105.5 L 126.7,105.5 L 128.6,109.1 L 130.6,115.8 L 132.5,124.0 L 134.4,132.2 L 136.4,138.9 L 138.3,142.5 L 140.2,142.5 L 142.1,138.9 L 144.1,132.2 L 146.0,124.0 L 146.0,124.0 L 147.9,119.8 L 149.9,115.8 L 151.8,112.2 L 153.7,109.1 L 155.6,106.9 L 157.6,105.5 L 159.5,105.0 L 161.4,105.5 L 163.4,106.9 L 165.3,109.1 L 167.2,112.2 L 169.1,115.8 L 171.1,119.8 L 173.0,124.0 L 174.9,128.2 L 176.9,132.2 L 178.8,135.8 L 180.7,138.9 L 182.6,141.1 L 184.6,142.5 L 186.5,143.0 L 188.4,142.5 L 190.4,141.1 L 192.3,138.9 L 194.2,135.8 L 196.1,132.2 L 198.1,128.2 L 200.0,124.0 L 200.0,124.0 L 201.9,115.8 L 203.9,109.1 L 205.8,105.5 L 207.7,105.5 L 209.6,109.1 L 211.6,115.8 L 213.5,124.0 L 215.4,132.2 L 217.4,138.9 L 219.3,142.5 L 221.2,142.5 L 223.1,138.9 L 225.1,132.2 L 227.0,124.0 L 228.9,115.8 L 230.9,109.1 L 232.8,105.5 L 234.7,105.5 L 236.6,109.1 L 238.6,115.8 L 240.5,124.0 L 242.4,132.2 L 244.4,138.9 L 246.3,142.5 L 248.2,142.5 L 250.1,138.9 L 252.1,132.2 L 254.0,124.0 L 254.0,124.0 L 255.9,119.8 L 257.9,115.8 L 259.8,112.2 L 261.7,109.1 L 263.6,106.9 L 265.6,105.5 L 267.5,105.0 L 269.4,105.5 L 271.4,106.9 L 273.3,109.1 L 275.2,112.2 L 277.1,115.8 L 279.1,119.8 L 281.0,124.0 L 282.9,128.2 L 284.9,132.2 L 286.8,135.8 L 288.7,138.9 L 290.6,141.1 L 292.6,142.5 L 294.5,143.0 L 296.4,142.5 L 298.4,141.1 L 300.3,138.9 L 302.2,135.8 L 304.1,132.2 L 306.1,128.2 L 308.0,124.0" fill="none" stroke="#0891b2" stroke-width="2.1" stroke-linejoin="round"/><text x="8" y="192.0" font-size="11" font-weight="600" fill="#334155">绝对调相(PM)</text><line x1="92" y1="188.0" x2="308" y2="188.0" stroke="#e2e8f0" stroke-width="1"/><path d="M 92.0,188.0 L 93.9,179.8 L 95.9,173.1 L 97.8,169.5 L 99.7,169.5 L 101.6,173.1 L 103.6,179.8 L 105.5,188.0 L 107.4,196.2 L 109.4,202.9 L 111.3,206.5 L 113.2,206.5 L 115.1,202.9 L 117.1,196.2 L 119.0,188.0 L 120.9,179.8 L 122.9,173.1 L 124.8,169.5 L 126.7,169.5 L 128.6,173.1 L 130.6,179.8 L 132.5,188.0 L 134.4,196.2 L 136.4,202.9 L 138.3,206.5 L 140.2,206.5 L 142.1,202.9 L 144.1,196.2 L 146.0,188.0 L 146.0,188.0 L 147.9,196.2 L 149.9,202.9 L 151.8,206.5 L 153.7,206.5 L 155.6,202.9 L 157.6,196.2 L 159.5,188.0 L 161.4,179.8 L 163.4,173.1 L 165.3,169.5 L 167.2,169.5 L 169.1,173.1 L 171.1,179.8 L 173.0,188.0 L 174.9,196.2 L 176.9,202.9 L 178.8,206.5 L 180.7,206.5 L 182.6,202.9 L 184.6,196.2 L 186.5,188.0 L 188.4,179.8 L 190.4,173.1 L 192.3,169.5 L 194.2,169.5 L 196.1,173.1 L 198.1,179.8 L 200.0,188.0 L 200.0,188.0 L 201.9,179.8 L 203.9,173.1 L 205.8,169.5 L 207.7,169.5 L 209.6,173.1 L 211.6,179.8 L 213.5,188.0 L 215.4,196.2 L 217.4,202.9 L 219.3,206.5 L 221.2,206.5 L 223.1,202.9 L 225.1,196.2 L 227.0,188.0 L 228.9,179.8 L 230.9,173.1 L 232.8,169.5 L 234.7,169.5 L 236.6,173.1 L 238.6,179.8 L 240.5,188.0 L 242.4,196.2 L 244.4,202.9 L 246.3,206.5 L 248.2,206.5 L 250.1,202.9 L 252.1,196.2 L 254.0,188.0 L 254.0,188.0 L 255.9,196.2 L 257.9,202.9 L 259.8,206.5 L 261.7,206.5 L 263.6,202.9 L 265.6,196.2 L 267.5,188.0 L 269.4,179.8 L 271.4,173.1 L 273.3,169.5 L 275.2,169.5 L 277.1,173.1 L 279.1,179.8 L 281.0,188.0 L 282.9,196.2 L 284.9,202.9 L 286.8,206.5 L 288.7,206.5 L 290.6,202.9 L 292.6,196.2 L 294.5,188.0 L 296.4,179.8 L 298.4,173.1 L 300.3,169.5 L 302.2,169.5 L 304.1,173.1 L 306.1,179.8 L 308.0,188.0" fill="none" stroke="#059669" stroke-width="2.1" stroke-linejoin="round"/><text x="8" y="256.0" font-size="11" font-weight="600" fill="#334155">相对调相(DPSK)</text><line x1="92" y1="252.0" x2="308" y2="252.0" stroke="#e2e8f0" stroke-width="1"/><path d="M 92.0,252.0 L 93.9,243.8 L 95.9,237.1 L 97.8,233.5 L 99.7,233.5 L 101.6,237.1 L 103.6,243.8 L 105.5,252.0 L 107.4,260.2 L 109.4,266.9 L 111.3,270.5 L 113.2,270.5 L 115.1,266.9 L 117.1,260.2 L 119.0,252.0 L 120.9,243.8 L 122.9,237.1 L 124.8,233.5 L 126.7,233.5 L 128.6,237.1 L 130.6,243.8 L 132.5,252.0 L 134.4,260.2 L 136.4,266.9 L 138.3,270.5 L 140.2,270.5 L 142.1,266.9 L 144.1,260.2 L 146.0,252.0 L 146.0,252.0 L 147.9,260.2 L 149.9,266.9 L 151.8,270.5 L 153.7,270.5 L 155.6,266.9 L 157.6,260.2 L 159.5,252.0 L 161.4,243.8 L 163.4,237.1 L 165.3,233.5 L 167.2,233.5 L 169.1,237.1 L 171.1,243.8 L 173.0,252.0 L 174.9,260.2 L 176.9,266.9 L 178.8,270.5 L 180.7,270.5 L 182.6,266.9 L 184.6,260.2 L 186.5,252.0 L 188.4,243.8 L 190.4,237.1 L 192.3,233.5 L 194.2,233.5 L 196.1,237.1 L 198.1,243.8 L 200.0,252.0 L 200.0,252.0 L 201.9,260.2 L 203.9,266.9 L 205.8,270.5 L 207.7,270.5 L 209.6,266.9 L 211.6,260.2 L 213.5,252.0 L 215.4,243.8 L 217.4,237.1 L 219.3,233.5 L 221.2,233.5 L 223.1,237.1 L 225.1,243.8 L 227.0,252.0 L 228.9,260.2 L 230.9,266.9 L 232.8,270.5 L 234.7,270.5 L 236.6,266.9 L 238.6,260.2 L 240.5,252.0 L 242.4,243.8 L 244.4,237.1 L 246.3,233.5 L 248.2,233.5 L 250.1,237.1 L 252.1,243.8 L 254.0,252.0 L 254.0,252.0 L 255.9,243.8 L 257.9,237.1 L 259.8,233.5 L 261.7,233.5 L 263.6,237.1 L 265.6,243.8 L 267.5,252.0 L 269.4,260.2 L 271.4,266.9 L 273.3,270.5 L 275.2,270.5 L 277.1,266.9 L 279.1,260.2 L 281.0,252.0 L 282.9,243.8 L 284.9,237.1 L 286.8,233.5 L 288.7,233.5 L 290.6,237.1 L 292.6,243.8 L 294.5,252.0 L 296.4,260.2 L 298.4,266.9 L 300.3,270.5 L 302.2,270.5 L 304.1,266.9 L 306.1,260.2 L 308.0,252.0" fill="none" stroke="#d97706" stroke-width="2.1" stroke-linejoin="round"/></svg></div>
       <div style="font-size:6.8pt;color:#334155;">AM 1波0平；FM 1密(2T)0疏(1T)；绝对PM <b>1上起0°/0下起180°</b>；相对PM <b>遇0翻180°/遇1稳</b>。</div>
     </div>
@@ -350,17 +353,17 @@ table {font-size:7.35pt}
 
 <!-- ==================== PAGE 3 ==================== -->
 <div class="page">
-  <div class="sec-h">四、按优先级排序的 17 类题型解法指南（No.1 ~ No.4 · 核心红字大题）</div>
+  <div class="sec-h">01–04　地址分配、分片与 TCP</div>
 
   <div class="t-card">
     <div class="t-head">
-      <div class="t-title"><span class="pill top">No.1</span><span class="tag-red">红字</span><span class="tag-chart">📊拓扑</span>子网划分、CIDR 变长前缀分配（VLSM）与路由聚合</div>
+      <div class="t-title"><span class="pill top">No.1</span><span class="tag-red">红字</span><span class="tag-chart">拓扑</span>子网划分、CIDR 变长前缀分配（VLSM）与路由聚合</div>
       <span class="ch-tag">第4章-3红 · 14分压轴</span>
     </div>
     <div class="t-body">
       <p><b>识别信号：</b>给有类 IP + 掩码（如 <code>255.255.254.0</code>）求子网数/主机数/指定 IP 归属；或给总前缀 + 多个 LAN/WAN 拓扑做 VLSM；或给多条前缀求最大路由聚合。</p>
       <p><b>核心步骤：</b>① <b>传统掩码</b>：变化字节转 8 位二进制定 <code>/n</code>，借位 <code>s=n-默认前缀</code>，主机位 <code>h=32-n</code>；可用子网 <code>2^s-2</code>、可用主机 <code>2^h-2</code>；跨字节主机号须拼合变化字节低位与后继字节。② <b>VLSM 规划</b>：清点全部 LAN（含路由口）与 WAN（点对点 <code>/30</code>）→ <b>需求从大到小排队</b> → 选最小满足 <code>2^h-2≥需求</code> 块（/24=254,/25=126,/26=62,/27=30,/28=14,/29=6,/30=2）→ 验总块和≤总空间 → 顺次切块验“起点整除块大小”。③ <b>聚合/反推</b>：变化字节转二进制找最长公共前缀（非公共清零）；单 IP 反推块则向下取步长 <code>(256-掩码字节)</code> 整数倍得起点。</p>
-      <p><b>得分点与避坑：</b>借位拆解+对齐分配+WAN /30。<span class="red">坑：</span>忘分 WAN /30；未从大到小切块致起点不对齐；跨字节主机号漏算第 3 字节低位。</p>
+      <p><b>建议得分点与避坑：</b>借位拆解+对齐分配+WAN /30。<span class="red">坑：</span>忘分 WAN /30；未从大到小切块致起点不对齐；跨字节主机号漏算第 3 字节低位。</p>
     </div>
   </div>
 
@@ -372,13 +375,13 @@ table {font-size:7.35pt}
     <div class="t-body">
       <p><b>识别信号：</b>出现 MTU、应分几片、求各片总长/数据长/DF/MF/片偏移，或直接给 HTTP/FTP/DNS/TFTP/SNMP 应用层报文大小；或考 IP 协议字段值（1/2/6/17/89）。</p>
       <p><b>核心步骤：</b>① <b>先定原 IP 净荷 <code>L_data</code></b>：应用层先判传输协议（HTTP/FTP/SMTP/POP3/TELNET→<b>TCP +20B</b>；DNS/TFTP/SNMP→<b>UDP +8B</b>）；给 TCP/UDP 数据加 20B/8B；给完整报文段不加；给 IP 总长<b>先减 H_IP</b>。② <b>求 <code>D_max</code></b>：<code>⌊(MTU-H_IP)/8⌋×8</code>（非末片数据长必为 <b>8 的倍数</b>！如 MTU=1000→976B, 800→776B）。③ <b>切分填表</b>：每片总长 = 数据长 + <code>H_IP</code>（传输层首部只放第 1 片）；<code>DF=0</code>，<code>偏移=(原起始字节+相对起始字节)/8</code>；前 k-1 片 <code>MF=1</code>，末片 <code>MF=原MF</code>。</p>
-      <p><b>得分点与避坑：</b>封装判别+8倍数向下取整+各片偏移与 MF。<span class="red">坑：</span><b>二次分片</b>原 <code>MF=1</code> 的末子片 <code>MF</code> 必须保持 <b>1</b>；非 20B 首部忘加真实 <code>H_IP</code>；偏移忘除以 8。</p>
+      <p><b>建议得分点与避坑：</b>封装判别+8倍数向下取整+各片偏移与 MF。<span class="red">坑：</span><b>二次分片</b>原 <code>MF=1</code> 的末子片 <code>MF</code> 必须保持 <b>1</b>；非 20B 首部忘加真实 <code>H_IP</code>；偏移忘除以 8。</p>
     </div>
   </div>
 
   <div class="t-card is-draw">
     <div class="t-head">
-      <div class="t-title"><span class="pill top">No.3</span><span class="tag-red">红字</span><span class="tag-draw">🎨必考画图</span>TCP 拥塞控制曲线绘制、cwnd/ssthresh 与阶段判定</div>
+      <div class="t-title"><span class="pill top">No.3</span><span class="tag-red">红字</span><span class="tag-draw">必考画图</span>TCP 拥塞控制曲线绘制、cwnd/ssthresh 与阶段判定</div>
       <span class="ch-tag">第5章-6红 · 6分画图大题</span>
     </div>
     <div class="t-body">
@@ -386,7 +389,7 @@ table {font-size:7.35pt}
         <div>
           <p><b>识别信号：</b>给 <code>cwnd</code> 轮次表要求<b>画折线图</b>、划慢开始/拥塞避免区间、判 3-ACK 还是超时、求指定轮 <code>ssthresh</code> 与第 M 段所在轮；或给事件正向推演。</p>
           <p><b>核心步骤：</b>① <b>定阶段</b>：翻倍(×2)为慢开始，线性 +1 为拥塞避免；正向推演若 <code>2×cwnd &gt; ssthresh</code>，本轮<b>精准停在 <code>ssthresh</code></b> 不越界！② <b>判事件</b>：骤降回 <b>1</b> = 超时；折半 <code>⌊cwnd/2⌋</code> 后立即 +1 = <b>3-ACK（快重传+快恢复 Reno）</b>。③ <b>查门限</b>：拥塞发生后<b>下一轮起</b>更新为 <code>⌊cwnd/2⌋</code>。④ <b>第 M 段</b>：从第 1 轮逐轮累加 <code>cwnd</code>，首个累计和 ≥ M 即所求轮。</p>
-          <p><b>得分点与避坑：</b>画坐标轴+标清拐点与阶段。<span class="red">坑：</span>第 k 轮<b>之后</b>拥塞则第 k 轮发送时门限<b>未变</b>（2017卷第22轮正解 21 非 13）；有 <code>rwnd</code> 时 <code>swnd=min(cwnd,rwnd)</code> 封顶。</p>
+          <p><b>建议得分点与避坑：</b>画坐标轴+标清拐点与阶段。<span class="red">坑：</span>第 k 轮<b>之后</b>拥塞则第 k 轮发送时门限<b>未变</b>（2017卷第22轮正解 21 非 13）；有 <code>rwnd</code> 时 <code>swnd=min(cwnd,rwnd)</code> 封顶。</p>
         </div>
         <div class="svg-mini"><svg viewBox="0 0 428 246" class="cn-svg" role="img" aria-label="TCP Reno 拥塞控制曲线示意" xmlns="http://www.w3.org/2000/svg"><rect x="0" y="0" width="428" height="246" rx="8" fill="#ffffff" stroke="#e2e8f0"/><text x="214.0" y="18" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f172a">TCP Reno 拥塞控制曲线示意</text><line x1="46" y1="208.0" x2="406" y2="208.0" stroke="#e2e8f0" stroke-width="1"/><text x="40" y="211.5" text-anchor="end" font-size="10" fill="#64748b">0</text><line x1="46" y1="163.0" x2="406" y2="163.0" stroke="#e2e8f0" stroke-width="1"/><text x="40" y="166.5" text-anchor="end" font-size="10" fill="#64748b">4</text><line x1="46" y1="118.0" x2="406" y2="118.0" stroke="#e2e8f0" stroke-width="1"/><text x="40" y="121.5" text-anchor="end" font-size="10" fill="#64748b">8</text><line x1="46" y1="73.0" x2="406" y2="73.0" stroke="#e2e8f0" stroke-width="1"/><text x="40" y="76.5" text-anchor="end" font-size="10" fill="#64748b">12</text><line x1="46" y1="28.0" x2="406" y2="28.0" stroke="#e2e8f0" stroke-width="1"/><text x="40" y="31.5" text-anchor="end" font-size="10" fill="#64748b">16</text><line x1="46.0" y1="28" x2="46.0" y2="208" stroke="#f1f5f9" stroke-width="1"/><text x="46.0" y="222" text-anchor="middle" font-size="10" fill="#475569">1</text><line x1="73.7" y1="28" x2="73.7" y2="208" stroke="#f1f5f9" stroke-width="1"/><text x="73.7" y="222" text-anchor="middle" font-size="10" fill="#475569">2</text><line x1="101.4" y1="28" x2="101.4" y2="208" stroke="#f1f5f9" stroke-width="1"/><line x1="129.1" y1="28" x2="129.1" y2="208" stroke="#f1f5f9" stroke-width="1"/><text x="129.1" y="222" text-anchor="middle" font-size="10" fill="#475569">4</text><line x1="156.8" y1="28" x2="156.8" y2="208" stroke="#f1f5f9" stroke-width="1"/><line x1="184.5" y1="28" x2="184.5" y2="208" stroke="#f1f5f9" stroke-width="1"/><text x="184.5" y="222" text-anchor="middle" font-size="10" fill="#475569">6</text><line x1="212.2" y1="28" x2="212.2" y2="208" stroke="#f1f5f9" stroke-width="1"/><line x1="239.8" y1="28" x2="239.8" y2="208" stroke="#f1f5f9" stroke-width="1"/><text x="239.8" y="222" text-anchor="middle" font-size="10" fill="#475569">8</text><line x1="267.5" y1="28" x2="267.5" y2="208" stroke="#f1f5f9" stroke-width="1"/><line x1="295.2" y1="28" x2="295.2" y2="208" stroke="#f1f5f9" stroke-width="1"/><text x="295.2" y="222" text-anchor="middle" font-size="10" fill="#475569">10</text><line x1="322.9" y1="28" x2="322.9" y2="208" stroke="#f1f5f9" stroke-width="1"/><line x1="350.6" y1="28" x2="350.6" y2="208" stroke="#f1f5f9" stroke-width="1"/><text x="350.6" y="222" text-anchor="middle" font-size="10" fill="#475569">12</text><line x1="378.3" y1="28" x2="378.3" y2="208" stroke="#f1f5f9" stroke-width="1"/><line x1="406.0" y1="28" x2="406.0" y2="208" stroke="#f1f5f9" stroke-width="1"/><text x="406.0" y="222" text-anchor="middle" font-size="10" fill="#475569">14</text><line x1="46" y1="28" x2="46" y2="208" stroke="#334155" stroke-width="1.5"/><line x1="46" y1="208" x2="406" y2="208" stroke="#334155" stroke-width="1.5"/><text x="226.0" y="240" text-anchor="middle" font-size="11" fill="#334155">传输轮次 (RTT)</text><text x="14" y="118.0" text-anchor="middle" font-size="11" fill="#334155" transform="rotate(-90 14 118.0)">cwnd (MSS)</text><path d="M 46.0,196.8 L 73.7,185.5 L 101.4,163.0 L 129.1,118.0 L 156.8,106.8 L 184.5,95.5 L 212.2,84.2 L 239.8,73.0 L 267.5,140.5 L 295.2,129.2 L 322.9,118.0 L 350.6,196.8 L 378.3,185.5 L 406.0,163.0" fill="none" stroke="#2563eb" stroke-width="2.4"/><circle cx="46.0" cy="196.8" r="3.2" fill="#1d4ed8" stroke="#ffffff" stroke-width="1"/><circle cx="73.7" cy="185.5" r="3.2" fill="#1d4ed8" stroke="#ffffff" stroke-width="1"/><circle cx="101.4" cy="163.0" r="3.2" fill="#1d4ed8" stroke="#ffffff" stroke-width="1"/><circle cx="129.1" cy="118.0" r="3.2" fill="#1d4ed8" stroke="#ffffff" stroke-width="1"/><circle cx="156.8" cy="106.8" r="3.2" fill="#1d4ed8" stroke="#ffffff" stroke-width="1"/><circle cx="184.5" cy="95.5" r="3.2" fill="#1d4ed8" stroke="#ffffff" stroke-width="1"/><circle cx="212.2" cy="84.2" r="3.2" fill="#1d4ed8" stroke="#ffffff" stroke-width="1"/><circle cx="239.8" cy="73.0" r="3.2" fill="#1d4ed8" stroke="#ffffff" stroke-width="1"/><circle cx="267.5" cy="140.5" r="3.2" fill="#1d4ed8" stroke="#ffffff" stroke-width="1"/><circle cx="295.2" cy="129.2" r="3.2" fill="#1d4ed8" stroke="#ffffff" stroke-width="1"/><circle cx="322.9" cy="118.0" r="3.2" fill="#1d4ed8" stroke="#ffffff" stroke-width="1"/><circle cx="350.6" cy="196.8" r="3.2" fill="#1d4ed8" stroke="#ffffff" stroke-width="1"/><circle cx="378.3" cy="185.5" r="3.2" fill="#1d4ed8" stroke="#ffffff" stroke-width="1"/><circle cx="406.0" cy="163.0" r="3.2" fill="#1d4ed8" stroke="#ffffff" stroke-width="1"/><circle cx="129.1" cy="118.0" r="4.5" fill="#059669"/><text x="129.1" y="107.0" text-anchor="middle" font-size="10" font-weight="700" fill="#059669">拐点8</text><circle cx="239.8" cy="73.0" r="4.5" fill="#d97706"/><text x="239.8" y="63.0" text-anchor="middle" font-size="10" font-weight="700" fill="#d97706">3-ACK→6</text><circle cx="322.9" cy="118.0" r="4.5" fill="#dc2626"/><text x="322.9" y="108.0" text-anchor="middle" font-size="10" font-weight="700" fill="#dc2626">超时→1</text></svg></div>
       </div>
@@ -395,13 +398,13 @@ table {font-size:7.35pt}
 
   <div class="t-card is-draw">
     <div class="t-head">
-      <div class="t-title"><span class="pill top">No.4</span><span class="tag-red">红字</span><span class="tag-draw">🎨必考画图</span>TCP 连接建立/传送/释放时序（SYN/ACK/FIN/seq/ack）与滑动窗口</div>
+      <div class="t-title"><span class="pill top">No.4</span><span class="tag-red">红字</span><span class="tag-draw">必考画图</span>TCP 连接建立/传送/释放时序（SYN/ACK/FIN/seq/ack）与滑动窗口</div>
       <span class="ch-tag">第5章-3、5红 · 时序画图</span>
     </div>
     <div class="t-body">
       <p><b>识别信号：</b><b>画三次握手→数据传送→四次挥手垂直时序图</b>并标 <code>SYN/ACK/FIN/seq/ack</code>；给连续报文序号求段长与乱序确认；追踪滑动窗口 <code>[SND.UNA, SND.UNA+rwnd-1]</code>；算 GBN/SR 窗口上限与吞吐量。</p>
       <p><b>核心步骤：</b>① <b>三次握手</b>：<code>SYN=1,seq=x</code>(占1) → <code>SYN=1,ACK=1,seq=y,ack=x+1</code>(占1) → <code>ACK=1,seq=x+1,ack=y+1</code>(<b>纯ACK不占号</b>，首数据仍 <code>seq=x+1</code>！)。② <b>传送与累计确认</b>：段长=<code>下段seq-本段seq</code>；只回纯 ACK 方自身 <code>seq</code> 不变；前段丢时 <code>ack</code> 停在缺口。③ <b>四次挥手（看清谁主动关！）</b>：主动方 <code>FIN=1,ACK=1,seq=u,ack=v</code>(占1) → 被动方 <code>ACK=1,seq=v,ack=u+1</code> → 被动方 <code>FIN=1,ACK=1,seq=w,ack=u+1</code>(占1) → 主动方 <code>ACK=1,seq=u+1,ack=w+1</code> 并等 <b>2MSL</b>。④ <b>窗口与 ARQ</b>：迟到旧 ACK 绝不回退 <code>SND.UNA</code>；GBN <code>W_T≤2^n-1</code>、SR <code>W_T=W_R≤2^(n-1)</code>；吞吐量 <code>(W_B×8)/RTT</code>（单程×2）。</p>
-      <p><b>得分点与避坑：</b>箭头方向+标志位+两 FIN 各占 1 号。<span class="red">坑：</span>误让纯 ACK 占号；单程时延忘乘 2 变 RTT；遇旧 ACK 退回窗口左沿。</p>
+      <p><b>建议得分点与避坑：</b>箭头方向+标志位+两 FIN 各占 1 号。<span class="red">坑：</span>误让纯 ACK 占号；单程时延忘乘 2 变 RTT；遇旧 ACK 退回窗口左沿。</p>
     </div>
   </div>
   <div class="pfoot">第 3 页 / 共 6 页</div>
@@ -409,17 +412,17 @@ table {font-size:7.35pt}
 
 <!-- ==================== PAGE 4 ==================== -->
 <div class="page">
-  <div class="sec-h">四、17 类题型解法指南（No.5 ~ No.9 · 红字大题）</div>
+  <div class="sec-h">05–09　交换、检错、波形与路由</div>
 
   <div class="t-card">
     <div class="t-head">
-      <div class="t-title"><span class="pill mid">No.5</span><span class="tag-red">红字</span><span class="tag-chart">📊图表</span>以太网交换机（VLAN）与透明网桥自学习转发表及转发/丢弃</div>
+      <div class="t-title"><span class="pill mid">No.5</span><span class="tag-red">红字</span><span class="tag-chart">图表</span>以太网交换机（VLAN）与透明网桥自学习转发表及转发/丢弃</div>
       <span class="ch-tag">第3章-6红 · 8分大题</span>
     </div>
     <div class="t-body">
       <p><b>识别信号：</b>多网段串联透明网桥 B1/B2 或多口交换机拓扑 + 帧序列填表；集线器/交换机/VLAN 混联求冲突域/广播域/带宽/吞吐量。</p>
       <p><b>核心步骤：</b>① <b>先判谁听见帧</b>：总线上任一站发帧，连在该总线的<b>所有网桥接口</b>均收到（中间网段同时触发左桥口 2 和右桥口 1）。② <b>先学源、后查目</b>：登记 <code>(源MAC, 入口号)</code> → 查目的 MAC：未知向<b>除入口外全口泛洪</b>；已知且异口<b>定向转发</b>；已知且同口<b>丢弃</b>！③ <b>串联阻断</b>：若 B1 丢弃该帧，B2 <b>收不到（不登记）</b>；若 B1 转发到中间 LAN2，B2 仍会学源后再判丢弃。④ <b>VLAN</b>：链路层逻辑隔离广播域，普通交换机不隔广播域。</p>
-      <p><b>得分点与避坑：</b>只学源地址+准确入口+同口丢弃与串联未收到。<span class="red">坑：</span>误把目的 MAC 写进表；泛洪漏写接路由器的端口；误以为普通交换机能防广播风暴。</p>
+      <p><b>建议得分点与避坑：</b>只学源地址+准确入口+同口丢弃与串联未收到。<span class="red">坑：</span>误把目的 MAC 写进表；泛洪漏写接路由器的端口；误以为普通交换机能防广播风暴。</p>
     </div>
   </div>
 
@@ -431,13 +434,13 @@ table {font-size:7.35pt}
     <div class="t-body">
       <p><b>识别信号：</b>给数据串 <code>M</code> 与生成多项式 <code>P(x)</code>（或二进制除数），求 FCS 余数、完整发送帧，并判断某 1~2 位翻转接收端能否检出。</p>
       <p><b>核心步骤：</b>① <code>P(x)</code> 从 <code>x^r</code> 到 <code>x⁰</code> 写 1/0（缺幂补 0，共 <code>r+1</code> 位）。② 数据末尾补 <b>r 个 0</b>。③ <b>模 2 除法</b>：同 0 异 1、绝不借位，留末 <code>r</code> 位余数（不足 <code>r</code> 位<b>左侧补 0</b>）。④ 接收端直接用完整接收帧（<b>不补 0！</b>）或错误多项式 <code>E(x)</code> 模 2 除以 <code>P</code>，余数 ≠ 0 即检出。CRC 仅检错 ≠ 可靠传输。</p>
-      <p><b>得分点与避坑：</b>除数与补 0 准确+模 2 竖式+保留前导 0。<span class="red">坑：</span>多项式缺项漏 0；模 2 减法借了位；接收端验错时多补了 r 个 0。</p>
+      <p><b>建议得分点与避坑：</b>除数与补 0 准确+模 2 竖式+保留前导 0。<span class="red">坑：</span>多项式缺项漏 0；模 2 减法借了位；接收端验错时多补了 r 个 0。</p>
     </div>
   </div>
 
   <div class="t-card is-draw">
     <div class="t-head">
-      <div class="t-title"><span class="pill mid">No.7</span><span class="tag-red">红字</span><span class="tag-draw">🎨必考画图</span>模拟带通调制（AM/FM/绝对PM/相对PM）与数字基带编码波形图</div>
+      <div class="t-title"><span class="pill mid">No.7</span><span class="tag-red">红字</span><span class="tag-draw">必考画图</span>模拟带通调制（AM/FM/绝对PM/相对PM）与数字基带编码波形图</div>
       <span class="ch-tag">第2章-5红 · 6分画图大题</span>
     </div>
     <div class="t-body">
@@ -448,19 +451,19 @@ table {font-size:7.35pt}
         <li><b>② 模拟 4 调制（作业 1 第 6 题）</b>：<b>AM</b> 1 画正弦波、0 画零电平直线；<b>FM</b> 1 画高频密波(2周期)、0 画低频疏波(1周期)；<b>绝对 PM</b> 1 恒 0° 上起、0 恒 180° 下起；<b>相对 PM</b>（作业 1 口径：<b>遇 0 相位翻转 180°、遇 1 保持前相不变</b>——先在每格顶标 0°/180° 再画正弦！）。</li>
         <li><b>③ 反向译码与速率</b>：曼彻斯特反译只看每格正中箭头（忽略边界竖线）；10Mb/s 以太网码元速率 = <b>20 Mbaud</b>；M-QAM 速率 <code>R=B·log₂M</code>。</li>
       </ul>
-      <p><b>得分点与避坑：</b>写明约定+逐格对齐+连续相同比特相位/跳变无误。<span class="red">坑：</span>差分曼彻斯特连续 00 长得一模一样；相对 PM 连续 00 相位相反、连续 11 相位相同；波特率单位写 <code>Baud</code> 非 <code>bit/s</code>。</p>
+      <p><b>建议得分点与避坑：</b>写明约定+逐格对齐+连续相同比特相位/跳变无误。<span class="red">坑：</span>差分曼彻斯特连续 00 长得一模一样；相对 PM 连续 00 相位相反、连续 11 相位相同；波特率单位写 <code>Baud</code> 非 <code>bit/s</code>。</p>
     </div>
   </div>
 
   <div class="t-card">
     <div class="t-head">
-      <div class="t-title"><span class="pill mid">No.8</span><span class="tag-red">红字</span><span class="tag-chart">📊图表</span>RIP 距离向量路由表更新算法（含 RIP/OSPF/BGP 对比）</div>
+      <div class="t-title"><span class="pill mid">No.8</span><span class="tag-red">红字</span><span class="tag-chart">图表</span>RIP 距离向量路由表更新算法（含 RIP/OSPF/BGP 对比）</div>
       <span class="ch-tag">第4章-6红 · 5分图表</span>
     </div>
     <div class="t-body">
       <p><b>识别信号：</b>给本路由器路由表与邻居 C 发来的 RIP 路由表，求更新后路由表并写理由；对比 RIP/OSPF/BGP 优缺点与机制。</p>
       <p><b>核心步骤：</b>① <b>造中间表</b>：C 发来所有条目距离 <b>+1</b>（≥16 封顶记 <b>16 不可达</b>），下一跳全改 C。② <b>四铁律合并</b>：新网→直加；原下一跳==C→<b>无条件更新</b>（变大或变 16 也必改）；原下一跳≠C→仅当<b>严格更短</b>才替换（<b>等距保留原项！</b>）；未通告项→保留。③ <b>对比</b>：RIP(IGP/距离向量/≤15跳/邻居/<b>UDP 520</b>)、OSPF(IGP/链路状态/代价/全AS/<b>直封IP 89</b>)、BGP(EGP/路径向量/策略/边界/<b>TCP 179</b>)。</p>
-      <p><b>得分点与避坑：</b>中间表+1(含16封顶)+等距保原项+未通告保留。<span class="red">坑：</span>2017 民间答案 N3 漏加 1 且 N8 错留两条；误以为 OSPF 走 UDP。</p>
+      <p><b>建议得分点与避坑：</b>中间表+1(含16封顶)+等距保原项+未通告保留。<span class="red">坑：</span>2017 民间答案 N3 漏加 1 且 N8 错留两条；误以为 OSPF 走 UDP。</p>
     </div>
   </div>
 
@@ -472,7 +475,7 @@ table {font-size:7.35pt}
     <div class="t-body">
       <p><b>识别信号：</b>给路由表与多个目的 IP 求下一跳；或给路由器直连子网要求自建路由表并转发。</p>
       <p><b>核心步骤：</b>① 心算将路由表按<b>前缀从长到短</b>排序（<code>0.0.0.0/0</code> 默认路由排末）。② <b>速算按位与</b>：255 照抄、0 清零，只把非 255/0 关键字节转二进制做 AND（或查步长区间）。③ 多条命中取<b>前缀最长</b>；全不命中走默认路由。</p>
-      <p><b>得分点与避坑：</b>写出关键字节按位与+最长前缀匹配依据。<span class="red">坑：</span>未排序表中命中短前缀（如 /22）就停手，漏查下方 /24；自建路由表漏写默认路由。</p>
+      <p><b>建议得分点与避坑：</b>写出关键字节按位与+最长前缀匹配依据。<span class="red">坑：</span>未排序表中命中短前缀（如 /22）就停手，漏查下方 /24；自建路由表漏写默认路由。</p>
     </div>
   </div>
   <div class="pfoot">第 4 页 / 共 6 页</div>
@@ -480,17 +483,17 @@ table {font-size:7.35pt}
 
 <!-- ==================== PAGE 5 ==================== -->
 <div class="page">
-  <div class="sec-h">四、17 类题型解法指南（No.10 ~ No.14 · 红字大题）</div>
+  <div class="sec-h">10–14　地址解析与传输计算</div>
 
   <div class="t-card">
     <div class="t-head">
-      <div class="t-title"><span class="pill mid">No.10</span><span class="tag-red">红字新增</span><span class="tag-chart">📊拓扑</span>ARP 协议与跨路由转发（IP 地址与 MAC 地址逐跳变化）</div>
+      <div class="t-title"><span class="pill mid">No.10</span><span class="tag-red">红字新增</span><span class="tag-chart">拓扑</span>ARP 协议与跨路由转发（IP 地址与 MAC 地址逐跳变化）</div>
       <span class="ch-tag">第4章-5红 · 独立专项</span>
     </div>
     <div class="t-body">
       <p><b>识别信号：</b>给含主机、路由器（及可能含交换机）拓扑与各口 IP/MAC，要求填出每段链路的 <code>(源MAC, 目的MAC, 源IP, 目的IP)</code>、ARP 解析次数、请求/响应帧及缓存表。</p>
-      <p><b>核心步骤：</b>① <b>划广播域</b>：以<b>路由器</b>为界（交换机透明转发、<b>不改 IP 也不改 MAC、不隔离 ARP 广播</b>！）。② <b>算 ARP 次数</b>：经 <code>m</code> 台路由器 = <code>m+1</code> 段局域网；空缓存下需 <b><code>m+1</code> 次 ARP</b>（已有缓存或回程顺带已学则 0 次）。③ <b>填四元组表</b>：<b>源 IP、目的 IP 全程不变</b>；每经 1 台路由器，<b>源 MAC 换出口 MAC，目的 MAC 换本段下一跳入口（或终点）MAC</b>。④ <b>ARP 帧</b>：请求为<b>广播</b>（目的 MAC=<code>FF-FF-FF-FF-FF-FF</code>，跨网段时查的是<b>本段默认网关 IP</b> 而非远端终点 IP！），响应为<b>单播</b>；IP 首部无“下一跳 IP”字段，靠 ARP 换 MAC 填帧头。</p>
-      <p><b>得分点与避坑：</b>m+1 次 ARP + 源目 IP 不变 + 源目 MAC 逐跳重封 + 过交换机不变。<span class="red">坑：</span>跨网段 ARP 错查终点 IP；经过交换机误改 MAC；把路由器左口/右口 MAC 写混。</p>
+      <p><b>核心步骤：</b>① <b>划广播域</b>：以<b>路由器</b>为界（同一 VLAN 内二层交换机透明转发、<b>不改 IP 也不改 MAC、不隔离 ARP 广播</b>！）。② <b>算 ARP 次数</b>：经 <code>m</code> 台路由器 = <code>m+1</code> 段局域网；空缓存下需 <b><code>m+1</code> 次 ARP</b>（已有缓存或回程顺带已学则 0 次）。③ <b>填四元组表</b>：<b>源 IP、目的 IP 全程不变</b>；每经 1 台路由器，<b>源 MAC 换出口 MAC，目的 MAC 换本段下一跳入口（或终点）MAC</b>。④ <b>ARP 帧</b>：请求为<b>广播</b>（目的 MAC=<code>FF-FF-FF-FF-FF-FF</code>，跨网段时查的是<b>本段默认网关 IP</b> 而非远端终点 IP！），响应为<b>单播</b>；IP 首部无“下一跳 IP”字段，靠 ARP 换 MAC 填帧头。</p>
+      <p><b>建议得分点与避坑：</b>m+1 次 ARP + 源目 IP 不变 + 源目 MAC 逐跳重封 + 过交换机不变。<span class="red">坑：</span>跨网段 ARP 错查终点 IP；经过交换机误改 MAC；把路由器左口/右口 MAC 写混。</p>
     </div>
   </div>
 
@@ -502,7 +505,7 @@ table {font-size:7.35pt}
     <div class="t-body">
       <p><b>识别信号：</b>给多站 ±1 码片与合成序列 <code>R</code> 解码谁发了 1/0；或给各站发送比特正向合成 <code>R</code> 与验证正交性。</p>
       <p><b>核心步骤：</b>① 数清码片长 <code>m</code>（8 或 4）。② 逐站算规格化内积 <code>(S_i·R)/m</code>（遇 0 跳过加速）：<b>+1→发1，-1→发0，0→未发</b>；正向合成时“发 1 加原码片、发 0 减原码片、静默加 0”逐位叠加。③ 5 秒反向累加验算必严丝合缝等于 <code>R</code>！</p>
-      <p><b>得分点与避坑：</b>逐站写出内积式 ÷m + 区分 -1(发0) 与 0(未发)。<span class="red">坑：</span>负负得正算错符号；4 位码片习惯性错除以 8！</p>
+      <p><b>建议得分点与避坑：</b>逐站写出内积式 ÷m + 区分 -1(发0) 与 0(未发)。<span class="red">坑：</span>负负得正算错符号；4 位码片习惯性错除以 8！</p>
     </div>
   </div>
 
@@ -514,7 +517,7 @@ table {font-size:7.35pt}
     <div class="t-body">
       <p><b>识别信号：</b>求发送/传播时延、电路 vs 分组总时延、CSMA/CD 争用期 <code>2τ</code>、最短有效帧长 <code>L_min</code> / 最大缆长 <code>d_max</code>、退避集合与等待时间。</p>
       <p><b>核心步骤：</b>① 全换国际单位（B×8→bit, km×10³→m, k/M/G→10³/10⁶/10⁹）。② <code>t_send=L/R</code>，<code>τ=d/v</code>；CSMA/CD 争用期必乘 2 得 <code>2τ</code>，<code>L_min=2τ·R</code>，反推 <code>d_max=L_min·v/(2R)</code>。③ 退避：1 争用期 = <code>512/R</code>（10M 为 51.2μs，100M 为 5.12μs），第 c 次碰撞 <code>k=min(c,10)</code>，<code>r∈{0..2^k-1}</code>，满 16 次放弃报错。</p>
-      <p><b>得分点与避坑：</b>单位换算+争用期乘2+分组中间节点 <code>k-1</code>。<span class="red">坑：</span>提高带宽不减传播时延；理论最短帧（如 250 bit）别强改成 64 B。</p>
+      <p><b>建议得分点与避坑：</b>单位换算+争用期乘2+分组中间节点 <code>k-1</code>。<span class="red">坑：</span>提高带宽不减传播时延；理论最短帧（如 250 bit）别强改成 64 B。</p>
     </div>
   </div>
 
@@ -526,7 +529,7 @@ table {font-size:7.35pt}
     <div class="t-body">
       <p><b>识别信号：</b>给带宽 <code>W</code>、信噪比（dB 或比值）或几进制电平 <code>V</code>，求最高波特率、最高比特率、最小带宽或最小信噪比。</p>
       <p><b>核心步骤：</b>① 先把 dB 转真实功率比：<code>S/N = 10^(dB/10)</code>（30dB→1000, 40dB→10000）。② 选公式：无噪给 <code>V</code> 用奈氏 <code>2W·log₂V</code>；有噪给 <code>S/N</code> 用香农 <code>W·log₂(1+S/N)</code>；<b>二者同给必须双算取较小值</b>！③ 换底速算：<code>log₂x = lg(x)/0.30103</code>。</p>
-      <p><b>得分点与避坑：</b>dB 转倍率+移项换底+双限取小。<span class="red">坑：</span>直接把 40 dB 代成 40；2017 民间答案把 30000 漏 0 错算成 225.77 Hz（正解 2257.70 Hz）！</p>
+      <p><b>建议得分点与避坑：</b>dB 转倍率+移项换底+双限取小。<span class="red">坑：</span>直接把 40 dB 代成 40；2017 民间答案把 30000 漏 0 错算成 225.77 Hz（正解 2257.70 Hz）！</p>
     </div>
   </div>
 
@@ -537,8 +540,8 @@ table {font-size:7.35pt}
     </div>
     <div class="t-body">
       <p><b>识别信号：</b>给应用层数据长度与 TCP/UDP/IP/以太网首尾开销，求数据传输效率；或反求效率 ≥ 90%/95% 所需最小应用数据；或给大报文按 MSS 分段/MTU 分片求总效率。</p>
-      <p><b>核心步骤：</b>① <b>记清固定开销</b>：TCP(20)+IP(20)+以太网(18)=<b>58 B</b>；UDP(8)+IP(20)+以太网(18)=<b>46 B</b>；n 层每层 h 字节 → <code>M/(M+nh)</code>。② <b>单帧直算</b>：<code>η = L_app / (L_app + H_total) × 100%</code>；反求 <code>L_app ≥ [η₀/(1-η₀)]·H_total</code>（小数向上取整）。③ <b>区分分段与分片</b>：<b>TCP 按 MSS 分 k 段</b>每段都加 58 B（总开销 <code>58k</code>）；<b>UDP 经 IP 按 MTU 分 k 片</b>则 UDP 8 B 只加 1 次，每片加 IP 20 + 以太网 18 = 38 B（总开销 <code>8+38k</code>），分子始终为纯应用数据 <code>L_app</code>！</p>
-      <p><b>得分点与避坑：</b>开销求和+正确公式+区分分段/分片份数。<span class="red">坑：</span>分子错把 UDP 首部算进应用数据；分母漏加 <code>L_app</code>；以太网 18 B 已含 4 B FCS 勿重复加。</p>
+      <p><b>核心步骤：</b>① <b>无选项、不计填充和前导码</b>：TCP(20)+IP(20)+以太网(18)=<b>58 B</b>；UDP(8)+IP(20)+以太网(18)=<b>46 B</b>；n 层每层 h 字节 → <code>M/(M+nh)</code>。② <b>单帧直算</b>：<code>η = L_app / (L_app + H_total) × 100%</code>；反求 <code>L_app ≥ [η₀/(1-η₀)]·H_total</code>（小数向上取整）。③ <b>区分分段与分片</b>：<b>TCP 满段发送 k=⌈L_app/MSS⌉ 段</b>且每段一帧，每段加 58 B（总开销 <code>58k</code>）；<b>UDP 经 IP 按 MTU 分 k 片</b>则 UDP 8 B 只加 1 次，每片加 IP 20 + 以太网 18 = 38 B（总开销 <code>8+38k</code>），分子始终为纯应用数据 <code>L_app</code>！</p>
+      <p><b>建议得分点与避坑：</b>开销求和+正确公式+区分分段/分片份数。<span class="red">坑：</span>分子错把 UDP 首部算进应用数据；分母漏加 <code>L_app</code>；以太网 18 B 已含 4 B FCS 勿重复加。</p>
     </div>
   </div>
   <div class="pfoot">第 5 页 / 共 6 页</div>
@@ -546,7 +549,7 @@ table {font-size:7.35pt}
 
 <!-- ==================== PAGE 6 ==================== -->
 <div class="page">
-  <div class="sec-h">四、17 类题型解法指南（No.15 ~ No.17 · 黑字客观保底与黑字小题）</div>
+  <div class="sec-h">15–17　默写与客观题</div>
 
   <div class="t-card">
     <div class="t-head">
@@ -579,7 +582,7 @@ table {font-size:7.35pt}
     </div>
   </div>
 
-  <div class="sec-h" style="border-left-color:#ea580c;background:#fff7ed;color:#9a3412;">五、🎨 考场三大必考亲手画图题抢分规范（零扣分模板）</div>
+  <div class="sec-h" style="border-left-color:#ea580c;background:#fff7ed;color:#9a3412;">五、三类画图题的检查步骤</div>
   <div class="grid3">
     <div class="box draw-box">
       <b style="color:#c2410c;">1. No.7 模拟与数字波形图</b>

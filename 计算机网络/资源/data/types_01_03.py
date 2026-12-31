@@ -425,7 +425,7 @@ TYPES_01_03 = [
                 "qid": "T2-3",
                 "source": "自拟题 [贴合 S1 2022大纲第4章“TCP封装 + 非20B首部”变式]",
                 "ans_type": "自行推导并 Python 核验",
-                "stem": "某主机通过 <b>HTTP</b> 发送 <code>3400 B</code> 应用层报文（假定传输层未预先分段，直接封装 20 B 固定首部），网络层 IPv4 首部包含 <code>4 B</code> 可选字段（故 IP 首部总长 <code>24 B</code>）。该数据报经过 MTU = <code>1200 B</code> 的网络时，求分片数及各片的数据长度、总长度、MF 与片偏移。",
+                "stem": "某主机通过 <b>HTTP</b> 发送 <code>3400 B</code> 应用层报文（假定传输层未预先分段，直接封装 20 B 固定首部），网络层 IPv4 首部包含 <code>4 B</code> 可选字段（假定各片均复制该选项，每片 IP 首部总长 <code>24 B</code>）。该数据报经过 MTU = <code>1200 B</code> 的网络时，求分片数及各片的数据长度、总长度、MF 与片偏移。",
                 "answer": "HTTP 使用 <b>TCP</b>（首部 20 B），故原 IP 数据长 = <code>3400 + 20 = 3420 B</code>。每片 IP 首部 <code>24 B</code>，单片最大数据 = <code>1200 - 24 = 1176 B</code>（<code>1176 ÷ 8 = 147</code>，恰好整除）。共分 <b>3 片</b>：<table class='ans-tbl'><tr><th>片号</th><th>数据长度 (B)</th><th>总长度 (B)</th><th>MF</th><th>片偏移</th></tr><tr><td>1</td><td>1176</td><td>1200</td><td>1</td><td>0</td></tr><tr><td>2</td><td>1176</td><td>1200</td><td>1</td><td>147</td></tr><tr><td>3</td><td>1068</td><td>1092</td><td>0</td><td>294</td></tr></table>",
                 "steps": [
                     "判断 HTTP 基于 TCP，加上 20 B TCP 首部得 IP 净荷 = 3420 B。",

@@ -59,9 +59,9 @@ window.EXAM_DATA = {
         "教材 P47 例2.21",
         "第2章 §2.3.2"
       ],
-      "rankReason": "黑板明示必考大题且直接点名教材 P47 例2.21；在 2020A、2012A 连续出现，用“Π求交→补集转Σ”流水线几乎稳拿满分。",
+      "rankReason": "黑板明示必考大题且直接点名教材 P47 例2.21；在 2020A、2012A 连续出现，合取时把各条件的成假编号取并集，再取补集得到可行编号。",
       "conceptLesson": {
-        "intro": "这类题的核心任务就一句话：<strong>把一堆中文选人条件翻译成 0/1 数学开关，筛掉所有违规组合，留下全部合法方案。</strong>零基础完全不用怕“主析取范式/主合取范式”这两个吓人的名字——你只要把它们当成<strong>“合格名单 $\\Sigma$”</strong>和<strong>“淘汰黑名单 $\\Pi$”</strong>就行！",
+        "intro": "<strong>先试一步</strong>　甲参加就必须有乙陪同。两人都不来算违规吗？<details class=\"starter\"><summary>核对思路</summary>依次用 1 表示参加、0 表示不参加。甲来而乙不来（10）才违规。00、01、11 都合法，按二进制编号就是 0、1、3。每个合法行写成一个只在该行成立的式子，称为极小项。例如 01 就是“甲不来且乙来”。把这些式子用“或”连起来便是主析取范式。</details>",
         "table": {
           "headers": [
             "概念/句式",
@@ -437,7 +437,7 @@ window.EXAM_DATA = {
       ],
       "rankReason": "黑板明示必考大题且专门括号强调“写出依据”；在全部 4 套《离散(一)》历年卷出现 4/4 次，按步给分（每步 1–2 分）。",
       "conceptLesson": {
-        "intro": "自然推理系统 $P$ 就像<strong>玩一张张合法的“逻辑多米诺骨牌”</strong>：给你几张已知手牌（前提），你只能用规定的 10 来条出牌规则，把它们一步步碰撞、拆解、组合，直到亮出目标牌（结论）。<strong>黑板特别提醒“写出依据”</strong>，意思就是每打出一张牌，必须在右边写明“用了前面哪几张牌 + 哪条规则”！",
+        "intro": "<strong>先试一步</strong>　已知“下雨就停赛”和“今天下雨”。怎样写出停赛的依据？<details class=\"starter\"><summary>核对思路</summary>令 p 表示下雨，q 表示停赛。<br>① p → q　前提<br>② p　前提<br>③ q　由①②，用假言推理。<br>若①改为 (p ∧ r) → q，就得先凑齐 p 和 r。训练题中先圈出箭头左边的整个式子，再找能推出它的行。</details>",
         "table": {
           "headers": [
             "高频规则名（直接写进依据栏）",
@@ -684,6 +684,11 @@ window.EXAM_DATA = {
               "title": "第 3 步：拿 $\\neg r$ 撞 $s\\to r$，一步拒取式搞定 $\\neg s$",
               "why": "后件 $r$ 被 $\\neg r$ 否定，直接由拒取式推出前件的否定 $\\neg s$！",
               "detail": "⑧ $s \\to r$ （前提引入）<br>\n⑨ $\\neg s$ （⑦⑧ 拒取式，得证！）"
+            },
+            {
+              "title": "迁移练习 · 撤销假设",
+              "why": "自拟，以下为自行推导。由 A∨B、A→C、D→(B→C) 证 D→(C∨E)。假设 D 后缺哪条箭头？",
+              "detail": "<details><summary>先在纸上作答，再展开核对</summary>① 暂设 D。② 由①和第三前提用假言推理得 B→C。③ 用前两前提及②作构造性二难得 C∨C。④ 由③幂等得 C。⑤ 由④附加得 C∨E。⑥ 撤销①，用条件证明法把①到⑤写成 D→(C∨E)。</details>"
             }
           ],
           "examAnswer": "证明：\n<div class=\"proof-table\">\n<div><span>① $\\neg r \\leftrightarrow p$</span><span>前提引入</span></div>\n<div><span>② $(\\neg r \\to p) \\land (p \\to \\neg r)$</span><span>① 等价等值式置换</span></div>\n<div><span>③ $p \\to \\neg r$</span><span>② 化简</span></div>\n<div><span>④ $p \\lor q$</span><span>前提引入</span></div>\n<div><span>⑤ $q \\to \\neg r$</span><span>前提引入</span></div>\n<div><span>⑥ $\\neg r \\lor \\neg r$</span><span>③④⑤ 构造性二难</span></div>\n<div><span>⑦ $\\neg r$</span><span>⑥ 幂等律置换</span></div>\n<div><span>⑧ $s \\to r$</span><span>前提引入</span></div>\n<div><span>⑨ $\\neg s$</span><span>⑦⑧ 拒取式</span></div>\n</div>\n故推理有效，$\\neg s$ 为有效结论。",
@@ -780,7 +785,7 @@ window.EXAM_DATA = {
       ],
       "rankReason": "黑板明示必考大题且直接点名教材例 6.10；在全部 4 套《离散(二)》历年卷出现 4/4 次，纯机械矩阵运算、稳拿满分。",
       "conceptLesson": {
-        "intro": "把一张画满箭头的有向图搬进矩阵表格里，就能用纯算术乘法直接数出“从 A 点走 $l$ 步到 B 点一共有几条路”，再也不用靠眼睛在图上数漏！本类题是<strong>全卷最稳的机械送分大题</strong>。",
+        "intro": "<strong>先试一步</strong>　只有三条箭头 A → B、B → C、A → C。从 A 恰走两步到 C 有几种走法？<details class=\"starter\"><summary>核对思路</summary>直达只走一步。按中间点 A、B、C 的顺序，第一步可走的次数为 [0,1,1]，从这些点再走到 C 的次数为 [1,1,0]。对应相乘配对两段路，再求和合并不同中间点，得 0×1 + 1×1 + 1×0 = 1。这就是邻接矩阵的 A 行乘 C 列。</details>",
         "table": {
           "headers": [
             "概念/矩阵",
@@ -981,6 +986,11 @@ window.EXAM_DATA = {
               "title": "第 4 步：算 $B_3$ 得 $P$ 并完成连通性分类",
               "why": "加完 $B_3$ 后，右下角 $b_{44}^{(3)}=0$，写 $P$ 时务必把 $p_{44}$ 改成 1！",
               "detail": "$$B_3 = A+A^2+A^3 = \\begin{bmatrix} 4 & 3 & 2 & 0 \\\\ 2 & 1 & 1 & 0 \\\\ 3 & 2 & 1 & 0 \\\\ 7 & 4 & 3 & 0 \\end{bmatrix} \\Longrightarrow P = \\begin{bmatrix} 1 & 1 & 1 & 0 \\\\ 1 & 1 & 1 & 0 \\\\ 1 & 1 & 1 & 0 \\\\ 1 & 1 & 1 & 1 \\end{bmatrix}$$\n第 4 列含 0 $\\Rightarrow$ <strong>非强连通</strong>；但第 4 行全为 1 且前 3 点互相可达，故对任意 $i\\neq j$ 至少一方向为 1 $\\Rightarrow$ <strong>单向连通</strong>（从而也弱连通）。"
+            },
+            {
+              "title": "迁移练习 · 五点链的截断位置",
+              "why": "自拟，以下为自行推导。给 1→2→3→4→5。只看前三次幂能判定 1 到不了 5 吗？加边 3→1 后怎样核对长三回路？",
+              "detail": "<details><summary>先在纸上作答，再展开核对</summary>原链从 1 走一至四步依次只到 2、3、4、5，因此前三次幂的 (1,5) 都是 0，第四次才是 1。删去绕圈段不影响可达性，五点最多查四步，另计原地可达。加边后 1231、2312、3123 各贡献一次，4、5 不能返回，三次幂对角线为 1、1、1、0、0，合计 3。</details>"
             }
           ],
           "examAnswer": "解：写出邻接矩阵并计算幂次：\n$$A=\\begin{bmatrix}1&1&0&0\\\\0&0&1&0\\\\1&0&0&0\\\\1&0&2&0\\end{bmatrix},\\ A^2=\\begin{bmatrix}1&1&1&0\\\\1&0&0&0\\\\1&1&0&0\\\\3&1&0&0\\end{bmatrix},\\ A^3=\\begin{bmatrix}2&1&1&0\\\\1&1&0&0\\\\1&1&1&0\\\\3&3&1&0\\end{bmatrix}$$\n(1) $v_1\\to v_2$ 长为 3 的通路有 1 条，$v_1\\to v_3$ 有 1 条，$v_1$ 到自身长为 3 的回路有 2 条；<br>\n(2) $D$ 中长为 3 的通路共有 $4+2+3+7=16$ 条，其中回路有 $2+1+1+0=4$ 条；<br>\n(3) $B_3 = A+A^2+A^3 = \\begin{bmatrix}4&3&2&0\\\\2&1&1&0\\\\3&2&1&0\\\\7&4&3&0\\end{bmatrix}$，故可达矩阵 $P=\\begin{bmatrix}1&1&1&0\\\\1&1&1&0\\\\1&1&1&0\\\\1&1&1&1\\end{bmatrix}$。因 $P$ 不全为 1，故不是强连通图；因 $\\forall i\\neq j$ 有 $p_{ij}=1$ 或 $p_{ji}=1$，故为单向连通图（亦为弱连通图）。",
@@ -1111,7 +1121,7 @@ window.EXAM_DATA = {
       ],
       "rankReason": "黑板明示必考大题“函数复合、单射、满射证明”；在全部 4 套《离散(一)》历年卷出现 4/4 次，但极易混淆右复合顺序，专项训练防崩盘收益极高。",
       "conceptLesson": {
-        "intro": "<strong>全卷最高危的防踩坑课！</strong> 高等数学里 $(g\\circ f)(x) = g(f(x))$，但本校屈婉玲《离散数学》教材、封老师课件与近年真题统一采用<strong>右复合（先左后右）</strong>：对 $f:A\\to B,\\ g:B\\to C$，写做 $f\\circ g: A\\to C$，算的时候是<strong>先算左边的 $f$，再算右边的 $g$</strong>，即 $(f\\circ g)(x) = g(f(x))$！只要先画一条“三集合传送带”，全类证明闭着眼都能写！",
+        "intro": "<strong>先试一步</strong>　先用 f 把 1 和 2 都送到 a，再用 g 把 a 送到红色。第二步能让两个输入得到不同颜色吗？<details class=\"starter\"><summary>核对思路</summary>同一输入 a 经过函数 g 只能得到一个输出。不同输入总有不同输出叫单射，这里复合函数失去了单射性。本课程写 (f ∘ g)(x) = g(f(x))，先左后右。要证明第一步没有合并输入，可先设 f(x₁) = f(x₂)，再对两边同时用 g。</details>",
         "table": {
           "headers": [
             "性质（对 $h:X\\to Y$）",
@@ -1272,6 +1282,11 @@ window.EXAM_DATA = {
               "title": "第 3 步：看图秒懂 (3) —— 构造“1 → 2 → 1”极小有限集反例",
               "why": "想让 $f$ 漏掉 $B$ 里的一个点（非满射），同时让 $g$ 把两个点撞成一点（非单射），但整体从 $A$ 到 $C$ 还是 1 对 1（双射）——最简规模就是 $|A|=1, |B|=2, |C|=1$！",
               "detail": "<svg viewBox=\"0 0 380 120\" class=\"graph-svg\" style=\"max-width:400px\" aria-label=\"有限集反例映射图\">\n  <defs>\n    <marker id=\"arrC\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto\">\n      <path d=\"M 0 1 L 10 5 L 0 9 z\" fill=\"#b91c1c\"/>\n    </marker>\n  </defs>\n  <rect x=\"20\" y=\"22\" width=\"70\" height=\"76\" rx=\"14\" fill=\"#eff6ff\" stroke=\"#1d4ed8\" stroke-width=\"1.8\"/>\n  <rect x=\"155\" y=\"22\" width=\"70\" height=\"76\" rx=\"14\" fill=\"#f0fdfa\" stroke=\"#0f766e\" stroke-width=\"1.8\"/>\n  <rect x=\"290\" y=\"22\" width=\"70\" height=\"76\" rx=\"14\" fill=\"#fef3c7\" stroke=\"#d97706\" stroke-width=\"1.8\"/>\n  <text x=\"55\" y=\"15\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"#1e3a8a\">A={1}</text>\n  <text x=\"190\" y=\"15\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"#0f766e\">B={a, b}</text>\n  <text x=\"325\" y=\"15\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"#b45309\">C={c}</text>\n  <circle cx=\"55\" cy=\"60\" r=\"10\" fill=\"#fff\" stroke=\"#1d4ed8\"/><text x=\"55\" y=\"64\" text-anchor=\"middle\" font-size=\"12\">1</text>\n  <circle cx=\"190\" cy=\"43\" r=\"10\" fill=\"#fff\" stroke=\"#0f766e\"/><text x=\"190\" y=\"47\" text-anchor=\"middle\" font-size=\"12\">a</text>\n  <circle cx=\"190\" cy=\"79\" r=\"10\" fill=\"#fee2e2\" stroke=\"#b91c1c\"/><text x=\"190\" y=\"83\" text-anchor=\"middle\" font-size=\"12\" fill=\"#991b1b\">b</text>\n  <circle cx=\"325\" cy=\"60\" r=\"10\" fill=\"#fff\" stroke=\"#d97706\"/><text x=\"325\" y=\"64\" text-anchor=\"middle\" font-size=\"12\">c</text>\n  <line x1=\"66\" y1=\"58\" x2=\"177\" y2=\"44\" stroke=\"#b91c1c\" stroke-width=\"2\" marker-end=\"url(#arrC)\"/>\n  <line x1=\"201\" y1=\"45\" x2=\"312\" y2=\"58\" stroke=\"#b91c1c\" stroke-width=\"2\" marker-end=\"url(#arrC)\"/>\n  <line x1=\"201\" y1=\"77\" x2=\"312\" y2=\"62\" stroke=\"#b91c1c\" stroke-width=\"2\" marker-end=\"url(#arrC)\"/>\n  <text x=\"122\" y=\"42\" text-anchor=\"middle\" font-size=\"11\" fill=\"#b91c1c\">f (漏掉b,非满)</text>\n  <text x=\"258\" y=\"42\" text-anchor=\"middle\" font-size=\"11\" fill=\"#b91c1c\">g (a,b撞车,非单)</text>\n  <text x=\"190\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#475569\">复合 f∘g：1↦c（双射！），但 f 非满射、g 非单射</text>\n</svg><br>取 $A=\\{1\\},\\ B=\\{a, b\\},\\ C=\\{c\\}$，定义 $f(1)=a$，$g(a)=g(b)=c$：<br>\n• 检验 $f\\circ g$: $(f\\circ g)(1)=g(f(1))=g(a)=c$，是 $A\\to C$ 的<strong>双射</strong>；<br>\n• 检验 $f$: $b\\in B$ 无原像，故 $f$ <strong>不是满射</strong>；<br>\n• 检验 $g$: $a\\neq b$ 但 $g(a)=g(b)=c$，故 $g$ <strong>不是单射</strong>。"
+            },
+            {
+              "title": "迁移练习 · 补全中间集合",
+              "why": "自拟，以下为自行推导。给 A → B → C，依次用 f、g。若整链双射，分别加“g 不撞值”和“f 覆盖 B”，证明另一段也双射。各从哪个集合取元素？",
+              "detail": "<details><summary>先在纸上作答，再展开核对</summary>本题前两步已得 f 单、g 满。① 加 g 单。任取 b∈B，先算 g(b)∈C，由整链满取 a 使 g(f(a))=g(b)。因 g 单，消去 g 得 f(a)=b，故 f 也满。② 改加 f 满。设 g(u)=g(v)，u,v∈B。分别取 a,d∈A 使 f(a)=u、f(d)=v。代入得 g(f(a))=g(f(d))，由整链单得 a=d，故 u=v，g 也单。整链若是恒等映射，每个元素恰有自身一个原像，也可这样分析。</details>"
             }
           ],
           "examAnswer": "解：(1) 任取 $a_1,a_2\\in A$，若 $f(a_1)=f(a_2)$，因 $g$ 为函数，故 $g(f(a_1))=g(f(a_2))$，即 $(f\\circ g)(a_1)=(f\\circ g)(a_2)$。由 $f\\circ g$ 单射得 $a_1=a_2$，故 $f$ 是单射。<br>\n(2) 任取 $c\\in C$，因 $f\\circ g$ 满射，存在 $a\\in A$ 使 $(f\\circ g)(a)=g(f(a))=c$。令 $b=f(a)\\in B$，则 $g(b)=c$，故 $g$ 是满射。<br>\n(3) 反例：取 $A=\\{1\\},\\ B=\\{a,b\\},\\ C=\\{c\\}$，$f=\\{\\langle 1,a\\rangle\\},\\ g=\\{\\langle a,c\\rangle,\\langle b,c\\rangle\\}$。此时 $f\\circ g=\\{\\langle 1,c\\rangle\\}$ 为双射，但 $b\\notin\\operatorname{ran}f$（$f$ 非满射），且 $g(a)=g(b)=c$（$g$ 非单射）。",
@@ -1382,7 +1397,7 @@ window.EXAM_DATA = {
       ],
       "rankReason": "黑板明示必考大题且板书“子群证明题：定理一、定理二，H ≤ G，H = { ... }”；在全部 4 套《离散(二)》历年卷出现 4/4 次，三步模板极其固定。",
       "conceptLesson": {
-        "intro": "什么叫<strong>子群（$H \\le G$）</strong>？大白话就是：大俱乐部 $G$ 本身是一个群（满足封闭、结合、有单位元 $e$、人人有逆元），现在从里面圈出一小拨成员 $H$，如果这小拨人<strong>自己关起门来用同一个运算依然构成群</strong>，就叫 $H$ 是 $G$ 的子群！好消息是：因为大俱乐部 $G$ 已经自带结合律，平时根本不用查全部 4 条——只用<strong>判定定理一</strong>或<strong>判定定理二</strong>两招就能秒杀！",
+        "intro": "<strong>先试一步</strong>　整数在加法下构成群。任取两个偶数相减，还会是偶数吗？<details class=\"starter\"><summary>核对思路</summary>写 x = 2m、y = 2n，其中 m、n 为整数。x − y = 2(m − n)，括号里仍为整数，所以结果是偶数。0 = 2×0 也说明集合非空。加法中 y 的逆元是 −y，因为两者相加为 0。换成一般群运算 *，减法对应 x * y⁻¹。</details>",
         "table": {
           "headers": [
             "判定工具",
@@ -1499,6 +1514,11 @@ window.EXAM_DATA = {
               "title": "第 4 步：附赠“从子群定义 4 条公理直接证”的思路（为测试 3 铺路！）",
               "why": "如果考题额外要求“从子群的定义证明”（而不是调用判定定理），只需把上面 3 步加上一句话——<strong>结合律继承</strong>：",
               "detail": "① 单位元：$e\\in C$（第 1 步已证）；② 封闭性：$ab\\in C$（第 2 步已证）；③ 逆元：$a^{-1}\\in C$（第 3 步已证）；④ <strong>结合律</strong>：因 $C\\subseteq G$ 且群运算在 $G$ 上可结合，故在 $C$ 上必可结合。四条公理全满，故 $C\\le G$！（注意：判定定理一本身就是因为“非空+封闭+逆元 $\\Rightarrow \\exists a\\in H,\\ aa^{-1}=e\\in H$”才省掉了单位元与结合律！）"
+            },
+            {
+              "title": "复核判定法为什么有效",
+              "why": "若只允许由定义判子群，必须恢复单位元、逆元和乘法封闭。",
+              "detail": "设非空集合 K 对 xy⁻¹ 封闭。取 t∈K，代入 x=y=t 得 e∈K。再代入 x=e、y=t 得 t⁻¹∈K。任取 a,b∈K，代入 x=a、y=b⁻¹，得到 a(b⁻¹)⁻¹=ab∈K。结合律由原群继承。"
             }
           ],
           "examAnswer": "证明：显然 $C\\subseteq G$。<br>\n(1) 设 $e$ 为群 $G$ 的单位元，对任意 $x\\in G$ 有 $ex=x=xe$，故 $e\\in C$，$C$ 是 $G$ 的非空子集。<br>\n(2) 任取 $a,b\\in C$，对任意 $x\\in G$ 有 $ax=xa,\\ bx=xb$，于是\n$$(ab)x = a(bx) = a(xb) = (ax)b = (xa)b = x(ab)$$\n故 $ab\\in C$。<br>\n(3) 任取 $a\\in C$，对任意 $x\\in G$，由 $ax=xa$ 两端同时左乘、右乘 $a^{-1}$ 得：\n$$a^{-1}(ax)a^{-1} = a^{-1}(xa)a^{-1} \\implies (a^{-1}a)xa^{-1} = a^{-1}x(aa^{-1}) \\implies xa^{-1} = a^{-1}x$$\n故 $a^{-1}\\in C$。<br>\n综上所述，根据子群判定定理一，得证 $C\\le G$。",
@@ -1513,7 +1533,7 @@ window.EXAM_DATA = {
         },
         {
           "id": "T5-TR2",
-          "title": "训练 2（加法群 + 交换群幂次双演练）：对称矩阵子群 & 交换群平方子集",
+          "title": "训练 2（加法群 + 交换群幂次双演练）：对称矩阵子群 & 交换群中平方为单位元的元素",
           "source": "原题+拓展：[S10] 课件《第14章.3.2》P81 对称矩阵原题（附加(2)交换群二阶子集以对齐交换群幂律）",
           "answerOrigin": "第(1)问为课件原答，第(2)问为自行推导参考答案（均已核验）",
           "target": "掌握加法群用判定定理二写 $A-B\\in H$ 的套路，并提前演练“交换群中 $(ab^{-1})^k=a^k(b^{-1})^k$”的核心变形！",
@@ -1542,6 +1562,16 @@ window.EXAM_DATA = {
               "title": "第 2 步：证明 (2) —— 显式调用“交换群条件”完成 $(ab^{-1})^2 = e$",
               "why": "在一般非交换群里 $(ab^{-1})^2 = ab^{-1}ab^{-1}$ 根本拆不开！正因为题干给了<strong>交换群</strong>，才满足 $(ab^{-1})^2 = a^2(b^{-1})^2$！",
               "detail": "① <strong>非空</strong>：显然 $H_2\\subseteq G$；因 $e^2 = e$，故 $e\\in H_2$，$H_2$ 非空。<br>\n② <strong>判定定理二</strong>：任取 $a, b\\in H_2$，则 $a^2 = e$ 且 $b^2 = e$。因为 $G$ 是<strong>交换群</strong>，有：\n$$(ab^{-1})^2 = a^2 (b^{-1})^2 = a^2 (b^2)^{-1} = e \\cdot e^{-1} = e \\cdot e = e$$\n故 $ab^{-1}\\in H_2$！由子群判定定理二得 $H_2 \\le G$。"
+            },
+            {
+              "title": "换个条件，求平方的像集",
+              "why": "原题检查 x²=e，现在改成问哪些元素能写成平方，须给出平方根作为见证。",
+              "detail": "在交换群中令 K={a² | a∈G}。e=e²∈K。任取 x=a²、y=b²，则 xy⁻¹=aa b⁻¹b⁻¹=a b⁻¹a b⁻¹=(ab⁻¹)²。中间换序用到了交换律，ab⁻¹∈G 就是所需的根，故 K 为子群。"
+            },
+            {
+              "title": "迁移练习 · 指数变号",
+              "why": "自拟，以下为自行推导。交换群中改取负三次幂，能否仍用底数构造见证？指数为零呢？",
+              "detail": "<details><summary>先在纸上作答，再展开核对</summary>令 x=a⁻³、y=b⁻³，单位元 e=e⁻³ 在集合内。xy⁻¹=a⁻³b³=(a⁻¹b)³=(ab⁻¹)⁻³，合并三份因子用了交换律。同样可将三份改为任意正整数份。指数为零时只有 e，ee⁻¹=e，仍封闭。</details>"
             }
           ],
           "examAnswer": "证明：<br>\n(1) 显然 $H_1\\subseteq M_2(\\mathbb{R})$。2 阶零矩阵 $O$ 满足 $O^T=O$，故 $O\\in H_1$，$H_1$ 非空。任取 $A,B\\in H_1$，有 $A^T=A,\\ B^T=B$，则 $(A-B)^T = A^T-B^T = A-B$，故 $A+(-B)=A-B\\in H_1$。由子群判定定理二得 $H_1\\le G$。<br>\n(2) 显然 $H_2\\subseteq G$。因 $e^2=e$，故 $e\\in H_2$，$H_2$ 非空。任取 $a,b\\in H_2$，有 $a^2=e,\\ b^2=e$。因 $G$ 为交换群，有 $(ab^{-1})^2 = a^2(b^{-1})^2 = a^2(b^2)^{-1} = e\\cdot e^{-1} = e$，故 $ab^{-1}\\in H_2$。由子群判定定理二得 $H_2\\le G$。",
@@ -1584,6 +1614,11 @@ window.EXAM_DATA = {
               "title": "第 2 步：拉回原身 $a, b\\in H$，用同态性质把 $xy^{-1}$ 揉成 $f(ab^{-1})$",
               "why": "想证 $xy^{-1}\\in f(H)$，只需把它写成 $f(\\text{某个 } H \\text{ 中元素})$！",
               "detail": "任取 $x, y\\in f(H)$，由像的定义，存在 $a, b\\in H$ 使得 $f(a)=x,\\ f(b)=y$。<br>\n由群同态性质（$f(b)^{-1}=f(b^{-1})$ 与 $f(a)f(b^{-1})=f(ab^{-1})$）：\n$$xy^{-1} = f(a)(f(b))^{-1} = f(a)f(b^{-1}) = f(ab^{-1})$$\n因 $H\\le G_1$ 且 $a, b\\in H$，由子群判定定理二知 $ab^{-1}\\in H$，所以 $f(ab^{-1})\\in f(H)$，即 $xy^{-1}\\in f(H)$。<br>\n根据<strong>子群判定定理二</strong>，得证 $f(H) \\le G_2$。"
+            },
+            {
+              "title": "迁移练习 · 固定点集",
+              "why": "自拟，以下为自行推导。同态 h 把群映到自身。若 h(x)=x、h(y)=y，怎样验证固定点集对 xy⁻¹ 封闭？",
+              "detail": "<details><summary>先在纸上作答，再展开核对</summary>h(e)=h(e)h(e)，左消去 h(e) 得 h(e)=e，故集合非空。h(y)h(y⁻¹)=h(e)=e，所以 h(y⁻¹)=h(y)⁻¹。于是 h(xy⁻¹)=h(x)h(y)⁻¹=xy⁻¹，按判定定理二即为子群。若等号两侧都有映射，就分别展开两侧再比较。</details>"
             }
           ],
           "examAnswer": "证明：显然 $f(H)\\subseteq G_2$。因为 $H\\le G_1$，所以 $G_1$ 的单位元 $e_1\\in H$，故 $f(e_1)\\in f(H)$，$f(H)$ 是 $G_2$ 的非空子集。<br>\n任取 $x, y\\in f(H)$，则存在 $a, b\\in H$ 使得 $f(a)=x,\\ f(b)=y$。由群同态性质知 $(f(b))^{-1}=f(b^{-1})$，于是：\n$$xy^{-1} = f(a)(f(b))^{-1} = f(a)f(b^{-1}) = f(ab^{-1})$$\n又因为 $H\\le G_1$ 且 $a, b\\in H$，所以 $ab^{-1}\\in H$，从而 $xy^{-1}=f(ab^{-1})\\in f(H)$。<br>\n由子群判定定理二可知，$f(H)\\le G_2$。",
@@ -1680,7 +1715,7 @@ window.EXAM_DATA = {
       ],
       "rankReason": "客观题合计 50 分（15 空占 30 分）；本板块在 2020A、2012A 客观题中占比最高，涵盖关系性质、商集、右复合值域、反函数与偏序哈斯图等必考得分点。",
       "conceptLesson": {
-        "intro": "<strong>二元关系 $R$ 本质就是一张“带箭头的有向边清单”</strong>：有序对 $\\langle x,y\\rangle\\in R$ 就表示画一条从 $x$ 指向 $y$ 的箭头 $x\\to y$。而<strong>函数</strong>就是一种特殊关系（每个出发点恰有唯一一条出边）。零基础先把下面两张速查表记牢，客观题 15 分稳稳到手！",
+        "intro": "<strong>先试一步</strong>　在集合 {1,2,3} 上只画 1 → 2 和 2 → 3。能否说图里有 1 → 3？<details class=\"starter\"><summary>核对思路</summary>不能。关系是已列出的有序对的集合，此处只有 (1,2) 和 (2,3)。传递性要求每条两步路线都有对应的直接箭头。此处缺 (1,3)，所以不传递。补上后再检查有没有新出现的两步路线。</details>",
         "table": {
           "headers": [
             "性质 / 关系类型",
@@ -1804,6 +1839,16 @@ window.EXAM_DATA = {
               "title": "第 2 步：逐项填写 A/B/C/D 四性质核验表",
               "why": "逐条按定义代算，给出明确“成立证明”或“具体反例”，绝不凭感觉猜。",
               "detail": "<table class=\"mini-table\">\n<thead><tr><th>选项与性质</th><th>检验算式 / 反例</th><th>结论</th></tr></thead>\n<tbody>\n<tr class=\"hl-ok\"><td><strong>A. 反自反性</strong></td><td>若 $\\langle x,x\\rangle\\in R$ 则 $x=x+1 \\Rightarrow 0=1$（矛盾），故 $\\forall x\\in\\mathbb{N},\\ \\langle x,x\\rangle\\notin R$</td><td><strong>成立（选 A）</strong></td></tr>\n<tr><td><strong>B. 对称性</strong></td><td>$\\langle 0,1\\rangle\\in R$（因 $1=0+1$），但 $\\langle 1,0\\rangle\\notin R$（因 $0\\neq 1+1$）</td><td>不成立（排 B）</td></tr>\n<tr class=\"hl-ok\"><td><strong>C. 反对称性</strong></td><td>假设 $\\langle x,y\\rangle\\in R$ 且 $\\langle y,x\\rangle\\in R$，则 $y=x+1$ 且 $x=y+1$，相加得 $0=2$（不可能！）。蕴含式前件恒假，故反对称成立</td><td><strong>成立（选 C）</strong></td></tr>\n<tr><td><strong>D. 传递性</strong></td><td>$\\langle 0,1\\rangle\\in R$ 且 $\\langle 1,2\\rangle\\in R$，但 $\\langle 0,2\\rangle\\notin R$（因 $2\\neq 0+1$）</td><td>不成立（排 D）</td></tr>\n</tbody></table>"
+            },
+            {
+              "title": "扩展到传递闭包",
+              "why": "在 {1,2,3} 上限制原关系。用 Warshall 算法补齐所有可经中间点到达的有序对，行表示起点，列表示终点，1 表示有边。",
+              "detail": "<pre>起始        允许经 2 后\n0 1 0       0 1 1\n0 0 1       0 0 1\n0 0 0       0 0 0</pre>依次允许经过 1、2、3。1 无入边，不更新。因 (1,2) 与 (2,3) 均为 1，把 (1,3) 置 1。3 无出边，不更新。右表即最小的包含原关系的传递关系。"
+            },
+            {
+              "title": "迁移练习 · 关系的多重身份",
+              "why": "自拟，以下为自行推导。集合 {甲,乙} 上只给 (甲,甲)。补入 (乙,乙) 前后，核对四种性质和每个输入的输出数。",
+              "detail": "<details><summary>先在纸上作答，再展开核对</summary>原来乙没有自环也没有输出，故不自反且不是全域函数。补后两点都有自环。反向仍是原环，故对称；不同点之间无双向边，故反对称；接两步仍是原环，故传递。自反、对称、传递组成等价关系，自反、反对称、传递组成偏序。每个输入唯一输出，故也是函数。</details>"
             }
           ],
           "examAnswer": "答：<strong>AC</strong>。<br>\n（理由：对任意 $x\\in\\mathbb{N}$ 有 $x\\neq x+1$，故反自反；不可能同时满足 $y=x+1$ 与 $x=y+1$，故反对称；$\\langle 0,1\\rangle\\in R$ 而 $\\langle 1,0\\rangle\\notin R$，故不对称；$\\langle 0,1\\rangle,\\langle 1,2\\rangle\\in R$ 而 $\\langle 0,2\\rangle\\notin R$，故不传递。）",
@@ -1857,6 +1902,11 @@ window.EXAM_DATA = {
               "title": "第 3 步：拆解“反之亦然”，用极小函数反例击破命题 (3)",
               "why": "前半句“$f,g$ 满射 $\\Rightarrow f\\circ g$ 满射”为真；但“反之亦然”要求逆命题“$f\\circ g$ 满射 $\\Rightarrow f,g$ 都满射”也成立——我们在 $B$ 中多放一个没人映射到的点即可反驳 $f$ 满射。",
               "detail": "取 $A=\\{1\\},\\ B=\\{a,b\\},\\ C=\\{c\\}$，定义 $f(1)=a$，$g(a)=c,\\ g(b)=c$：\n<ul>\n<li>复合 $(f\\circ g)(1) = g(f(1)) = g(a) = c$，覆盖了 $C=\\{c\\}$，故 $f\\circ g$ 是<strong>满射</strong>（甚至是双射）；</li>\n<li>但 $B$ 中元素 $b$ 没有原像，故 $f$ <strong>不是满射</strong>（且 $g(a)=g(b)$ 故 $g$ 不是单射）！</li>\n</ul>\n因此逆命题不成立，<strong>(3) 判 ×</strong>。"
+            },
+            {
+              "title": "迁移练习 · 反向箭头",
+              "why": "自拟，以下为自行推导。传递关系中已有 a→b→c。全部反向后，从 c 到 a 的直达边从哪来？若两次映射合起来可逆，中间能否有多余元素？",
+              "detail": "<details><summary>先在纸上作答，再展开核对</summary>原关系必有 a→c，反向即 c→a。因 a,b,c 任意，反向两步仍能接通。另看 {0}→{甲,乙}→{1}，0 只到甲，甲乙都到 1。整链 0→1 可逆，首段漏乙、末段合并两点。</details>"
             }
           ],
           "examAnswer": "答：(1) ×；(2) ×；(3) ×。",
@@ -1923,6 +1973,11 @@ window.EXAM_DATA = {
               "title": "第 4 步：看哈斯图读 (4) —— 逐项对照“$B$ 内四元 vs $A$ 内四界”",
               "why": "在整除偏序集里，$x\\preceq y$ 就是“$x$ 整除 $y$”，图上表现为从 $x$ 沿折线能一直往上走到 $y$。",
               "detail": "<table class=\"mini-table\">\n<thead><tr><th>子集</th><th>$B$ 内位置关系</th><th>极大/极小/最大/最小（$B$ 内）</th><th>上界/上确界/下界/下确界（$A$ 内）</th></tr></thead>\n<tbody>\n<tr><td><strong>$B_1=\\{2,3\\}$</strong></td><td>$2$ 与 $3$ 互不整除（左右并列）</td><td>极大元：$2, 3$；极小元：$2, 3$；无最大/最小元</td><td>同时是 $2,3$ 倍数的数：<strong>上界 $6, 12$</strong>，其中最小者<strong>上确界 $=6$</strong>；同时整除 $2,3$ 的数：<strong>下界 $1$</strong>，<strong>下确界 $=1$</strong></td></tr>\n<tr><td><strong>$B_2=\\{4,6\\}$</strong></td><td>$4$ 与 $6$ 互不整除（左右并列）</td><td>极大元：$4, 6$；<strong>极小元：$4, 6$</strong>；<strong>最大元：无</strong>（$4,6$ 互不可比）</td><td>同时是 $4,6$ 倍数：上界 $12$，上确界 $=12$；同时整除 $4,6$：<strong>下界 $1, 2$</strong>，其中最大者<strong>下确界 $=2$</strong></td></tr>\n</tbody></table>"
+            },
+            {
+              "title": "迁移练习 · 还原比较关系",
+              "why": "自拟，以下为自行推导。整除集 {1,2,3,6} 只画 1→2、1→3、2→6、3→6。补哪些对？子集 {2,3} 的上界与极大元各在哪找？",
+              "detail": "<details><summary>先在纸上作答，再展开核对</summary>补四个自身对和沿两条路得到的同一个 (1,6)。在全集找同时被 2、3 整除的数，仅 6，故上确界为 6。只看子集，2、3 不可比，均极大，无最小元。回看反函数，实数平方把 1、−1 都送到 1，不单射；即使再平移输出，两值仍相同。</details>"
             }
           ],
           "examAnswer": "答：<br>\n(1) $\\{b, c\\}$；<br>\n(2) $\\{\\{1,4,7\\},\\ \\{2,5,8\\},\\ \\{3,6\\}\\}$；<br>\n(3) $e^{x+2} - (x+2)^2$；<br>\n(4) ① 极大元：$2, 3$；上界：$6, 12$；上确界：$6$；下确界：$1$；② 极小元：$4, 6$；最大元：无；下界：$1, 2$；下确界：$2$。",
@@ -2073,7 +2128,7 @@ window.EXAM_DATA = {
       ],
       "rankReason": "2020A 客观题中逻辑板块占 7/15 小题（14分），且是所有逻辑大题（T1 主范式、T2 自然推理）的符号地基；重点防漏选“可满足式”、完备集误判与量词搭配错位。",
       "conceptLesson": {
-        "intro": "<strong>欢迎来到零基础第 1 站！</strong>离散数学的逻辑就像编程里的布尔值 <code>True (1)</code> 和 <code>False (0)</code>：<strong>命题</strong>就是“能明确判断对错的陈述句”。下面先用一张真实真值表搞懂 5 个基本逻辑开关，再掌握公式分类、完备集和一阶量词铁律，后面的大题 T1 和 T2 立刻变简单！",
+        "intro": "<strong>先试一步</strong>　“下雨就带伞”何时被违反？<details class=\"starter\"><summary>核对思路</summary>能确定真假的陈述句叫命题。用 p 表示下雨，用 q 表示带伞。只有下雨（1）又没带伞（0）才违反承诺。未下雨时承诺自动成立。下表的 → 列就按此填。∧ 表示都真，∨ 表示至少一个真，¬ 表示取反，↔ 表示真值相同。↑ 是与非，即把 ∧ 的结果取反。↓ 是或非，即把 ∨ 的结果取反。</details>",
         "table": {
           "headers": [
             "核心概念",
@@ -2104,7 +2159,7 @@ window.EXAM_DATA = {
               "联结词完备集",
               "能拼出全部真值函数的联结词集合",
               "完备：$\\{\\neg,\\land,\\lor\\},\\{\\neg,\\land\\},\\{\\neg,\\lor\\},\\{\\neg,\\to\\},\\{\\uparrow\\},\\{\\downarrow\\}$",
-              "缺否定 $\\neg$ 的 $\\{\\land,\\lor,\\to,\\leftrightarrow\\}$ <strong>不是</strong>完备集（造不出 0）"
+              "缺否定 $\\neg$ 的 $\\{\\land,\\lor,\\to,\\leftrightarrow\\}$ <strong>不是</strong>完备集（全 1 输入仍输出 1，造不出恒 0）"
             ],
             [
               "$n$ 变元计数与主范式",
@@ -2150,7 +2205,7 @@ window.EXAM_DATA = {
       "template": [
         "判命题：逐句查“是否陈述句 + 真值是否客观唯一确定”（排除祈使/疑问/自由未知数/悖论）。",
         "判公式类型：化简或列真值表，恒真必双选“重言式 + 可满足式”。",
-        "判完备集：用德摩根律检验能否表达 $\\{\\neg,\\land,\\lor\\}$；无 $\\neg$ 则非完备集。",
+        "判完备集：用德摩根律检验能否表达 $\\{\\neg,\\land,\\lor\\}$；若所有联结词都把全 1 输入映到 1，则非完备。",
         "有限域求值：$\\forall\\to\\land$、$\\exists\\to\\lor$ 逐项展开并代入自由变元，按联结词真值表算出 0/1。"
       ],
       "pitfalls": [
@@ -2259,6 +2314,11 @@ window.EXAM_DATA = {
               "title": "第 4 步：举整数奇偶反例击破 (4) —— 记住量词分配律铁律",
               "why": "左边要求<strong>同一个 $x$</strong> 同时满足 $P$ 和 $Q$；右边只要求“有某人满足 $P$”且“有某人（可以是别人！）满足 $Q$”。",
               "detail": "取个体域为整数集 $\\mathbb{Z}$，$P(x)$：$x$ 是奇数，$Q(x)$：$x$ 是偶数：\n<ul>\n<li>右边 $\\exists x P(x) \\land \\exists x Q(x)$：“存在奇数”且“存在偶数” $\\Rightarrow$ 真值为 <strong>1</strong>；</li>\n<li>左边 $\\exists x(P(x)\\land Q(x))$：“存在既是奇数又是偶数的整数” $\\Rightarrow$ 真值为 <strong>0</strong>！</li>\n</ul>\n左右真值不等，故 <strong>(4) 判 ×</strong>。（记住：$\\forall$ 只对 $\\land$ 分配，$\\exists$ 只对 $\\lor$ 分配！）"
+            },
+            {
+              "title": "迁移练习 · 真值由谁决定",
+              "why": "自拟，以下为自行推导。在域 {0,1} 中令 P(x) 表示 x=1。比较 P(z) 与 ∃z P(z)，还需要给谁赋值？",
+              "detail": "<details><summary>先在纸上作答，再展开核对</summary>前式 z 自由，取 0 为假、取 1 为真。后式的 z 已由量词约束，枚举得 0∨1=1。没有自由出现的变元就称为闭式，解释给定后无需再补赋值。</details>"
             }
           ],
           "examAnswer": "答：(1) ×；(2) √；(3) ×；(4) ×。",
@@ -2473,7 +2533,7 @@ window.EXAM_DATA = {
       ],
       "rankReason": "2013A 客观题图论占 6/10 题（12分），且黑板旁投影停在 7.1.2 最小生成树；握手定理、欧拉公式、面次和、连通度、树的边/叶公式与 Kruskal 算法为必考算点。",
       "conceptLesson": {
-        "intro": "图论客观题几乎全靠<strong>“5 条黄金公式 + 1 张特殊图速查表 + Kruskal 避圈法”</strong>解题。零基础只要认清 6 个字母：$n$（顶点数）、$m$（边数）、$d(v)$（顶点度数=连着几条边）、$r$（平面图面数，别漏最外面那个无限面！）、$\\kappa$（点连通度）、$\\lambda$（边连通度），填空和判断直接套公式秒杀！",
+        "intro": "<strong>先试一步</strong>　用三条无向边 AB、BC、CA 连接三个点。每点接了几条边？三个数相加为什么超过边数？<details class=\"starter\"><summary>核对思路</summary>每点接两条边，这个数叫度。总度数是 2 + 2 + 2 = 6，因为 AB 在 A 和 B 各记了一次，另外两条边也一样。若有 m 条边，总度数恒为 2m，这叫握手定理。自环两端落在同一点，仍贡献 2。</details>",
         "table": {
           "headers": [
             "黄金公式 / 特殊图",
@@ -2649,6 +2709,11 @@ window.EXAM_DATA = {
               "title": "第 3 步：用二部图充要条件与教材定义判定 (3)",
               "why": "二部图定义允许互补点集之一为空集；且按定理 6.7“无奇圈 $\\iff$ 二部图”，零图连边都没有，更不可能有奇圈。",
               "detail": "$n$ 阶零图 $N_n$（含 1 阶平凡图）有 $0$ 条边，不含任何奇长度回路，教材定义 6.19 明确规定其都是二部图。故 <strong>(3) 判 √</strong>。"
+            },
+            {
+              "title": "迁移练习 · 沿树分层着色",
+              "why": "自拟，以下为自行推导。从三叉星的中心开始，两种颜色交替。能推广到任意至少两个点的树吗？试用最长路径解释叶子数量。",
+              "detail": "<details><summary>先在纸上作答，再展开核对</summary>中心一色、三叶另一色。树连通无圈，到根路径唯一，按距离奇偶着色，相邻点差一层。最长简单路径两端若另有邻点，要么能延长，要么形成圈，故两端都是叶，度为 1，不能有欧拉回路。每次删一叶一边直到单点，反向每次在邻点旁添一叶，不会交叉，添 n−1 次得到平面画法。连通简单图至少含这 n−1 条生成树边，至多每对不同顶点一条边，共 n(n−1)/2 条。</details>"
             }
           ],
           "examAnswer": "答：(1) √；(2) ×；(3) √。",
@@ -2704,6 +2769,11 @@ window.EXAM_DATA = {
               "title": "第 3 步：做 (3) —— 画 Kruskal 选边记录表，亲手跳过成圈边！",
               "why": "5 阶图的生成树必恰有 $5-1=4$ 条边。按权值升序逐条检验，一旦两端点已连通（成圈）立刻跳过！",
               "detail": "<table class=\"mini-table\">\n<thead><tr><th>轮次</th><th>考察边与权值</th><th>加入后是否与已选边成圈？</th><th>操作与已选边数</th></tr></thead>\n<tbody>\n<tr class=\"hl-ok\"><td>1</td><td>$(A, C)$ 权 <strong>1</strong></td><td>否（连通 $\\{A,C\\}$）</td><td><strong>选入 ✓</strong>（已选 1/4）</td></tr>\n<tr class=\"hl-ok\"><td>2</td><td>$(B, C)$ 权 <strong>2</strong></td><td>否（连通 $\\{A,B,C\\}$）</td><td><strong>选入 ✓</strong>（已选 2/4）</td></tr>\n<tr><td>3</td><td>$(A, B)$ 权 3</td><td><strong>是！与 $(A,C),(B,C)$ 围成三角形 $A-C-B-A$</strong></td><td><strong>跳过 ×</strong>（仍 2/4）</td></tr>\n<tr class=\"hl-ok\"><td>4</td><td>$(B, D)$ 权 <strong>4</strong></td><td>否（连通 $\\{A,B,C,D\\}$）</td><td><strong>选入 ✓</strong>（已选 3/4）</td></tr>\n<tr class=\"hl-ok\"><td>5</td><td>$(D, E)$ 权 <strong>5</strong></td><td>否（连通全部 5 点 $\\{A,B,C,D,E\\}$）</td><td><strong>选入 ✓</strong>（已选 4/4，停手！）</td></tr>\n<tr><td>6–7</td><td>$(C,D)$ 权 6，$(C,E)$ 权 7</td><td>已满 $n-1=4$ 条边，无需再看</td><td>结束</td></tr>\n</tbody></table>\n最小总权：$W(T) = 1 + 2 + 4 + 5 = \\mathbf{12}$！"
+            },
+            {
+              "title": "若要求平面图还能否加边",
+              "why": "对至少三个顶点的简单极大平面图，每个面都是三角形，否则可在面内补边。",
+              "detail": "记点、边、面数为 n、m、r。每条边有两侧，故 3r=2m。代入 n−m+r=2 得 3n−3m+2m=6，即 m=3n−6。四边形只有 4 条边，面内和面外各补一条不同的对角线后共 6 条，正好达到 3×4−6。把外部也算作一个面，沿橙线从 B 到 D，就能避开内部的 AC。<svg viewBox=\"0 0 300 122\" style=\"display:block;width:300px;max-width:100%;margin:auto\" role=\"img\" aria-label=\"四边形 ABCD，内部连 AC，外部绕过 C 连 BD\"><g fill=\"none\" stroke-width=\"2\"><path d=\"M90 20H175V82H90Z\" stroke=\"#113d42\"/><path d=\"M90 20L175 82\" stroke=\"#087568\"/><path d=\"M175 20C253 20 205 141 90 82\" stroke=\"#b45309\"/></g><g font-size=\"13\" fill=\"#113d42\"><text x=\"74\" y=\"20\">A</text><text x=\"176\" y=\"15\">B</text><text x=\"177\" y=\"94\">C</text><text x=\"73\" y=\"89\">D</text><text x=\"98\" y=\"72\">内 AC</text><text x=\"218\" y=\"61\">外 BD</text></g></svg>"
             }
           ],
           "examAnswer": "答：<br>\n(1) $m=8,\\ r=3,\\ \\sum\\deg(R_i)=16,\\ m^*=8,\\ r^*=7$；<br>\n(2) $9$ 片树叶，$14$ 个顶点；<br>\n(3) $4$ 条边，最小总权 $W(T)=12$。",
@@ -2845,7 +2915,7 @@ window.EXAM_DATA = {
       ],
       "rankReason": "2013A 客观题代数占 4/10 题（8分），笔记明确指出置换乘法/求逆考填空、半群/独异点/群辨析与循环群生成元 $\\varphi(n)$ 高频；同时是 T5 子群大题的必学前置，须避开 2013A 原答案笔误。",
       "conceptLesson": {
-        "intro": "代数系统听着抽象，其实就是<strong>“一个集合 $S$ + 一个运算规则 $*$”</strong>（好比整数配加法）。把条件一层层往上叠，就爬出了著名的<strong>四级代数阶梯（代数系统→半群→独异点→群）</strong>。下面用一张阶梯表 + Klein 四元群真实运算表 + 轮换追踪规则，零基础 3 分钟吃透所有客观题算点！",
+        "intro": "<strong>先试一步</strong>　只允许 0、1、2 三个数。2 加 2 等于 4，怎样让运算结果仍留在这三个数中？<details class=\"starter\"><summary>核对思路</summary>相加后取除以 3 的余数，记为 ⊕。于是 2 ⊕ 2 = 1。结果总属于原集合，这叫封闭。0 与任意数运算都保持该数不变，所以 0 是单位元。2 ⊕ 1 = 1 ⊕ 2 = 0，所以 1 与 2 互为逆元。</details>",
         "table": {
           "headers": [
             "概念 / 阶梯层级",
@@ -2962,6 +3032,11 @@ window.EXAM_DATA = {
               "title": "第 2 步：逐项过关四级阶梯判定 (2)",
               "why": "核对每个系统的单位元与逆元是否存在，顺手识别出仅停留在“独异点”的干扰项 D。",
               "detail": "<ul>\n<li><strong>A. $\\langle \\mathbb{Z}_6, \\oplus\\rangle$</strong>：6 阶循环群，循环群必交换（$e=0$，$a$ 逆元为 $6-a$）$\\Rightarrow$ <strong>选 A</strong>；</li>\n<li><strong>B. Klein 四元群</strong>：见上方概念课运算表（主对角线对称），4 阶交换群 $\\Rightarrow$ <strong>选 B</strong>；</li>\n<li><strong>C. $\\langle P(A), \\oplus\\rangle$</strong>：对称差封闭、结合、交换，单位元 $e=\\varnothing$，且 $X\\oplus X=\\varnothing$（每个子集逆元为自身）$\\Rightarrow$ <strong>选 C</strong>；</li>\n<li><strong>D. $\\langle \\mathbb{N}, +\\rangle$</strong>：单位元 $0$，但正整数 $1,2,\\dots$ 在 $\\mathbb{N}$ 中无负数逆元！仅是独异点，不是群 $\\Rightarrow$ 排除 D。</li>\n</ul>"
+            },
+            {
+              "title": "迁移练习 · 消去与逆序",
+              "why": "自拟，以下为自行推导。群中若 u²=u，先乘谁？若某两个元素 a、b 和它们的积都等于各自的逆，能推出什么？",
+              "detail": "<details><summary>先在纸上作答，再展开核对</summary>左乘 u⁻¹ 得 (u⁻¹u)u=u⁻¹u，即 u=e。因 (ab)(b⁻¹a⁻¹)=e，故 ab=(ab)⁻¹=b⁻¹a⁻¹=ba。遇到 t²=e 时，由 tt=e 即知 t 是自己的逆。若 l 是左单位、r 是右单位，计算 lr，按左单位得 r，按右单位得 l，所以相等。</details>"
             }
           ],
           "examAnswer": "答：(1) <strong>C</strong>；(2) <strong>ABC</strong>。",
@@ -2976,10 +3051,10 @@ window.EXAM_DATA = {
         {
           "id": "T9-TR2",
           "title": "训练 2（进阶 · 判断是非 4 连）：元素阶、$\\min$ 独异点、群零元与实数零元无逆陷阱",
-          "source": "原题+拓展：[S04] 2013A 二.4, 二.5、[S10] 课件《第14章.3.2》P17 + 自拟实数运算零元陷阱（对齐测试 2）",
+          "source": "原题+拓展：[S04] 2013A 二.4, 二.5、[S10] 课件《第14章.3.2》P17 + 自拟平移乘法判断",
           "answerOrigin": "前 3 题为资料与课件原题，第 4 题经代数推导核验",
           "target": "掌握拉格朗日推论、有界集 $\\min$ 找单位元、非平凡群无零元证明，以及实数运算先求单位元与零元再检分母为 0 的排雷法。",
-          "stem": "【判断是非】判断下列 4 个命题的真假（对打 √，错打 ×）：\n<ol>\n<li>设有限群 $\\langle G, *\\rangle$，则 $\\forall a \\in G$，$|a|$ 是 $|G|$ 的因子。</li>\n<li>设集合 $A = \\{1, 2, \\dots, 10\\}$，运算 $x * y = \\min(x, y)$，则 $\\langle A, *\\rangle$ 不是独异点。</li>\n<li>任何阶数大于 1 的群（非平凡群）中都不存在零元。</li>\n<li>在实数集 $\\mathbb{R}$ 上定义 $x * y = x + y - xy$，则每个实数 $x \\in \\mathbb{R}$ 都有逆元 $x^{-1} = \\dfrac{x}{x-1}$。</li>\n</ol>",
+          "stem": "【判断是非】判断下列 4 个命题的真假（对打 √，错打 ×）：\n<ol>\n<li>设有限群 $\\langle G, *\\rangle$，则 $\\forall a \\in G$，$|a|$ 是 $|G|$ 的因子。</li>\n<li>设集合 $A = \\{1, 2, \\dots, 10\\}$，运算 $x * y = \\min(x, y)$，则 $\\langle A, *\\rangle$ 不是独异点。</li>\n<li>任何阶数大于 1 的群（非平凡群）中都不存在零元。</li>\n<li>在实数集上定义 x*y=(x−2)(y−2)+2。只要 x≠0，就存在关于此运算的逆元。</li>\n</ol>",
           "translation": [
             {
               "phrase": "(1) $|a|$ 是 $|G|$ 的因子",
@@ -3000,10 +3075,10 @@ window.EXAM_DATA = {
               "clue": "平凡群是唯一有零元的群"
             },
             {
-              "phrase": "(4) $x*y=x+y-xy$ 全有逆元？",
-              "symbol": "看逆元分母 $x-1=0$",
-              "meaning": "把 $x=1$ 代回原式查是不是零元",
-              "clue": "实数题必查分母为 0 的奇点！"
+              "phrase": "平移后的乘法",
+              "symbol": "x*e=x，x*y=e",
+              "meaning": "先求单位元，再解逆元方程",
+              "clue": "除以前先单列系数为零的情况"
             }
           ],
           "walkthrough": [
@@ -3023,9 +3098,9 @@ window.EXAM_DATA = {
               "detail": "假设 $|G|>1$ 的群有零元 $\\theta$：① 若 $\\theta\\neq e$，则对 $\\forall x\\in G$ 有 $\\theta*x=\\theta\\neq e$，$\\theta$ 无逆元，矛盾；② 若 $\\theta=e$，则 $\\forall x\\in G$ 有 $x=e*x=\\theta*x=\\theta$，推出 $|G|=1$，与 $|G|>1$ 矛盾！故 <strong>(3) 判 √</strong>。"
             },
             {
-              "title": "第 4 步：揪出分母为 0 的零元奇点，判定 (4)",
-              "why": "解 $x*y=0$ 算出公式 $y=\\frac{x}{x-1}$ 时，必须立刻检查分母 $x-1=0$ 即 $x=1$！",
-              "detail": "① 先求单位元：由 $x+e-xe=x \\Rightarrow e(1-x)=0$ 对 $\\forall x\\in\\mathbb{R}$ 成立，得 $e = 0$。<br>\n② 检查 $x=1$：分母 $x-1=0$ 无意义！代入原式得 $1*y = 1 + y - y = 1$，说明 $1$ 是<strong>零元</strong>，不存在任何 $y\\in\\mathbb{R}$ 使 $1*y = 0$！<br>\n故并非每个实数都有逆元（挖掉 $1$ 后才是群），<strong>(4) 判 ×</strong>。"
+              "title": "先找乘法中保持原值的元素，再检查例外",
+              "why": "试令 x=3 求候选单位元。逆元方程的哪一项可能为零？",
+              "detail": "3*e=e，故 e=3。检验 x*3=3*x=(x−2)×1+2=x。令 x*y=3，得 (x−2)(y−2)=1。若 x≠2，解得 y=2+1/(x−2)，对称性保证左右都成立。若 x=2，左端为 0，无解。2 非零却无逆，故判 ×。"
             }
           ],
           "examAnswer": "答：(1) √；(2) ×；(3) √；(4) ×。",
@@ -3033,7 +3108,7 @@ window.EXAM_DATA = {
             "(1) 判 √（2分，官方标准；依据：拉格朗日定理推论 $|a|\\mid|G|$）",
             "(2) 判 ×（2分，官方标准；依据：最大数 $10$ 为单位元，故是独异点）",
             "(3) 判 √（2分，建议得分点；依据：仅平凡群有零元，阶 $>1$ 的群无零元）",
-            "(4) 判 ×（2分，建议得分点；依据：$x=1$ 为零元且使分母为 0，无逆元）"
+            "(4) 建议核对单位元 3、代入 2 得到反例，并据此判 ×。"
           ],
           "pitfalls": [
             "实数集上的代数判断切忌只看代数式化简成功就打 √——必须单独验算分母为 0 的点以及负数！"
@@ -3086,6 +3161,11 @@ window.EXAM_DATA = {
               "title": "第 4 步：做 (3) —— 筛互素数求生成元，套公式求元素阶 $|4|$",
               "why": "因为 $12 = 2^2\\times 3$，在 $1\\sim 11$ 里把 2 的倍数和 3 的倍数全部划掉，剩下的就全与 12 互素！",
               "detail": "<ul>\n<li>在 $\\{1,2,3,4,5,6,7,8,9,10,11\\}$ 中划去偶数 $\\{2,4,6,8,10\\}$ 和 3 的倍数 $\\{3,9\\}$，剩下：<strong>$1, 5, 7, 11$</strong>，共 $\\varphi(12)=\\mathbf{4}$ 个生成元；</li>\n<li>求 $|4|$：$\\gcd(12, 4) = 4$，故 $|4| = \\dfrac{12}{4} = \\mathbf{3}$（验算：$4\\to 8\\to 12\\equiv 0$，恰加 3 次归零 ✓）。</li>\n</ul>"
+            },
+            {
+              "title": "迁移练习 · 去掉模数",
+              "why": "自拟，以下为自行推导。改用整数加法。用 2 反复相加并允许取相反数，能否生成 1？概括任意整数 k 的情形。",
+              "detail": "<details><summary>先在纸上作答，再展开核对</summary>所得均为 2m，m 为整数，不能等于 1。一般得到 km；生成全部整数须有 km=1，所以 k 的绝对值为 1。反过来这两种步长用整数倍都能走到任意整数。</details>"
             }
           ],
           "examAnswer": "答：<br>\n(1) $S^{-1}=(1\\,5\\,4\\,2)$，$ST=(1\\,5\\,2\\,4\\,3)$，$TS=(1\\,4\\,5\\,3\\,2)$；<br>\n(2) $\\tau^{-1}=(1\\,5\\,3)(2\\,4)$；<br>\n(3) $4$ 个，全体生成元为 $1, 5, 7, 11$，$|4| = 3$。",

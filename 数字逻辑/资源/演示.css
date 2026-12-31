@@ -13,3 +13,33 @@
 .pinboard .pin em{display:inline-grid;place-items:center;border-radius:4px;background:#284452;color:#fff;min-width:21px;height:21px;font-weight:600}.pinboard .chosen em{background:#087363}.pinboard .pin span{margin-inline:2px}.pinboard button.pin{overflow:visible}.experiment .caption{font-size:13px}.caption b{background:#284452;color:white;border-radius:4px;padding:1px 4px}.pinboard .pin.chosen{outline:1px solid #70bcaa}@media(max-width:390px){.pinboard button.pin{gap:2px}.pinboard .pin span{font-size:11px;margin-inline:1px}.pinboard .pin i{width:11px;min-width:8px}.pinboard .pin em{font-size:11px;min-width:18px;height:19px}.pinboard{grid-template-columns:39% 22% 39%}}@media(max-width:339px){.pinboard .pin span{font-size:10px}.pinboard .pin i{width:8px}}
 .cell small{display:block;color:#526060;font-size:11px}.cell strong{font-size:17px}.cell{min-width:30px;border:2px solid transparent}.circled,.split{background:#d6f2e9;border:2px solid #087669;border-radius:8px}.split.c0{background:linear-gradient(135deg,#d6f2e9 50%,#ffedcb 50%);border-bottom-color:#b4630c;border-right-color:#b4630c}.split.c8{background:#ffedcb;border-color:#b4630c}
 .guide details.required{background:#fff8eb;border-color:#dfbf87}.required summary{color:#784508}.position{font-size:14px;color:#336155;margin-right:8px}
+#paper7{background:white;padding:14px;border:1px solid #b6d5cf;margin:14px 0;border-radius:12px}
+#paper7 summary{font-weight:bold;cursor:pointer}
+#paper7 .wires{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin:6px 0 12px}
+#paper7 .plane{display:grid;grid-template-columns:repeat(6,1fr);text-align:center;align-items:center;gap:3px;margin:8px 0}
+#paper7 .plane button,#paper7 .wires button{margin:0;padding:6px 0;min-width:0}
+#paper7 select{font:inherit;padding:4px}
+#paper7 output{display:block;color:#125d58;font-weight:bold}
+.practice{background:white;border:1px solid #b6d5cf;padding:14px;border-radius:12px;margin:14px 0}
+.practice summary{font-weight:bold;cursor:pointer}
+.practice .matrix{display:grid;align-items:center;text-align:center;gap:5px;margin:12px 0}
+.practice select,.practice input{font:inherit;min-width:0;width:100%;padding:5px 0;text-align:center;border:1px solid #91b3af;border-radius:5px;background:white;color:#143845}
+.practice select:valid{background:#e4f5ef}
+.practice output{display:block;color:#11685f;font-weight:bold}
+.practice .miss{outline:2px solid #c26424}
+.finished{overflow:auto;margin:12px 0;background:#f8fbfa;border:1px solid #c4dfd8;border-radius:8px}
+.finished svg{display:block;min-width:0;width:100%;max-width:560px;margin:auto}
+.practice .matrix select{padding-inline:0}
+.muxTask .matrix{grid-template-columns:1fr repeat(4,minmax(0,1fr)) 2.4fr!important;gap:3px}.muxTask select{font-size:14px}
+.course .courseList{padding:4px 0 8px;background:none;border:0;color:#126557}
+.courseList .dots{display:grid;grid-template-columns:1fr;margin-top:10px}
+.courseList .dots button{text-align:left;white-space:normal}
+.course h3{font-size:1.26em;line-height:1.45;margin:12px 0}
+.course p{line-height:1.8;margin:.65em 0}
+.course .liveLesson{max-width:550px;overflow:auto;margin:16px auto}
+.course .liveLesson svg{display:block;max-width:100%;margin:auto}
+.course .reveal{background:#edf6f2;border:1px solid #c7e2da}
+.course .reveal summary{font-weight:600;color:#0c584d}
+.restartLab{margin-top:10px;text-align:right}
+.restartLab button{font-size:13px;background:transparent;color:#37635f;padding:3px 8px}
+@media(max-width:520px){.course .liveLesson{padding:9px 5px}.course h3{font-size:1.12em}}

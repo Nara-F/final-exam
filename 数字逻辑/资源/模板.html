@@ -34,11 +34,11 @@ let expanded=false
 function menu(){
 let d=Object.values(db),count=d.filter(x=>x.done).length
 N.classList.toggle('expanded',expanded)
-N.innerHTML='<button class="mobile" aria-expanded="'+expanded+'" onclick="expanded=!expanded;menu()">'+(expanded?'收起目录 ↑':'查看 13 类题型与学习顺序 ↓')+'　'+count+'/52</button><button class="start" onclick="go(10,0)">零基础从第 11 类开始 →</button><strong>考试优先级　'+count+' / 52</strong><progress max=52 value='+count+'></progress><div>'+G.map(([h],j)=>'<button class="'+(!filter&&i===j?'on':'')+'" onclick="go('+j+',0)">'+String(j+1).padStart(2,'0')+'　'+h[0]+'<span>'+[1,2,3,4].filter(k=>db[j*5+k]?.done).length+'/4</span></button>').join('')+'</div><button onclick="go(0,2)">错题本 · '+d.filter(x=>x.bad).length+'</button> <a href="资料索引.md">出处</a><div class="path" style="display:block">零基础建议顺序<br>'+route.map(j=>'<button onclick="go('+j+',0)">'+String(j+1).padStart(2,"0")+'</button>').join(" → ")+'</div><small>'+(ok?'进度保存在当前浏览器':'仅本次打开有效')+'</small>'
+N.innerHTML='<button class="mobile" aria-expanded="'+expanded+'" onclick="expanded=!expanded;menu()">'+(expanded?'收起目录 ↑':'查看 13 类题型与学习顺序 ↓')+'　'+count+'/'+capacity+'</button><button class="start" onclick="go(10,0)">零基础从第 11 类开始 →</button><strong>考试优先级　'+count+' / '+capacity+'</strong><progress max='+capacity+' value='+count+'></progress><div>'+G.map(([h],j)=>'<button class="'+(!filter&&i===j?'on':'')+'" onclick="go('+j+',0)">'+String(j+1).padStart(2,'0')+'　'+h[0]+'<span>'+Object.keys(db).filter(k=>db[k].done&&(byKey[k]?.unit.topic??Math.floor(k/5))===j).length+'/'+totals[j]+'</span></button>').join('')+'</div><button onclick="go(0,2)">错题本 · '+d.filter(x=>x.bad).length+'</button> <a href="资料索引.md">出处</a><div class="path" style="display:block">零基础建议顺序<br>'+route.map(j=>'<button onclick="go('+j+',0)">'+String(j+1).padStart(2,"0")+'</button>').join(" → ")+'</div><small>'+(ok?'进度保存在当前浏览器':'仅本次打开有效')+'</small>'
 }
 function go(j,t){expanded=false;if(j!==i||t===0)slide=0;i=j;m=t;filter=t===2;draw();S.scrollIntoView()}
 const guides=GUIDES,{intro,tryone,review,lessons,checks,figs,extra}=LESSONS
-const route=[11,7,8,9,6,12,4,10,5,2,1,3,13].map(x=>x-1)
+const route=[11,7,8,9,6,4,10,5,12,2,1,3,13].map(x=>x-1)
 const flip=[0,2,5,7,8]
 function grid(rows){
  if(!rows?.length)return ''
@@ -46,12 +46,24 @@ function grid(rows){
 }
 let slide=0
 /*实验脚本*/
+/*专项*/
 function lesson(){
  const [,,choose,...quiz]=lessons[i],pages=intro[i],last=pages.length
  const [title,first,example,rows]=pages[slide]||[]
  const tips=['先用旧状态定各脚，再去算下一拍。','沿前输出看旧值，沿后输出看新值。','每次新划一个叉，都得回头看谁依赖它。','区分与阵列里的反变量和或阵列里的不接线。','地址按题设顺序接，编号仍按原函数顺序算。','只在能扩大合法圈时用无关项。','符号位占一位，不能额外多写一位。','先圈清楚撇号作用的范围。','验出几行相等还不能证明恒等。','先在图上写清哪只脚权重最大。','看清编码规则再按位计权。','先写原值，再按题目给的顺序更新。','反例本身也要满足题设。']
+ if(i<3&&slide<last){
+  const titleList=pages.map((p,n)=>'<button class="'+(n===slide?'on':'')+'" onclick="turn('+n+')">'+(n+1)+'　'+p[0]+'</button>').join('')
+  return `<article class="lesson course">
+  <small>入门课　${slide+1} / ${last}　·　零基础路线第 ${route.indexOf(i)+1} 站</small>
+  <details class="courseList"><summary>选一课　·　${last} 个小实验</summary><div class="dots">${titleList}<button onclick="turn(${last})">热身自测</button></div></details>
+  <h3>${title}</h3><p>${first.split('¶').join('</p><p>')}</p>${experiment()}
+  <details class="reveal"><summary>做完再看　·　核对结果和原因</summary><p>${example.split('¶').join('</p><p>')}</p>${grid(rows)}</details>
+  <div class="turn"><button onclick="turn(${slide-1})" ${slide?'':'disabled'}>上一页</button><button class="on" onclick="turn(${slide+1})">${slide===last-1?'做两道热身':'下一页 →'}</button></div>
+  </article>`
+ }
  return `<article class="lesson"><small>入门课　${slide+1} / ${last+1}　·　零基础路线第 ${route.indexOf(i)+1} 站</small>
- <div class="dots">${pages.concat([[]]).map((v,n)=>`<button class="${slide===n?'on':''}" onclick="turn(${n})">${n===last?'热身':n+1}</button>`).join('')}</div>
+ ${slide===0&&[3,4,9,11].includes(i)?'<div>'+({3:'先会读逻辑式。A′ 表示 A 取反，AB 要求两位都为 1，A+B 只需至少一位为 1。<button onclick="go(7,0)">复习 08 逻辑运算</button>',4:'选择器根据编号把一路数据送到出口。先分清“哪一路”和“这一路的值”。<button onclick="go(9,0)">复习 10 地址选线</button>',9:'把输入位串看成编号。比如 101 对应 4+1=5，第 5 号线和芯片的第 5 只脚是两种编号。<button onclick="go(10,0)">复习 11 行编号</button>',11:'做组合器件专项前，先能看懂乘积项和地址。<button onclick="go(3,0)">04 与阵列和或阵列</button> <button onclick="go(9,0)">10 地址译码</button>'})[i]+'</div>':''}
+${i===0&&slide===last?'<details><summary>直接从 01 开始？先认两个读表符号</summary>把开关状态 01、11 写成行号 1、3。Σm(1,3) 表示只有这两行输出 1。两行的低位都是 1，高位无论是 0 还是 1 都不影响结果，所以只需接低位。<br><button onclick="go(10,0);turn(7)">11 · 行号与最小项</button> <button onclick="go(5,0);turn(1)">06 · 相邻行合并</button></details>':''} <div class="dots">${pages.concat([[]]).map((v,n)=>`<button class="${slide===n?'on':''}" onclick="turn(${n})">${n===last?'热身':n+1}</button>`).join('')}</div>
  ${slide<last?`<h3>${title}</h3><p>${first.split('¶').join('</p><p>')}</p>${experiment()}${grid(rows)}<div class="demo">${example.split('¶').join('<br><br>')}</div>`:
  `<h3>动笔前先想两题</h3>${quiz.map(q=>{const [prompt,ans]=q.split('？/');return '<details><summary>'+prompt+'？</summary>'+ans+'</details>'}).join('')}<b>什么时候用哪种方法？</b>${chunks(choose)}<small>留意　${tips[i]}</small>`}
  <div class="turn"><button onclick="turn(${slide-1})" ${slide?'':'disabled'}>上一页</button><button class=on onclick="turn(${slide+1})">${slide===last?'开始训练':slide===last-1?'做两道热身':'下一页 →'}</button></div>
@@ -106,7 +118,7 @@ function mark(k,btn){
 }
 function answer(k,head){
  const x=db[k], [,points,pit]=checks[k]
- return '<aside>'+(review[k]?post(k):'')+'<b>'+head+'</b>'+chunks(G[Math.floor(k/5)][k%5][3])+'<b>建议得分点 · 自评</b>'+points.split('；').map((pt,n)=>`<label><input type=checkbox ${x.ticks?.[n]?'checked':''} onchange="(db[${k}].ticks??={})[${n}]=this.checked;save()"> ${pt}</label>`).join('')+'<b>本题避坑</b>　'+pit+'</aside>'
+ return '<aside>'+(review[k]?post(k):'')+'<b>'+head+'</b>'+(k===1?'<p>次态与激励合表。每对先读 J、后读 K，X 表示该端在本行不影响次态。</p>'+grid(guides[1][1][2]):'')+chunks(byKey[k]?.ans??G[Math.floor(k/5)][k%5][3])+(byKey[k]?.rank==='02'?circuitTask(k,true):'')+'<b>建议得分点 · 自评</b>'+points.split('；').map((pt,n)=>`<label><input type=checkbox ${x.ticks?.[n]?'checked':''} onchange="(db[${k}].ticks??={})[${n}]=this.checked;save()"> ${pt}</label>`).join('')+'<b>本题避坑</b>　'+pit+'</aside>'
 }
 function walk(k,x){
  const wrap=document.createElement('div')
@@ -114,8 +126,12 @@ function walk(k,x){
  const parts=guides[k].map(([title,body,rows])=>[title,chunks(body)+grid(rows)])
  if(figs[k])parts.push(['照图核对连线或状态转移','<pre>'+figs[k]+'</pre>'])
  const start=parts.length
- for(const [name,body,rows] of extra[k]||[])parts.push([name.replace('自拟变式 · ','测试前必练 · '),chunks(body)+grid(rows)])
- for(let a=4;a<tryone[k].length;a+=2)parts.push([(a===4&&parts.length===start?'测试前必练 · ':'')+tryone[k][a],chunks(tryone[k][a+1])])
+ for(const [name,body,rows] of extra[k]||[]){
+   const diagram=name.startsWith('拓展')?extensionDrawing(k):''
+   if(name.includes('只看门图'))parts.push(['读图前先标出两个输出 X、Y，试填输入 11 的一行','<p>两处 A、B 来自同一对输入。先填左边两只门，再沿分支算右边。记录 YX，和普通二进制加法比较。</p><pre>A,B → 或 ─────────┐\n                  与 → X\nA,B → 与 ─┬→ 非 ──┘\n          └──────────→ Y</pre>'])
+   parts.push([name.replace('自拟变式 · ','测试前必练 · '),chunks(body)+diagram+grid(rows)])
+ }
+ for(let a=4;a<(tryone[k]?.length||0);a+=2)parts.push([(a===4&&parts.length===start?'测试前必练 · ':'')+tryone[k][a],chunks(tryone[k][a+1])])
  parts.push(['考场标准作答与逐项核对',answer(k,'主问题 · 参考作答')])
  wrap.innerHTML='<strong>逐步带做</strong><span class=position></span> <button>下一步</button><button>全部展开</button><button>收起</button>'+parts.map(([name,html],n)=>`<details class="${n>=start&&n<parts.length-1?'required':''}" ${(x.layout===2?x.steps?.[n]:x.done&&n===parts.length-1)?'open':''}><summary>${n+1}　${name}</summary><div class=work>${html}</div></details>`).join('')
  const [next,all,close]=wrap.querySelectorAll('button'),panels=[...wrap.querySelectorAll('details')]
@@ -145,14 +161,14 @@ function walk(k,x){
  return wrap
 }
 function card(k){
- const j=Math.floor(k/5),l=k%5,train=l<=2,[src,q]=G[j][l],x=db[k]??={proofV2:k===43}
+ const j=Math.floor(k/5),l=k%5,train=l<=2,unit=byKey[k],[src,q]=unit?[unit.src,unit.q]:G[j][l],x=db[k]??={proofV2:k===43}
  const el=document.createElement('article')
  const no=train?(flip.includes(j)?3-l:l):l-2
- el.innerHTML=`<small>第 ${j+1} 类 · ${train?'训练':'测试'} ${no}　 /　${src}</small>${stem(k,q)}
+ el.innerHTML=`<small>第 ${unit?unit.rank+' · '+unit.title:j+1+' 类'} · ${train?'训练':'测试'} ${no}　 /　${src}</small>${stem(k,q)}${unit?.rank==="02"?circuitTask(k,false):""}
  ${train?'<b>读题翻译</b>　'+checks[k][0]:''}
  <textarea aria-label="我的作答" placeholder="写下步骤，图可画在纸上…" ${x.done?'readonly':''}></textarea>
  ${!train&&x.done?answer(k,'交卷解析 · 参考答案'):''}
- <button class="on finish">${x.done?'重练':train?'检查必练并核对':'交卷看解析'}</button><button onclick="mark(${k},this)">${x.bad?'移出错题':'标为错题'}</button>`
+ <button class="on finish">${x.done?'重练':train?(unit?'完成并核对':'检查必练并核对'):'交卷看解析'}</button><button onclick="mark(${k},this)">${x.bad?'移出错题':'标为错题'}</button>`
  if(k===43&&ok&&localStorage.getItem('dl26-prior-proof-43')){
    const old=document.createElement('div')
    old.innerText='本题已更新，旧版记录已单独保留。'
@@ -160,10 +176,11 @@ function card(k){
    el.append(old)
  }
  const box=el.querySelector('textarea')
- if(train)box.before(walk(k,x),drill(k,x))
+ if(unit?.rank==='02')box.before(wavePractice(k,x,train))
+ if(train)box.before(walk(k,x),...(unit?[]:[drill(k,x)]))
  box.value=x.text||'';box.oninput=()=>{x.text=box.value;save()}
  el.querySelector('.finish').onclick=()=>{
-   if(train&&!x.done&&!x.practiced){
+   if(train&&!unit&&!x.done&&!x.practiced){
      const target=el.querySelector('.required')
      target.open=true
      target.scrollIntoView({block:'center'})
@@ -181,9 +198,22 @@ function card(k){
 function draw(){
  menu()
  const [n,r]=G[i][0]
- S.innerHTML=filter?'<h2>错题重练</h2>重练会清空该题作答和勾选。':`<small>第 ${i+1} 类　/　${r}</small><h2>${n}</h2><button class="${m?'':'on'}" onclick="go(i,0)">训练 2</button><button class="${m?'on':''}" onclick="go(i,1)">测试 2</button>　${m?'逐题交卷，按步骤自评':lesson()}`
+ S.innerHTML=filter?'<h2>错题重练</h2>重练会清空该题作答和勾选。':`<small>第 ${i+1} 类　/　${r}</small><h2>${n}</h2><button class="${m?'':'on'}" onclick="go(i,0)">训练 ${totals[i]/2}</button><button class="${m?'on':''}" onclick="go(i,1)">测试 ${totals[i]/2}</button><div>${unitLinks()}</div>　${m?'逐题交卷，按步骤自评':lesson()}`
+ if(!filter&&!m&&(i===3||i===9)){S.querySelector(".lesson").insertAdjacentHTML("beforebegin","<details id=paper7></details>");mountPaper7()}
+ if(!filter&&!m&&i<5)mountPractice(i)
+ if(!filter&&!m&&(i===0||i===3)){
+  const jump=document.createElement('button')
+  jump.textContent=i===0?'拓展 · 74LS161 同步改模 ↓':'拓展 · 或非门接线 ↓'
+  jump.onclick=()=>{
+   const panel=S.querySelector('.extension').closest('details')
+   panel.open=true
+   panel.scrollIntoView({block:'start'})
+  }
+  S.querySelector('.lesson').before(jump)
+ }
  const keys=filter?Object.keys(db).filter(k=>db[k].bad).map(Number):(m?[3,4]:flip.includes(i)?[2,1]:[1,2]).map(l=>i*5+l)
  for(const k of keys)S.append(card(k))
+ if(!filter)addUnits()
  if(!keys.length)S.append(' 暂无错题。')
  if(!filter&&m)S.insertAdjacentHTML('beforeend','<button onclick="go(i,0)">回本类训练复习</button>')
  if(!filter&&!m)S.insertAdjacentHTML('beforeend','<button class=on onclick="go(i,1)">独立做本类测试 →</button>')

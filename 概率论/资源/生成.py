@@ -31,6 +31,14 @@ for g,questions in zip(safe,starts,strict=True):
  for q,question in zip((g[1],g[2],g[5]),questions,strict=True):
   assert question
   q[6].insert(1,html.escape(question))
+import 专项 as supplement
+def escaped(value):
+ if isinstance(value,list):return [escaped(x) for x in value]
+ return html.escape(value) if isinstance(value,str) else value
+courses[6][6]+='／'+escaped(supplement.practice)
+courses.extend(escaped(supplement.courses))
+safe[6].append(escaped(supplement.boundary))
+safe.extend(escaped([supplement.obj,supplement.proof]))
 Path('../题型汇编.html').write_text(Path('页面.html').read_text().replace('/*COURSE*/',Path('交互.js').read_text()).replace('DATA',json.dumps(safe,ensure_ascii=False)).replace('LESSONS',json.dumps(courses,ensure_ascii=False)))
 doc='''<!doctype html><meta charset=utf-8><style>@page{size:A4;margin:15mm 16mm}body{margin:0;color:#162e38;font:13pt/1.75 "Noto Sans CJK SC"}section{break-before:page}header{background:#113d42;color:white;padding:12px 18px;font-size:17pt}span{float:right;font-size:12pt;padding-top:5px}h2{font-size:15pt;color:#11685b;margin:23px 0 6px;border-bottom:1px solid #a1bcb6;padding-bottom:4px}b{color:#11685b;margin-right:10px}p{margin:5px 0}aside{background:#edf5f0;padding:6px 10px}footer{font-size:10pt;margin-top:16px;color:#566670}</style>'''
 index='''# 概率论与数理统计 · 资料索引
@@ -51,17 +59,27 @@ index='''# 概率论与数理统计 · 资料索引
 
 [入门课](资源/入门课.txt) 按题型编号排列，[训练起笔](资源/起笔.txt)按题库 a、b、衔接题排列。例子与热身均为自拟，不计入题量。默认会高数、二进制和基本计算机概念。正文完整展示示例与推导，再用分步小例说明条件变化。热身题点击后核对，考场速查可单独展开。第 03 类先用单次记录引入期望与方差，第 09 类再推广到两个变量。
 
-每类先训练三题再测试两题。第 3 题为同类衔接训练，详见[衔接题](资源/衔接.txt)。[概念课](资源/概念课.txt)和[演算](资源/演算.txt)按排名对应。建议从 10 → 06 → 03 → 07 → 04 → 09 → 01 → 13 → 12 → 11 → 14 → 02 → 08 → 05 → 15 学习。重复出现的 17A17、17B16、强一16 只选一次。18A七与 17A19 属参数平移，同卷不同独立小问可分列。每类 3+2，合计 45+30。
+前 15 类先训练三题再测试两至三题。第 3 题为同类衔接训练，详见[衔接题](资源/衔接.txt)。[概念课](资源/概念课.txt)和[演算](资源/演算.txt)按排名对应。建议从 10 → 06 → 03 → 07 → 04 → 09 → 01 → 13 → 12 → 11 → 14 → 02 → 08 → 05 → 15 → 16 → 17 学习。重复出现的 17A17、17B16、强一16 只选一次。18A七与 17A19 属参数平移，同卷不同独立小问可分列。合计训练 50、测试 36，专项按整组计。
 
 '''
 for i,(head,*qs) in enumerate(data):
  if i==0:qs[0],qs[1]=qs[1],qs[0]
  t,r,a,b,c=map(html.escape,head)
- if i%3==0:doc+=f'<section><header><span>速记　{1+i//3} / 5</span>概率论与数理统计</header>'
+ if i%3==0:doc+=f'<section><header><span>速记　{1+i//3} / 6</span>概率论与数理统计</header>'
  doc+=f'<h2>{i+1:02}　{t}</h2><p><b>识别</b>{a}</p><p><b>列式</b>{b}</p><aside><b>核对</b>{c}</aside>'
  if i%3==2:doc+='<footer>按暂估优先级排列　·　x̄ 为样本均值，s 为修正样本标准差，分位数按左侧累计概率。</footer></section>'
- index+=f'### {i+1:02} {head[0]}\n\n{head[1]}。\n\n训练　'+ '、'.join(q[0] for q in qs[:2])+'、'+extra[i][0]+'　｜　测试　'+'、'.join(q[0] for q in qs[2:])+'\n\n'
+ index+=f'### {i+1:02} {head[0]}\n\n{head[1]}。\n\n训练　'+ '、'.join(q[0] for q in qs[:2])+'、'+extra[i][0]+'　｜　测试　'+'、'.join(q[0] for q in qs[2:])+('、18B五（S032 第2页右栏，15 分，先练概念课接段示例）' if i==6 else '')+'\n\n'
  index+='衔接训练覆盖　'+'、'.join(more[i])+'。\n\n'
+doc+=supplement.sheet
+index+='''### 16 高频客观题速查表
+
+按总第 2 页题型提示和 S032 第 4 页右尾表设计，3 组训练、3 组测试，均自拟。作为跨类复习排在单项之后，客观题冲刺优先做。高频指复习重点，未核实本次分值。
+
+### 17 交换变量证明大小概率
+
+17A/B20（S014、S016）同题 7 分只计一次。训练为自拟骰子题、原卷证明与离散反例，测试为自拟混合分布与相依反例。两类新增题及 07 补题见[专项源稿](资源/专项.py)，答案均自行推导。
+
+'''
 Path('速记.html').write_text(doc)
 index+='''## 文件清单与定位
 
@@ -81,7 +99,7 @@ def tag(p):
   if '极限' in s:return '例1–4→12/11'
   if '习题课' in s:return {'一':'06/10','二':'03/07/13','三':'01/04/10','四':'09'}.get(s[-1],'1–11→06/10/13')
   return {'1':'06/10','2':'03/07/13','3':'01/04/13','4':'09'}[p.parent.name]
- for k,v in {'2017':'15–20→01/02/05/06/07/15，20 证明未单列','2018':'六至八→01/02/04/05/08','模拟':'客观题→10/14/15，部分公式提取缺失','强化训练题一':'16、19、20→07/13/02','强化训练题二':'五至八→07/04/02/08','强化训练题三':'四至八→06/07/09/02/11/08','复习题1':'01/02/05','复习题2':'01/02/08','14-15':'计算2–4→13/01/08/05','12-13':'01/02/08/09','13-14':'01/02/05','15-16冬概率论与':'01/02/05','15-16':'07/09/10，纯概率卷单作补充','16-17':'07/09/10，纯概率卷单作补充'}.items():
+ for k,v in {'2017':'15–20→01/02/05/06/07/15，20→17','2018':'B 卷五→07、附表→16；六至八→01/02/04/05/08','模拟':'客观题→10/14/15，部分公式提取缺失','强化训练题一':'16、19、20→07/13/02','强化训练题二':'五至八→07/04/02/08','强化训练题三':'四至八→06/07/09/02/11/08','复习题1':'01/02/05','复习题2':'01/02/08','14-15':'计算2–4→13/01/08/05','12-13':'01/02/08/09','13-14':'01/02/05','15-16冬概率论与':'01/02/05','15-16':'07/09/10，纯概率卷单作补充','16-17':'07/09/10，纯概率卷单作补充'}.items():
   if k in s:return v
  raise ValueError(s)
 for folder in ['原库','B班']:
@@ -95,7 +113,7 @@ for folder in ['原库','B班']:
   index+=f'- {ident}　{p.relative_to("../资料")}　→ {note}\n'
 index+='''\n## 待补与范围边界
 
-尚缺本班最新范围与样卷。旧题录入以可核对题面为准，2018–19 年卷文本乱码，关键大题按 PDF 原页读取。未逐一复核所有历史参考解答。当前 15 类题量齐备，未覆盖所有知识点。双总体检验（第23讲）、独立同分布对称性证明（17A/B20）暂列扩展，各待补训练 2、测试 2。若新通知指定范围，需重新分配优先级。
+尚缺本班最新范围与样卷。旧题录入以可核对题面为准，2018–19 年卷文本乱码，关键大题按 PDF 原页读取。未逐一复核所有历史参考解答。当前 17 类题量齐备，未覆盖所有知识点。双总体检验（第23讲）暂列扩展，待补训练 2、测试 2。若新通知指定范围，需重新分配优先级。
 '''
 Path('../资料索引.md').write_text(index)
 print(len(files))

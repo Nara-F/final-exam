@@ -68,7 +68,7 @@ TYPES_04_06 = [
                 "qid": "P4-1",
                 "source": "资料原题 + 双向捎带/反向关闭拓展 [S9 教材5-41 / S7 作业4]",
                 "ans_type": "资料参考答案 + 自行推导核验",
-                "stem": "（1）用 TCP 传送 <code>512 B</code> 数据，窗口与每次最大数据段长均为 <code>100 B</code>，A、B 初始序号分别为 <code>100</code> 和 <code>200</code>（B 不发业务数据，由 A 主动关闭），写出建立—传送—释放全过程各段标志位与 <code>seq/ack</code>。<br>（2）【双向捎带与对端主动关闭演练】若在另一连接中，握手后（A 下一号 <code>101</code>、B 下一号 <code>201</code>），A 发 <code>80 B</code> 给 B，B 在确认中<b>捎带回复 <code>40 B</code></b> 给 A，A 确认后由 <b>B 主动发起</b>四次挥手，写出这 6 个报文段的 <code>SYN/ACK/FIN/seq/ack</code>。",
+                "stem": "（1）用 TCP 传送 <code>512 B</code> 数据，窗口与每次最大数据段长均为 <code>100 B</code>，A、B 初始序号分别为 <code>100</code> 和 <code>200</code>（B 不发业务数据，由 A 主动关闭），写出建立—传送—释放全过程各段标志位与 <code>seq/ack</code>。<br>（2）【双向捎带与对端主动关闭演练】若在另一连接中，握手后（A 下一号 <code>101</code>、B 下一号 <code>201</code>），A 发 <code>80 B</code> 给 B，B 在确认中<b>捎带回复 <code>40 B</code></b> 给 A，A 确认后由 <b>B 主动发起</b>四次挥手，写出这 7 个报文段的 <code>SYN/ACK/FIN/seq/ack</code>。",
                 "svg": svg_tcp_ladder([
                     ("R", "① 建立: SYN=1, seq=100", "#2563eb"),
                     ("L", "② 建立: SYN=1, ACK=1, seq=200, ack=101", "#059669"),

@@ -16,6 +16,9 @@ from data.types_new_red import TYPES_NEW_RED
 ALL_TYPES = TYPES_01_03 + TYPES_04_06 + TYPES_07_10 + TYPES_11_15 + TYPES_NEW_RED
 ALL_TYPES.sort(key=lambda x: x["rank"])
 
+from 补课 import enrich
+enrich(ALL_TYPES)
+
 # Strict structural gate checks before emitting HTML
 assert len(ALL_TYPES) == 17, f"Expected 17 types, got {len(ALL_TYPES)}"
 ranks = [t["rank"] for t in ALL_TYPES]
@@ -656,21 +659,35 @@ details[open]>summary {{ margin-bottom:12px }}
 @media(max-width:960px){{
   .layout {{grid-template-columns:minmax(0,1fr)}}
 }}
+#predict {{background:#edf6f1;border:1px solid #abd2c2;border-radius:12px;padding:15px;margin:16px 0}}
+#predict div {{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}}
+#guess {{font:inherit;min-width:0;width:140px;padding:6px;border:1px solid #94bcb1;border-radius:8px}}
+#predict p:empty {{display:none}}
+.concept-body,.step-body {{font-size:16px;line-height:1.8}}
+.start {{background:#deede5;border-radius:12px;padding:16px;margin-bottom:14px}}
+.start p {{margin:6px 0 12px}}
+.brand h1 {{font-size:30px;margin:3px 0}}
+.brand small {{letter-spacing:2px}}
+.toc-item {{display:flex;justify-content:space-between;padding:7px 10px;font-size:14px;margin:3px 0}}
+.toc-item.active {{background:#09695e;color:white}}
+.top-actions a {{background:white;color:#14685f}}
+.topbar,.brand,.top-actions {{flex-wrap:wrap}}
 </style>
 </head>
 <body>
 <header class="topbar">
   <div class="brand" id="goHomeBrand">
-    <div class="brand-badge">计网</div>
     <div>
-      <h1>计算机网络期末题型汇编</h1>
-      <small>上海大学 08305095 · 17类排名题型（14类🔴红字大题 · 3类🎨必考画图）· {total_train}带做 + {total_test}自测</small>
+      <small>2026.12　/　期末复习</small>
+      <h1>计算机网络</h1>
+      17 类题型　训练 {total_train}　测试 {total_test}
     </div>
   </div>
   <div class="top-actions">
+    <a href="全局总结.pdf" class="btn" style="text-decoration:none">速记 PDF ↗</a>
     <button class="btn mobile-toc-btn" id="toggleTocBtn">☰ 题型目录</button>
-    <button class="btn" id="navHomeBtn">🏠 首页总览</button>
-    <button class="btn amber" id="navWrongBtn">★ 错题本 (<span id="wrongCountBadge">0</span>)</button>
+    <button class="btn" id="navHomeBtn"> 首页总览</button>
+    <button class="btn amber" id="navWrongBtn"> 错题本 (<span id="wrongCountBadge">0</span>)</button>
     <button class="btn danger" id="resetAllBtn">↺ 重置进度</button>
   </div>
 </header>
@@ -756,14 +773,15 @@ function isAllExpanded(q) {{
 
 function tagBadgesHtml(t) {{
   const redHtml = t.is_red
-    ? `<span class="badge red-exam" title="${{t.s15_ref || ''}}">🔴 红字大题</span>`
-    : `<span class="badge black-exam" title="${{t.s15_ref || ''}}">⚪ 黑字客观/小题</span>`;
+    ? `<span class="badge red-exam" title="${{t.s15_ref || ''}}"> 红字大题</span>`
+    : `<span class="badge black-exam" title="${{t.s15_ref || ''}}"> 黑字客观/小题</span>`;
   let drawHtml = "";
-  if (t.draw_tag === "draw") drawHtml = `<span class="badge draw-must">🎨 必考画图</span>`;
-  else if (t.draw_tag === "chart") drawHtml = `<span class="badge chart-topo">📊 图表/拓扑</span>`;
+  if (t.draw_tag === "draw") drawHtml = `<span class="badge draw-must"> 必考画图</span>`;
+  else if (t.draw_tag === "chart") drawHtml = `<span class="badge chart-topo"> 图表/拓扑</span>`;
   return redHtml + drawHtml;
 }}
 
+const titles="子网划分与路由聚合|IP 分片与再分片|TCP 拥塞窗口曲线|TCP 时序与流量控制|交换机自学习与 VLAN|CRC 校验|调制与编码波形|RIP 更新路由表|最长前缀匹配|逐跳地址与 ARP|CDMA 解码|时延与碰撞检测|奈氏与香农公式|封装效率|分层与协议辨析|海明码纠错|PPP 填充与还原".split("|");
 function renderSidebar() {{
   const list = document.getElementById("tocList");
   list.innerHTML = TYPES_DATA.map(t => {{
@@ -771,18 +789,11 @@ function renderSidebar() {{
     const pct = Math.round((st.done / st.total) * 100);
     const pillCls = t.rank <= 4 ? "top" : (t.rank <= 14 ? "mid" : "");
     const isAct = state.view === "type" && state.typeId === t.id;
-    const iconTag = (t.draw_tag === "draw" ? "🎨 " : (t.draw_tag === "chart" ? "📊 " : "")) + (t.is_red ? "🔴" : "⚪");
+    const iconTag = (t.draw_tag === "draw" ? " " : (t.draw_tag === "chart" ? " " : "")) + (t.is_red ? "" : "");
     return `
       <button class="toc-item ${{isAct ? "active" : ""}}" data-tid="${{t.id}}">
-        <div class="toc-row">
-          <span class="rank-pill ${{pillCls}}">No.${{t.rank}}</span>
-          <span class="toc-title">${{t.title}}</span>
-        </div>
-        <div class="toc-meta">
-          <span>${{iconTag}} ${{t.chapter}} · <b style="color:#0f766e">第${{t.learn_order}}站</b></span>
-          <span>${{st.done}}/${{st.total}}${{st.wrongCnt ? ` · <b style="color:#dc2626">错${{st.wrongCnt}}</b>` : ""}}</span>
-        </div>
-        <div class="mini-bar"><span style="width:${{pct}}%"></span></div>
+        <span>${{t.rank}}　${{titles[t.rank-1]}}</span>
+        <span>${{st.done}}/${{st.total}}</span>
       </button>`;
   }}).join("");
 
@@ -800,6 +811,24 @@ function renderSidebar() {{
   const wrongTotal = Object.keys(state.wrong).filter(k => state.wrong[k]).length;
   document.getElementById("wrongCountBadge").textContent = wrongTotal;
 }}
+
+  const vocab15 = [
+    ["MAC", "Medium Access Control", "媒体接入控制"],
+    ["IP", "Internet Protocol", "网际协议"],
+    ["UDP", "User Datagram Protocol", "用户数据报协议"],
+    ["TCP", "Transmission Control Protocol", "传输控制协议"],
+    ["ICMP", "Internet Control Message Protocol", "网际控制报文协议"],
+    ["IGMP", "Internet Group Management Protocol", "网际组管理协议"],
+    ["ARP", "Address Resolution Protocol", "地址解析协议"],
+    ["CDMA", "Code Division Multiple Access", "码分多址"],
+    ["CSMA/CD", "Carrier Sense Multiple Access with Collision Detection", "载波监听多点接入/碰撞检测"],
+    ["RIP", "Routing Information Protocol", "路由信息协议"],
+    ["OSPF", "Open Shortest Path First", "开放最短路径优先"],
+    ["BGP", "Border Gateway Protocol", "边界网关协议"],
+    ["CIDR", "Classless Inter-Domain Routing", "无分类域间路由选择"],
+    ["DNS", "Domain Name System", "域名系统"],
+    ["HTTP", "HyperText Transfer Protocol", "超文本传送协议"],
+  ];
 
 function renderHome() {{
   const allQ = allQuestions();
@@ -824,8 +853,8 @@ function renderHome() {{
         ${{items.map(t => {{
           const st = getTypeStats(t);
           const finished = st.trDone === st.trTotal;
-          const shortName = t.title.split("，")[1] || t.title;
-          const drawMark = t.draw_tag === "draw" ? "🎨" : "";
+          const shortName = titles[t.rank-1];
+          const drawMark = t.draw_tag === "draw" ? "" : "";
           return `<button class="path-chip ${{finished ? "done" : ""}}" data-go-type="${{t.id}}" data-go-mode="train" title="${{t.title}}">
             <span>${{t.learn_order}}.</span> <b>No.${{t.rank}}</b>${{drawMark}} <span>${{shortName.slice(0, 11)}}${{shortName.length > 11 ? "…" : ""}}</span>
           </button>`;
@@ -844,51 +873,16 @@ function renderHome() {{
     return true;
   }});
 
-  const vocab15 = [
-    ["MAC", "Medium Access Control", "媒体接入控制"],
-    ["IP", "Internet Protocol", "网际协议"],
-    ["UDP", "User Datagram Protocol", "用户数据报协议"],
-    ["TCP", "Transmission Control Protocol", "传输控制协议"],
-    ["ICMP", "Internet Control Message Protocol", "网际控制报文协议"],
-    ["IGMP", "Internet Group Management Protocol", "网际组管理协议"],
-    ["ARP", "Address Resolution Protocol", "地址解析协议"],
-    ["CDMA", "Code Division Multiple Access", "码分多址"],
-    ["CSMA/CD", "Carrier Sense Multiple Access with Collision Detection", "载波监听多点接入/碰撞检测"],
-    ["RIP", "Routing Information Protocol", "路由信息协议"],
-    ["OSPF", "Open Shortest Path First", "开放最短路径优先"],
-    ["BGP", "Border Gateway Protocol", "边界网关协议"],
-    ["CIDR", "Classless Inter-Domain Routing", "无分类域间路由选择"],
-    ["DNS", "Domain Name System", "域名系统"],
-    ["HTTP", "HyperText Transfer Protocol", "超文本传送协议"],
-  ];
-
   const html = `
-    <div class="stats-grid">
-      <div class="stat-box">
-        <div class="lbl">总体复习进度</div>
-        <div class="val" style="color:var(--primary)">${{totalPct}}%</div>
-        <div class="sub">已完成 ${{trDone + teDone}} / ${{allQ.length}} 题（17 类 · 14 红字大题）</div>
-      </div>
-      <div class="stat-box">
-        <div class="lbl">训练集（概念课 + 零跳步带做）</div>
-        <div class="val" style="color:var(--green)">${{trDone}} / ${{trAll.length}}</div>
-        <div class="sub">含 3 类🎨必考画图 + 4 类📊图表/拓扑</div>
-      </div>
-      <div class="stat-box">
-        <div class="lbl">测试集（闭卷隐藏提示与答案）</div>
-        <div class="val" style="color:var(--purple)">${{teDone}} / ${{teAll.length}}</div>
-        <div class="sub">交卷解锁解析、核对图与逐条得分点</div>
-      </div>
-      <div class="stat-box">
-        <div class="lbl">已标记错题</div>
-        <div class="val" style="color:var(--red)">${{wrongCnt}}</div>
-        <div class="sub">支持集中筛查、复盘与重练</div>
-      </div>
+    <div class="start">
+      <b>零基础建议学习顺序</b>
+      <p>${{byLearn.map(t=>t.rank).join(" → ")}}</p>
+      <button class="btn primary" data-go-type="T15" data-go-mode="train">从第 15 类开始学习</button>
+      <span>　已完成 ${{trDone + teDone}} / ${{allQ.length}} 题</span>
     </div>
-
     <details class="vocab15-card"><summary>考前默写 · 15 个必背概念与英文全称</summary>
       <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
-        <h2 style="margin:0;font-size:15px;color:#92400e;">⭐ 老师锁定必背 15 个概念默写清单（中英文全称，名词解释考前必过）</h2>
+        <h2 style="margin:0;font-size:15px;color:#92400e;"> 老师锁定必背 15 个概念默写清单（中英文全称，名词解释考前必过）</h2>
         <button class="btn sm amber" data-go-type="T15" data-go-mode="train">前往 No.15 默写自测 →</button>
       </div>
       <div class="vocab15-grid">
@@ -900,22 +894,19 @@ function renderHome() {{
       <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
         <div>
           
-          <p style="margin:0;font-size:12.5px;color:#334155;">下方总目录按<b>最新课堂划重点（No.1→14 全部为🔴红字大题，No.15→17 黑字客观/小题）</b>排列；零基础可按 4 阶段 17 站顺序学习（带 🎨 为必考亲手画图题）：</p>
+          <p style="margin:0;font-size:12.5px;color:#334155;">下方总目录按<b>最新课堂划重点（No.1→14 全部为红字大题，No.15→17 黑字客观/小题）</b>排列；零基础可按 4 阶段 17 站顺序学习（带  为必考亲手画图题）：</p>
         </div>
       </div>
       <div class="path-stages">${{stagesHtml}}</div>
     </details>
 
     <div class="card">
-      <h2 style="margin:0 0 6px;font-size:17px;">按考试重要性排序的 17 类核心题型目录（No.1–14 🔴红字大题优先）</h2>
-      <p style="margin:0;font-size:13px;color:var(--text-muted);">
-        <b>🎨 必考画图（3 大核心）</b>：<b>No.3 TCP拥塞控制曲线</b>、<b>No.4 TCP建连/释放时序图</b>、<b>No.7 模拟与数字波形图</b>；另有 <b>4 类 📊 图表/拓扑题</b>（No.1 VLSM拓扑、No.5 交换机/网桥、No.8 RIP路由表、No.10 ARP多跳拓扑）。
-      </p>
+      <h2 style="margin:0;font-size:18px">题型目录 · 按重要性排序</h2>
       <div class="filter-bar">
         <button class="filter-pill ${{state.homeFilter === "all" ? "active" : ""}}" data-home-filter="all">全部题型 (17)</button>
-        <button class="filter-pill red-f ${{state.homeFilter === "red" ? "active" : ""}}" data-home-filter="red">🔴 仅看红字大题 (${{redCount}})</button>
-        <button class="filter-pill draw-f ${{state.homeFilter === "draw" ? "active" : ""}}" data-home-filter="draw">🎨 仅看必考亲手画图题 (${{drawOnlyCount}})</button>
-        <button class="filter-pill ${{state.homeFilter === "chart" ? "active" : ""}}" data-home-filter="chart">📊 全部画图与图表/拓扑题 (${{chartAllCount}})</button>
+        <button class="filter-pill red-f ${{state.homeFilter === "red" ? "active" : ""}}" data-home-filter="red"> 仅看红字大题 (${{redCount}})</button>
+        <button class="filter-pill draw-f ${{state.homeFilter === "draw" ? "active" : ""}}" data-home-filter="draw"> 仅看必考亲手画图题 (${{drawOnlyCount}})</button>
+        <button class="filter-pill ${{state.homeFilter === "chart" ? "active" : ""}}" data-home-filter="chart"> 全部画图与图表/拓扑题 (${{chartAllCount}})</button>
       </div>
     </div>
 
@@ -999,7 +990,7 @@ function renderTrainCard(q, idx) {{
     return `
       <div class="step-panel">
         <button class="step-toggle" data-toggle-step="${{q.qid}}" data-sidx="${{si}}" aria-expanded="${{isOpen}}">
-          <span>${{s.title}}</span>
+          <span>${{isOpen || !s.predict ? s.title : `先试第 ${{si+1}} 步 · ${{s.predict}}`}}</span>
           <span style="font-size:12px;flex-shrink:0;">${{isOpen ? "▾ 收起" : "▸ 展开"}}</span>
         </button>
         ${{isOpen ? `<div class="step-body">${{s.body}}</div>` : ""}}
@@ -1019,11 +1010,11 @@ function renderTrainCard(q, idx) {{
           <span class="badge src">${{q.source}}</span>
           <span class="badge src">${{q.ans_type}}</span>
           ${{isDone ? '<span class="badge done">✓ 已掌握</span>' : ""}}
-          ${{isWrong ? '<span class="badge wrong">★ 错题</span>' : ""}}
+          ${{isWrong ? '<span class="badge wrong"> 错题</span>' : ""}}
         </div>
         <div style="display:flex;gap:6px;flex-wrap:wrap;">
           <button class="btn sm ${{isDone ? "green" : ""}}" data-toggle-done="${{q.qid}}">${{isDone ? "✓ 已掌握" : "标记已掌握"}}</button>
-          <button class="btn sm ${{isWrong ? "danger" : ""}}" data-toggle-wrong="${{q.qid}}">${{isWrong ? "★ 移出错题" : "☆ 加入错题"}}</button>
+          <button class="btn sm ${{isWrong ? "danger" : ""}}" data-toggle-wrong="${{q.qid}}">${{isWrong ? " 移出错题" : "☆ 加入错题"}}</button>
           <button class="btn sm" data-reset-q="${{q.qid}}">↺ 重练</button>
         </div>
       </div>
@@ -1055,7 +1046,7 @@ function renderTrainCard(q, idx) {{
               <h6>建议得分点（逐条勾选自查）</h6>
               ${{rubricHtml}}
             </div>
-            <div class="pitfall-box"><b>⚠ 本题专属避坑：</b>${{q.pitfall}}</div>
+            <div class="pitfall-box"><b> 本题专属避坑：</b>${{q.pitfall}}</div>
           </div>` : ""}}
       </div>
     </article>`;
@@ -1079,10 +1070,10 @@ function renderTestCard(q, idx) {{
           <span class="badge src">${{q.source}}</span>
           ${{submitted ? `<span class="badge src">${{q.ans_type}}</span>` : ""}}
           ${{submitted ? '<span class="badge done">✓ 已交卷</span>' : '<span class="badge src">闭卷作答中</span>'}}
-          ${{isWrong ? '<span class="badge wrong">★ 错题</span>' : ""}}
+          ${{isWrong ? '<span class="badge wrong"> 错题</span>' : ""}}
         </div>
         <div style="display:flex;gap:6px;flex-wrap:wrap;">
-          <button class="btn sm ${{isWrong ? "danger" : ""}}" data-toggle-wrong="${{q.qid}}">${{isWrong ? "★ 移出错题" : "☆ 加入错题"}}</button>
+          <button class="btn sm ${{isWrong ? "danger" : ""}}" data-toggle-wrong="${{q.qid}}">${{isWrong ? " 移出错题" : "☆ 加入错题"}}</button>
           <button class="btn sm" data-reset-q="${{q.qid}}">↺ 重新作答</button>
         </div>
       </div>
@@ -1095,7 +1086,7 @@ function renderTestCard(q, idx) {{
 
       ${{!submitted ? `
         <div class="test-lock-note">
-          🔒 <b>测试模式已彻底隐藏概念讲解、提示、步骤与答案</b>。独立作答完成后点击「交卷查看解析与得分点」。
+           <b>测试模式已彻底隐藏概念讲解、提示、步骤与答案</b>。独立作答完成后点击「交卷查看解析与得分点」。
         </div>
         <div style="display:flex;gap:8px;flex-wrap:wrap;">
           <button class="btn primary" data-submit-test="${{q.qid}}">✔ 交卷查看解析与得分点</button>
@@ -1115,7 +1106,7 @@ function renderTestCard(q, idx) {{
             <h6>建议得分点核对（逐条勾选答对项）</h6>
             ${{rubricHtml}}
           </div>
-          <div class="pitfall-box"><b>⚠ 本题易错复盘：</b>${{q.pitfall}}</div>
+          <div class="pitfall-box"><b> 本题易错复盘：</b>${{q.pitfall}}</div>
         </div>
       `}}
     </article>`;
@@ -1144,36 +1135,43 @@ function renderTypeView() {{
       </div>`;
   }}).join("");
 
-  const drawAlertHtml = t.draw_tag === "draw" ? `
-    <div class="draw-alert">
-      🎨 <b>必考亲手画图题提醒（考场拿满分 3 要素）：</b>① 先用直尺打等宽虚线格/坐标轴或双竖时间轴；② 明确标出关键拐点数值、标志位或本课跳变约定（如“曼彻斯特下跳=1/上跳=0”、“相对 PM 遇 0 翻转/遇 1 不变”）；③ 画完逐位倒推复核一遍，避免连错一整串！
-    </div>` : "";
-
-  const trainPrependHtml = drawAlertHtml + `
+  const [task,example,prompt,expected,why]=t.intro;
+  const trainPrependHtml = `
     <section class="concept-card" id="conceptLessonPanel">
-      <h3>📘 零基础基础概念课（先听懂概念与公式，再做训练题）</h3>
+      <h3>从一个小问题开始 · 自拟示范</h3>
+      <p>${{t.context}}</p>
+      ${{t.before ? `<button class="btn sm" data-jump-type="${{TYPES_DATA[t.before-1].id}}">回顾第 ${{t.before}} 类 · ${{titles[t.before-1]}}</button>` : ""}}
+      <p>${{task}}</p><p>${{example}}</p>
+      <form id="predict">
+        <label for="guess"><b>自己试一步</b>　${{prompt}}</label>
+        <div><input id="guess" autocomplete="off"><button class="btn primary">核对</button>
+        <button class="btn" type="button" id="reveal">看解法</button></div>
+        <p role="status"></p>
+      </form>
+      <h3>概念课 · 从示范到考题</h3>
       <div class="concept-body">${{t.concept_lesson}}</div>
+      ${{t.rank===15 ? `<h4>反向默写 · 先写缩写和英文全称，再逐项核对</h4>${{vocab15.map(([a,e,z])=>`<details><summary>${{z}}</summary>${{a}} · ${{e}}</details>`).join("")}}` : ""}}
       <div class="warmup-sec">
-        <h4>⚡ 进题前 10 秒热身自测（口算后点核对）</h4>
+        <h4> 进题前 10 秒热身自测（口算后点核对）</h4>
         ${{warmupsHtml}}
       </div>
     </section>
     <section class="card" id="guidePanels" style="padding-top:14px;">
       <div class="guide-grid" style="margin-top:0;">
         <div class="guide-box blue">
-          <h4>🔍 题型识别信号</h4>
+          <h4> 题型识别信号</h4>
           <ul>${{t.signals.map(s => `<li>${{s}}</li>`).join("")}}</ul>
         </div>
         <div class="guide-box">
-          <h4>📌 适用条件与核心公式</h4>
+          <h4> 适用条件与核心公式</h4>
           <ul>${{t.conditions.map(c => `<li>${{c}}</li>`).join("")}}</ul>
         </div>
         <div class="guide-box">
-          <h4>🧭 通用解题步骤</h4>
+          <h4> 通用解题步骤</h4>
           <ul>${{t.steps.map(s => `<li>${{s}}</li>`).join("")}}</ul>
         </div>
         <div class="guide-box warn">
-          <h4>⚠ 常见陷阱</h4>
+          <h4> 常见陷阱</h4>
           <ul>${{t.pitfalls.map(p => `<li>${{p}}</li>`).join("")}}</ul>
         </div>
       </div>
@@ -1181,7 +1179,7 @@ function renderTypeView() {{
 
   const testPrependHtml = `
     <div class="test-banner" id="testClosedBookBanner">
-      🔒 <b>当前为闭卷测试模式</b>：已自动隐藏概念讲解、热身题、识别信号、适用条件、解题步骤与常见陷阱。独立完成后请点击每题下方的「交卷查看解析与得分点」。
+       <b>当前为闭卷测试模式</b>：已自动隐藏概念讲解、热身题、识别信号、适用条件、解题步骤与常见陷阱。独立完成后请点击每题下方的「交卷查看解析与得分点」。
     </div>`;
 
   const questionsHtml = state.mode === "train"
@@ -1212,10 +1210,10 @@ function renderTypeView() {{
     <div class="mode-bar">
       <div class="tabs">
         <button class="tab-btn ${{state.mode === "train" ? "active train" : ""}}" id="switchTrainBtn">
-          📖 训练模式 · 概念课与零跳步带做 (${{st.trDone}}/${{st.trTotal}})
+           训练模式 · 概念课与零跳步带做 (${{st.trDone}}/${{st.trTotal}})
         </button>
         <button class="tab-btn ${{state.mode === "test" ? "active test" : ""}}" id="switchTestBtn">
-          📝 测试模式 · 闭卷独立交卷 (${{st.teDone}}/${{st.teTotal}})
+           测试模式 · 闭卷独立交卷 (${{st.teDone}}/${{st.teTotal}})
         </button>
       </div>
       <button class="btn sm" id="resetTypeBtn">↺ 重练本题型全部题目</button>
@@ -1225,6 +1223,16 @@ function renderTypeView() {{
     ${{questionsHtml}}
   `;
 
+  const form=main.querySelector("#predict");
+  if(form) {{
+    const out=form.querySelector("p");
+    form.onsubmit=e=>{{
+      e.preventDefault();
+      const value=form.querySelector("input").value.normalize("NFKC").replaceAll(" ","").trim().toUpperCase();
+      out.textContent=value===expected ? "答对了。"+why : "再检查一次，也可以点「看解法」核对推导。";
+    }};
+    form.querySelector("#reveal").onclick=()=>out.textContent=expected+"。"+why;
+  }}
   document.getElementById("switchTrainBtn").addEventListener("click", () => {{
     state.mode = "train"; saveState(); render();
   }});
@@ -1277,7 +1285,7 @@ function renderWrongView() {{
     <div class="card">
       <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
         <div>
-          <h2 style="margin:0 0 4px;font-size:18px;">★ 我的错题本（共 ${{wrongQs.length}} 题）</h2>
+          <h2 style="margin:0 0 4px;font-size:18px;"> 我的错题本（共 ${{wrongQs.length}} 题）</h2>
           <p style="margin:0;font-size:13px;color:var(--text-muted);">按题型重要性顺序汇总，可直接重练或移出错题本。</p>
         </div>
         <button class="btn sm" id="clearWrongBtn">清空错题本</button>

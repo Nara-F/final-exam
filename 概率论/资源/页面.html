@@ -20,19 +20,19 @@ function reset(k){state[k]={bad:state[k].bad};save();render()}
 /*COURSE*/
 function render(){
 let done=Object.values(state).filter(s=>s.done).length,bad=Object.values(state).filter(s=>s.bad).length
-let out='<header><small>概率论与数理统计　/　离线题库</small><h1>'+(idx<0?(wrong?'错题本':'按优先级练习'):num(idx)+' '+data[idx][0][0])+'</h1>已完成 '+done+' / 75　错题 '+bad+'　'+warn+'</header><nav>'+btn('题型目录','go()',idx<0&&!wrong)+btn('错题本','go(-1,0,true)',wrong)
+let out='<header><small>概率论与数理统计　/　离线题库</small><h1>'+(idx<0?(wrong?'错题本':'按优先级练习'):num(idx)+' '+data[idx][0][0])+'</h1>已完成 '+done+' / 86　错题 '+bad+'　'+warn+'</header><nav>'+btn('题型目录','go()',idx<0&&!wrong)+btn('错题本','go(-1,0,true)',wrong)
 if(idx<0&&!wrong){
-out+='<a href="全局总结.pdf">速记 PDF ↗</a></nav><p>综合 B 类课件和历年卷暂排。每类先练 3 题，再独立测 2 题。进度保存在本浏览器。</p><aside><b>零基础建议学习顺序</b><p>默认会高等数学，概率与统计从头讲起。从事件与条件概率开始，再学分布、数字特征和统计推断。点击编号进入课程。</p><nav>'+route.map((n,r)=>btn((r+1)+' · '+num(n-1)+' '+data[n-1][0][0],'go('+(n-1)+')')).join('')+'</nav></aside><h2>按考试重要性排序</h2><section>'
-data.forEach(([[title,why],...qs],i)=>{let n=qs.filter((_,j)=>state[i+'-'+j]?.done).length;out+=btn('<b>'+num(i)+'　'+title+'</b><small>'+why+'</small><span>'+n+' / 5</span><progress value="'+n+'" max="5"></progress>','go('+i+')')})
+out+='<a href="全局总结.pdf">速记 PDF ↗</a></nav><p>综合 B 类课件和历年卷暂排。每类训练、测试各 2–3 题。客观题冲刺 '+btn('直达 16 专项','go(15)')+'。进度保存在本浏览器。</p><aside><b>零基础建议学习顺序</b><p>默认会高等数学，概率与统计从头讲起。从事件与条件概率开始，再学分布、数字特征和统计推断。点击编号进入课程。</p><nav>'+route.map((n,r)=>btn((r+1)+' · '+num(n-1)+' '+data[n-1][0][0],'go('+(n-1)+')')).join('')+'</nav></aside><h2>按考试重要性排序</h2><section>'
+data.forEach(([[title,why],...qs],i)=>{let n=qs.filter((_,j)=>state[i+'-'+j]?.done).length;out+=btn('<b>'+num(i)+'　'+title+'</b><small>'+why+'</small><span>'+n+' / '+qs.length+'</span><progress value="'+n+'" max="'+qs.length+'"></progress>','go('+i+')')})
 out+='</section>'
 }else if(wrong){
 out+='</nav>'+(bad?'选择题目回到对应练习。':'还没有标记错题。')
-data.forEach(([[title],...qs],i)=>qs.forEach((q,j)=>{if(state[i+'-'+j]?.bad)out+='<article>'+btn(num(i)+' '+title+' · '+(training(j)?'训练':'测试')+(j===4?3:i===0&&j<2?2-j:j%2+1),'go('+i+','+Number(!training(j))+');document.getElementById(\'q'+j+'\').scrollIntoView()')+'<p>'+q[1]+'</p></article>'}))
+data.forEach(([[title],...qs],i)=>qs.forEach((q,j)=>{if(state[i+'-'+j]?.bad)out+='<article>'+btn(num(i)+' '+title+' · '+(training(j)?'训练':'测试')+(j>=4?3:i===0&&j<2?2-j:j%2+1),'go('+i+','+Number(!training(j))+');document.getElementById(\'q'+j+'\').scrollIntoView()')+'<p>'+q[1]+'</p></article>'}))
 }else{
 let [[title,why,a,b,c],...qs]=data[idx]
 out+=btn('训练','go(idx)',!mode)+btn('测试','go(idx,1)',mode)+'</nav>'+(mode?'<p>每题独立交卷，提交后按步骤自评。可在纸上作答。</p>':course(idx,a,b,c))
-const ids=mode?[2,3]:idx===0?[1,0,4]:[0,1,4]
-ids.forEach((j,pos)=>{
+const ids=mode?[2,3,5]:idx===0?[1,0,4]:[0,1,4]
+ids.filter(j=>qs[j]).forEach((j,pos)=>{
 const [src,q,h,t,u,v,guide,checks]=qs[j]
 if(Number(!training(j))!==mode)return
 let steps=[t,u,v]
@@ -41,8 +41,8 @@ out+='<article id="q'+j+'"><small>'+(mode?'测试':'训练')+' '+(pos+1)+'　'+s
 if(!mode||s.done)out+='<details class="answer" '+(mode?'open':'')+'><summary>考场标准作答 · 自行推导</summary>'+steps.map(x=>'<p>'+x+'</p>').join('')+'<strong>建议得分点 · 逐项自评</strong>'+checks.slice(0,3).map((t,r)=>'<label><input type="checkbox" '+(s[r]?'checked':'')+' onchange="set('+id+','+r+',this.checked)"> '+t+'</label>').join('')+'<b class="mark">本题避坑</b> '+checks[3]+'</details>'
 out+='</article>'
 })
-if(!mode)out+=btn('按入门顺序继续学习','go('+(route[(route.indexOf(idx+1)+1)%15]-1)+')')
-out+=btn(mode?'下一题型':'进入测试',mode?'go((idx+1)%15)':'go(idx,1)')
+if(!mode)out+=btn('按入门顺序继续学习','go('+(route[(route.indexOf(idx+1)+1)%data.length]-1)+')')
+out+=btn(mode?'下一题型':'进入测试',mode?'go((idx+1)%data.length)':'go(idx,1)')
 }
 app.innerHTML=out
 app.querySelectorAll('textarea').forEach((el,j)=>el.value=state[idx+'-'+el.closest('article').id.slice(1)].text||'')
